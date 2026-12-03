@@ -4,6 +4,7 @@ import { Button, ButtonLink } from '../../components/ui/Button'
 import { Icon } from '../../components/ui/Icon'
 import { useKatalogRuangan } from '../../components/domain/room/useRuangan'
 import { OPSI_KAPASITAS } from '../../components/domain/room/katalog'
+import { SelectKustom } from '../../components/ui/SelectKustom'
 import { CITIES, KATEGORI_FILTER, type Kategori } from '../../data/seed'
 import { rp } from '../../lib/format'
 
@@ -204,17 +205,14 @@ export function LandingPenyewaPage() {
                     <label className="font-label-sm text-label-sm uppercase tracking-wider text-slate-500">
                       Lokasi / Kota
                     </label>
-                    <select
+                    <SelectKustom
+                      label="Lokasi / Kota"
+                      polos
                       value={lokasi}
-                      onChange={(e) => setLokasi(e.target.value)}
-                      className="cursor-pointer bg-transparent font-title-md text-body-md font-semibold text-on-surface outline-none"
-                    >
-                      {CITIES.map((c) => (
-                        <option key={c} value={c}>
-                          {LABEL_LOKASI[c] ?? c}
-                        </option>
-                      ))}
-                    </select>
+                      onChange={setLokasi}
+                      ops={CITIES.map((c) => ({ nilai: c, label: LABEL_LOKASI[c] ?? c }))}
+                      menuClassName="min-w-56"
+                    />
                   </div>
                 </div>
 
@@ -240,17 +238,14 @@ export function LandingPenyewaPage() {
                     <label className="font-label-sm text-label-sm uppercase tracking-wider text-slate-500">
                       Kapasitas
                     </label>
-                    <select
-                      value={kapasitas}
-                      onChange={(e) => setKapasitas(Number(e.target.value))}
-                      className="cursor-pointer bg-transparent font-title-md text-body-md font-semibold text-on-surface outline-none"
-                    >
-                      {OPSI_KAPASITAS.map((o, i) => (
-                        <option key={o.label} value={i}>
-                          {o.singkat}
-                        </option>
-                      ))}
-                    </select>
+                    <SelectKustom
+                      label="Kapasitas"
+                      polos
+                      value={String(kapasitas)}
+                      onChange={(v) => setKapasitas(Number(v))}
+                      ops={OPSI_KAPASITAS.map((o, i) => ({ nilai: String(i), label: o.singkat }))}
+                      menuClassName="min-w-56"
+                    />
                   </div>
                 </div>
 
