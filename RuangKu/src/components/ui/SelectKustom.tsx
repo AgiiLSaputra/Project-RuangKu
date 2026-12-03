@@ -23,6 +23,8 @@ interface SelectKustomProps {
   inline?: boolean
   /** Gaya tambahan panel daftar saat melayang. */
   menuClassName?: string
+  /** Tampilkan hanya teks terpilih tanpa latar pil — untuk dipakai di dalam kolom bermerek. */
+  polos?: boolean
 }
 
 /**
@@ -38,6 +40,7 @@ export function SelectKustom({
   className,
   inline = false,
   menuClassName,
+  polos = false,
 }: SelectKustomProps) {
   const [buka, setBuka] = useState(false)
   const [sorot, setSorot] = useState(-1)
@@ -120,8 +123,11 @@ export function SelectKustom({
         aria-label={label}
         onClick={() => (buka ? setBuka(false) : bukaMenu())}
         className={cn(
-          'flex h-11 w-full cursor-pointer items-center justify-between gap-2 rounded-full bg-purple-50 px-space-md text-left font-body-md text-body-md text-on-surface outline-none transition-shadow focus-visible:ring-2 focus-visible:ring-primary/30',
-          !terpilih && 'text-outline',
+          'flex w-full cursor-pointer items-center justify-between gap-2 text-left text-on-surface outline-none transition-shadow',
+          polos
+            ? 'font-title-md text-body-md font-semibold'
+            : 'h-11 rounded-full bg-purple-50 px-space-md font-body-md text-body-md focus-visible:ring-2 focus-visible:ring-primary/30',
+          !terpilih && !polos && 'text-outline',
           className,
         )}
       >
@@ -129,7 +135,8 @@ export function SelectKustom({
         <Icon
           name="expand_more"
           className={cn(
-            'shrink-0 text-[20px] text-slate-500 transition-transform',
+            'shrink-0 text-slate-500 transition-transform',
+            polos ? 'text-[18px]' : 'text-[20px]',
             buka && 'rotate-180',
           )}
         />
