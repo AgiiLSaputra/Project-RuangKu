@@ -147,7 +147,6 @@ export function LandingPenyewaPage() {
   const navigate = useNavigate()
   const [kategori, setKategori] = useState<'Semua' | Kategori>('Semua')
   const [lokasi, setLokasi] = useState(CITIES[0])
-  const [tanggalSewa, setTanggalSewa] = useState('Besok, 24 Okt 2026')
   const [kapasitas, setKapasitas] = useState(KAPASITAS_FILTER[2])
   const [caraKerjaFlip, setCaraKerjaFlip] = useState(false)
   const [caraKerjaAlur, setCaraKerjaAlur] = useState<'penyewa' | 'penyedia'>('penyewa')
@@ -219,12 +218,9 @@ export function LandingPenyewaPage() {
                     <label className="font-label-sm text-label-sm uppercase tracking-wider text-slate-500">
                       Tanggal Sewa
                     </label>
-                    <input
-                      type="text"
-                      value={tanggalSewa}
-                      onChange={(e) => setTanggalSewa(e.target.value)}
-                      className="w-full bg-transparent font-title-md text-body-md font-semibold text-on-surface outline-none"
-                    />
+                    <span className="font-title-md text-body-md font-semibold text-on-surface">
+                      Kapan saja
+                    </span>
                   </div>
                 </div>
 
