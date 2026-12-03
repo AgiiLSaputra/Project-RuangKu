@@ -397,13 +397,6 @@ export function CariRuanganPage() {
                 >
                   Reset Semua Filter
                 </Button>
-                <Link
-                  to="/kontak"
-                  className="inline-flex items-center gap-1.5 rounded-full bg-purple-50 px-space-lg py-2.5 font-title-md text-title-md text-primary transition-colors hover:bg-purple-100"
-                >
-                  <Icon name="support_agent" className="text-[18px]" />
-                  <span>Bantuan Concierge Acara</span>
-                </Link>
               </div>
             </section>
           ) : (
