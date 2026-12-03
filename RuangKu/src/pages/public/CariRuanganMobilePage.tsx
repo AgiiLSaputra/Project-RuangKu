@@ -1,5 +1,5 @@
 import { useMemo, useState, type FormEvent } from 'react'
-import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { cn } from '../../lib/cn'
 import { useAuth } from '../../context/AuthContext'
 import { LoginRequiredModal } from '../../components/domain/room/LoginRequiredModal'
@@ -381,28 +381,6 @@ export function CariRuanganMobilePage() {
           </button>
         </section>
       )}
-
-      {/* ============ 6. BANNER BANTUAN CONCIERGE ============ */}
-      <section className="flex items-center gap-4 rounded-lg bg-gradient-to-br from-purple-100 via-pink-100 to-purple-50 p-5 shadow-card">
-        <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-surface-container-lowest shadow-md">
-          <Icon name="support_agent" className="text-[28px] text-secondary" />
-        </span>
-        <div className="flex flex-1 flex-col gap-1">
-          <h3 className="font-headline-sm text-title-md text-on-surface">Tidak Menemukan yang Pas?</h3>
-          <p className="text-body-sm text-on-surface-variant">
-            Tim RuangKu siap bantu reservasi custom untuk event skala besar.
-          </p>
-          <div className="pt-1">
-            <Link
-              to="/kontak"
-              className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-1.5 font-title-md text-label-md text-on-primary shadow-sm transition-colors hover:bg-purple-700"
-            >
-              <span>Bantuan CS Concierge</span>
-              <Icon name="arrow_forward" className="text-[14px]" />
-            </Link>
-          </div>
-        </div>
-      </section>
 
       {/* ============ BOTTOM SHEET FILTER ============ */}
       <Overlay open={filterTerbuka} onClose={() => setFilterTerbuka(false)} labelledBy="judul-filter-katalog">
