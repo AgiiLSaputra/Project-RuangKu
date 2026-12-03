@@ -168,7 +168,7 @@ export function PublicPage() {
                     <Icon name="calendar_month" className="text-[19px]" />
                   </span>
                   <div className="flex min-w-0 flex-col">
-                    <label className="font-label-sm text-label-sm uppercase tracking-wider text-slate-500">
+                    <label className="whitespace-nowrap font-label-sm text-label-sm uppercase tracking-wider text-slate-500">
                       Tanggal Sewa
                     </label>
                     <span className="font-title-md text-body-md font-semibold text-on-surface">
