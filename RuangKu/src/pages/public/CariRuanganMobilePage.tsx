@@ -1,5 +1,5 @@
 import { useMemo, useState, type FormEvent } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { cn } from '../../lib/cn'
 import { useAuth } from '../../context/AuthContext'
 import { LoginRequiredModal } from '../../components/domain/room/LoginRequiredModal'
@@ -10,6 +10,7 @@ import {
   OPSI_KAPASITAS,
   OPSI_URUT,
   PER_MUAT,
+  filterDariQuery,
   filterKeApi,
   jumlahFilterAktif,
   saringRuangan,
@@ -32,6 +33,7 @@ const HARGA_LANGKAH = 100_000
 /** Katalog & pencarian ruangan — varian MOBILE (CariRuanganMobile.html). */
 export function CariRuanganMobilePage() {
   const navigate = useNavigate()
+  const [cariParams] = useSearchParams()
   const { isAuthenticated, user } = useAuth()
   /** Penyedia hanya boleh melihat katalog/detail — tanpa aksi pemesanan. */
   const lihatSaja = user?.peran === 'penyedia'
@@ -45,8 +47,9 @@ export function CariRuanganMobilePage() {
   const [filterTerbuka, setFilterTerbuka] = useState(false)
 
   // Bottom sheet: `draf` = yang dipilih, `dipakai` = setelah "Terapkan".
-  const [draf, setDraf] = useState<Filter>(FILTER_AWAL)
-  const [dipakai, setDipakai] = useState<Filter>(FILTER_AWAL)
+  // Nilai awal diambil dari query URL yang dikirim search bar header landing.
+  const [draf, setDraf] = useState<Filter>(() => filterDariQuery(cariParams))
+  const [dipakai, setDipakai] = useState<Filter>(() => filterDariQuery(cariParams))
 
   // Kata kunci, kota, kapasitas, dan harga disaring server; sisanya di saringRuangan.
   const { ruangan: semua, memuat, galat, muat } = useKatalogRuangan(filterKeApi(kata, dipakai))
