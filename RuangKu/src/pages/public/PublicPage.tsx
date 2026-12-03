@@ -4,7 +4,8 @@ import { Button, ButtonLink } from '../../components/ui/Button'
 import { Icon } from '../../components/ui/Icon'
 import { IKON_KATEGORI } from '../../components/domain/room/infoRuangan'
 import { useKatalogRuangan } from '../../components/domain/room/useRuangan'
-import { CITIES, KAPASITAS_FILTER, KATEGORI_FILTER, type Kategori } from '../../data/seed'
+import { OPSI_KAPASITAS } from '../../components/domain/room/katalog'
+import { CITIES, KATEGORI_FILTER, type Kategori } from '../../data/seed'
 import { rp } from '../../lib/format'
 
 const LABEL_LOKASI: Record<string, string> = {
@@ -96,12 +97,19 @@ export function PublicPage() {
   const navigate = useNavigate()
   const [kategori, setKategori] = useState<'Semua' | Kategori>('Semua')
   const [lokasi, setLokasi] = useState(CITIES[0])
-  const [kapasitas, setKapasitas] = useState(KAPASITAS_FILTER[2])
+  const [kapasitas, setKapasitas] = useState(0)
 
   const katalog = useKatalogRuangan({ kategori: kategori === 'Semua' ? undefined : kategori })
   const daftarRuangan = katalog.ruangan
 
   const keKatalog = () => navigate('/cari-ruangan')
+
+  /** Tombol "Cari Ruangan" membawa filter header ke halaman katalog. */
+  const cariDenganFilter = () => {
+    const p = new URLSearchParams({ kota: lokasi })
+    if (kapasitas > 0) p.set('kapasitas', String(kapasitas))
+    navigate(`/cari-ruangan?${p.toString()}`)
+  }
 
   return (
     <div className="flex flex-col">
@@ -181,19 +189,19 @@ export function PublicPage() {
                     </label>
                     <select
                       value={kapasitas}
-                      onChange={(e) => setKapasitas(e.target.value)}
+                      onChange={(e) => setKapasitas(Number(e.target.value))}
                       className="cursor-pointer bg-transparent font-title-md text-body-md font-semibold text-on-surface outline-none"
                     >
-                      {KAPASITAS_FILTER.map((k) => (
-                        <option key={k} value={k}>
-                          {k}
+                      {OPSI_KAPASITAS.map((o, i) => (
+                        <option key={o.label} value={i}>
+                          {o.singkat}
                         </option>
                       ))}
                     </select>
                   </div>
                 </div>
 
-                <Button size="md" className="mt-2 shrink-0 px-7 md:mt-0" icon="arrow_forward" onClick={keKatalog}>
+                <Button size="md" className="mt-2 shrink-0 px-7 md:mt-0" icon="arrow_forward" onClick={cariDenganFilter}>
                   Cari Ruangan
                 </Button>
               </div>
