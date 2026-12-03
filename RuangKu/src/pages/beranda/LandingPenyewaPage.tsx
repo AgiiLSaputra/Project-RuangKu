@@ -220,14 +220,12 @@ export function LandingPenyewaPage() {
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-purple-100 text-primary">
                     <Icon name="calendar_month" className="text-[19px]" />
                   </span>
-                  <div className="flex min-w-0 flex-col">
-                    <label className="font-label-sm text-label-sm uppercase tracking-wider text-slate-500">
+                  <p className="min-w-0 truncate font-title-md text-body-md font-semibold text-on-surface">
+                    <span className="mr-1.5 font-label-sm text-label-sm font-normal uppercase tracking-wider text-slate-500">
                       Tanggal Sewa
-                    </label>
-                    <span className="font-title-md text-body-md font-semibold text-on-surface">
-                      Kapan saja
                     </span>
-                  </div>
+                    Kapan saja
+                  </p>
                 </div>
 
                 <div className="flex w-full flex-1 items-center gap-2.5 px-4 py-2">
