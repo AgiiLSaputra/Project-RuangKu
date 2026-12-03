@@ -1,4 +1,4 @@
-import type { Kategori, Ruangan } from "../../../data/seed";
+import { CITIES, type Kategori, type Ruangan } from "../../../data/seed";
 import type { FilterKatalogApi } from "../../../services/ruangan";
 
 /** Jumlah kartu awal sebelum tombol "Muat Lebih Banyak" diklik. */
@@ -154,6 +154,30 @@ export function saringRuangan({ kategori, filter, urut, data }: ArgumenCari): Ru
     urutkan.sort((a, b) => b.rating - a.rating || b.ulasan - a.ulasan);
   else urutkan.sort((a, b) => b.ulasan - a.ulasan || b.rating - a.rating);
   return urutkan;
+}
+
+/**
+ * Filter awal dari query URL, dipakai search bar header landing
+ * (`/cari-ruangan?kota=Bandung&kapasitas=2`). Nilai asing diabaikan.
+ */
+export function filterDariQuery(q: URLSearchParams): Filter {
+  const kota = q.get("kota") ?? "";
+  const kapasitas = Number(q.get("kapasitas") ?? 0);
+  const hargaMaks = Number(q.get("hargaMax") ?? 0);
+  return {
+    kota: CITIES.includes(kota) ? kota : FILTER_AWAL.kota,
+    kapasitas:
+      Number.isInteger(kapasitas) &&
+      kapasitas > 0 &&
+      kapasitas < OPSI_KAPASITAS.length
+        ? kapasitas
+        : FILTER_AWAL.kapasitas,
+    hargaMaks:
+      hargaMaks > 0 && hargaMaks < HARGA_MAKS_AWAL
+        ? hargaMaks
+        : FILTER_AWAL.hargaMaks,
+    fasilitas: [],
+  };
 }
 
 /** Jumlah aktif filter — dipakai badge tombol "Filter" di mobile. */
