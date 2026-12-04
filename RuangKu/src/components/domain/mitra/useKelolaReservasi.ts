@@ -100,13 +100,15 @@ export function useKelolaReservasi() {
 
   /** Info satu ruangan dari listing server (nama, kapasitas, tarif). */
   const infoRuangan = useCallback(
-    (id: string) => daftarRuangan.find((l) => l.id === id) ?? null,
+    // Reservasi lama menyimpan slug ruangan, data listing memakai id UUID —
+    // cocokkan keduanya agar kapasitas/progres tidak jatuh ke 0.
+    (id: string) => daftarRuangan.find((l) => l.id === id || l.slug === id) ?? null,
     [daftarRuangan],
   )
 
-  /** Opsi dropdown filter ruangan — diambil dari listing milik mitra. */
+  /** Opsi dropdown filter ruangan — nilai mengikuti `ruanganId` pada reservasi (slug). */
   const opsiRuangan = useMemo(
-    () => [{ id: 'semua', label: 'Semua Ruangan' }, ...daftarRuangan.map((l) => ({ id: l.id, label: l.nama }))],
+    () => [{ id: 'semua', label: 'Semua Ruangan' }, ...daftarRuangan.map((l) => ({ id: l.slug, label: l.nama }))],
     [daftarRuangan],
   )
 
