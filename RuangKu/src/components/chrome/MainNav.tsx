@@ -17,7 +17,7 @@ const itemCls = (aktif: boolean) =>
  * Seksi dashboard jadi dropdown — label tombol mengikuti halaman aktif,
  * isinya menyesuaikan peran (penyewa / mitra).
  */
-export function MainNav() {
+export function MainNav({ ringkas = false }: { ringkas?: boolean } = {}) {
   const { user } = useAuth()
   const { pathname } = useLocation()
   const [buka, setBuka] = useState(false)
@@ -56,8 +56,19 @@ export function MainNav() {
       aria-label="Navigasi utama"
       className="ml-16 hidden min-w-0 items-center gap-1 rounded-full border border-purple-300/70 bg-purple-50/80 p-1.5 shadow-sm md:flex"
     >
-      {tautan.map((t) => (
-        <NavLink key={t.to} to={t.to} end={t.to === '/'} className={({ isActive }) => itemCls(isActive)}>
+      {tautan.map((t, i) => (
+        <NavLink
+          key={t.to}
+          to={t.to}
+          end={t.to === '/'}
+          className={({ isActive }) =>
+            cn(
+              itemCls(isActive),
+              ringkas && i === 1 && 'hidden lg:flex',
+              ringkas && i > 1 && 'hidden xl:flex',
+            )
+          }
+        >
           {t.label}
         </NavLink>
       ))}
