@@ -25,7 +25,7 @@ export function PublicHeader() {
           <Logo />
         </Link>
 
-        <MainNav />
+        <MainNav ringkas />
 
         <div className="flex shrink-0 items-center gap-3">
           {isAuthenticated ? (
@@ -35,7 +35,7 @@ export function PublicHeader() {
                 to={user?.peran === 'penyedia' ? '/dashboard-penyedia' : '/beranda'}
                 className="flex min-w-0 items-center gap-2.5"
               >
-                <span className="hidden min-w-0 text-right leading-tight sm:block">
+                <span className="hidden min-w-0 text-right leading-tight xl:block">
                   <span className="block truncate font-title-md text-body-sm font-semibold text-on-surface">
                     {user?.nama}
                   </span>
