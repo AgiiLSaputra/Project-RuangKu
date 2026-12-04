@@ -2,7 +2,7 @@ import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from 'reac
 import { cn } from '../../lib/cn'
 import { Icon } from './Icon'
 
-type Variant = 'primary' | 'outline' | 'ghost' | 'danger' | 'soft'
+type Variant = 'primary' | 'outline' | 'ghost' | 'danger' | 'soft' | 'light'
 type Size = 'sm' | 'md' | 'lg'
 
 const VARIANTS: Record<Variant, string> = {
@@ -10,6 +10,8 @@ const VARIANTS: Record<Variant, string> = {
   outline: 'border-[1.5px] border-primary text-primary bg-white hover:bg-purple-100',
   ghost: 'text-primary hover:bg-purple-100',
   soft: 'bg-purple-100 text-primary hover:bg-purple-300/60',
+  /** Tombol terang di atas panel gradasi gelap (mis. CTA mitra). */
+  light: 'bg-surface-container-lowest text-primary shadow-card hover:bg-purple-50',
   danger: 'bg-status-full-bg text-status-full border border-status-full/30 hover:bg-status-full hover:text-white',
 }
 
