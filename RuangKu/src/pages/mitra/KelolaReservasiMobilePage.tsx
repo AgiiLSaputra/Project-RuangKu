@@ -201,11 +201,11 @@ export function KelolaReservasiMobilePage() {
       </section>
 
       {/* Kartu ringkasan — carousel horizontal */}
-      <section className="flex gap-space-sm overflow-x-auto pb-1 no-scrollbar">
+      <section className="flex snap-x snap-mandatory gap-space-sm overflow-x-auto pb-1 no-scrollbar">
         {kartu.map((k) => (
           <article
             key={k.eyebrow}
-            className={cn('flex w-64 shrink-0 flex-col justify-between rounded-2xl p-space-md shadow-card', k.panel)}
+            className={cn('flex w-64 shrink-0 snap-start flex-col justify-between rounded-2xl p-space-md shadow-card', k.panel)}
           >
             <div className="flex items-center justify-between gap-2">
               <span className={cn('font-label-sm uppercase tracking-wider', k.teks)}>{k.eyebrow}</span>
@@ -288,8 +288,36 @@ export function KelolaReservasiMobilePage() {
       </section>
 
       {/* Daftar kartu reservasi */}
-      <section className="flex flex-col gap-space-md">
-        {kelola.barisHalaman.map((r) => {
+      <section aria-busy={kelola.memuat} className="flex flex-col gap-space-md">
+        {kelola.memuat ? (
+          Array.from({ length: 2 }).map((_, i) => (
+            <article
+              key={`memuat-${i}`}
+              aria-hidden="true"
+              className="flex flex-col gap-space-sm rounded-2xl bg-surface-container-lowest p-space-md shadow-card"
+            >
+              <div className="h-5 w-40 animate-pulse rounded-full bg-purple-100" />
+              <div className="h-10 animate-pulse rounded-xl bg-purple-50" />
+              <div className="h-12 animate-pulse rounded-xl bg-purple-50" />
+              <div className="h-24 animate-pulse rounded-xl bg-purple-50" />
+            </article>
+          ))
+        ) : kelola.galat ? (
+          <div className="flex flex-col items-center gap-space-sm rounded-2xl bg-surface-container-lowest px-space-md py-space-xl text-center shadow-card">
+            <Icon name="cloud_off" className="text-[32px] text-slate-500" />
+            <p className="font-title-md text-title-md text-on-surface">Gagal memuat reservasi</p>
+            <p className="font-body-sm text-body-sm text-slate-500">{kelola.galat}</p>
+            <button
+              type="button"
+              onClick={kelola.muat}
+              className="mt-1 inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-2 font-title-md text-title-md text-on-primary shadow-sm transition-all active:scale-95"
+            >
+              <Icon name="refresh" className="text-[18px]" />
+              <span>Coba lagi</span>
+            </button>
+          </div>
+        ) : (
+          kelola.barisHalaman.map((r) => {
           const info = kelola.infoRuangan(r.ruanganId)
           const kanan = kodeKanan(r)
           const bayar = STATUS_BAYAR[r.status]
@@ -308,9 +336,9 @@ export function KelolaReservasiMobilePage() {
               </div>
 
               {/* Kode booking + salin + label status pembayaran */}
-              <div className="flex items-center justify-between gap-space-sm rounded-xl bg-purple-50 px-3 py-2">
-                <div className="flex min-w-0 items-center gap-1.5">
-                  <span className="select-all truncate font-label-sm font-semibold text-primary">{r.kode}</span>
+              <div className="flex flex-wrap items-center gap-x-space-sm gap-y-1 rounded-xl bg-purple-50 px-3 py-2">
+                <div className="flex min-w-0 shrink-0 items-center gap-1.5">
+                  <span className="select-all whitespace-nowrap font-label-sm font-semibold text-primary">{r.kode}</span>
                   <button
                     type="button"
                     onClick={() => salin(r.kode)}
@@ -324,7 +352,7 @@ export function KelolaReservasiMobilePage() {
                     />
                   </button>
                 </div>
-                <span className={cn('shrink-0 font-label-sm font-semibold', kanan.kelas)}>{kanan.teks}</span>
+                <span className={cn('ml-auto shrink-0 font-label-sm font-semibold', kanan.kelas)}>{kanan.teks}</span>
               </div>
 
               {/* Penyewa */}
@@ -358,9 +386,11 @@ export function KelolaReservasiMobilePage() {
 
               {/* Ruangan, kapasitas, jadwal & jeda sterilisasi */}
               <div className="flex flex-col gap-1.5 rounded-xl bg-surface-container-low p-3">
-                <div className="flex items-center gap-2">
-                  <Icon name={ikonKategori(info?.kategori)} className="shrink-0 text-[18px] text-primary" />
-                  <span className="truncate font-body-sm font-medium text-on-surface">{info?.nama ?? r.ruanganNama ?? '-'}</span>
+                <div className="flex items-start gap-2">
+                  <Icon name={ikonKategori(info?.kategori)} className="mt-0.5 shrink-0 text-[18px] text-primary" />
+                  <span className="line-clamp-2 min-w-0 text-pretty font-body-sm font-medium leading-snug text-on-surface">
+                    {info?.nama ?? r.ruanganNama ?? '-'}
+                  </span>
                 </div>
                 <p className="pl-6 font-body-sm text-body-sm text-slate-500">
                   {info?.kota} (Kapasitas: {r.tamu} / {info?.kapasitasMax ?? 0} Pax)
@@ -400,7 +430,7 @@ export function KelolaReservasiMobilePage() {
               </div>
 
               {/* Total tarif & status pembayaran */}
-              <div className="flex items-end justify-between gap-space-sm pt-1">
+              <div className="flex flex-wrap items-end justify-between gap-space-sm pt-1">
                 <div className="flex min-w-0 flex-col">
                   <span className="font-body-sm text-body-sm text-slate-500">Total Tarif Sewa</span>
                   <span
@@ -412,7 +442,7 @@ export function KelolaReservasiMobilePage() {
                     {rp(r.total)}
                   </span>
                 </div>
-                <div className="flex min-w-0 flex-col items-end text-right">
+                <div className="ml-auto flex min-w-0 flex-col items-end text-right">
                   <span className="truncate font-body-sm font-medium text-on-surface-variant">
                     {r.lunas ? 'Lunas Terverifikasi' : r.metode}
                   </span>
@@ -424,9 +454,9 @@ export function KelolaReservasiMobilePage() {
               <AksiKartu r={r} kelola={kelola} />
             </article>
           )
-        })}
+        }))}
 
-        {!kelola.adaHasil && (
+        {!kelola.memuat && !kelola.galat && !kelola.adaHasil && (
           <div className="flex flex-col items-center gap-space-sm rounded-2xl bg-surface-container-lowest px-space-md py-space-xl text-center shadow-card">
             <Icon name="search_off" className="text-[32px] text-slate-500" />
             <p className="font-title-md text-title-md text-on-surface">Tidak ada reservasi</p>
@@ -438,7 +468,8 @@ export function KelolaReservasiMobilePage() {
       </section>
 
       {/* Paginasi */}
-      <section className="flex flex-col items-center gap-space-sm">
+      {!kelola.memuat && !kelola.galat && kelola.adaHasil && (
+        <section className="flex flex-col items-center gap-space-sm">
         <p className="text-center font-body-sm text-body-sm text-on-surface-variant">
           Menampilkan <span className="font-semibold text-on-surface">{awalTampil} - {akhirTampil}</span> dari{' '}
           <span className="font-semibold text-on-surface">{kelola.tersaring.length}</span> total reservasi
@@ -480,7 +511,8 @@ export function KelolaReservasiMobilePage() {
             <Icon name="chevron_right" className="text-[18px]" />
           </button>
         </div>
-      </section>
+        </section>
+      )}
 
       {/* Catatan operasional */}
       <section className="flex items-start gap-space-sm rounded-2xl bg-purple-100 p-space-md">
