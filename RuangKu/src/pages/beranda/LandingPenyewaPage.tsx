@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { Button, ButtonLink } from '../../components/ui/Button'
 import { Icon } from '../../components/ui/Icon'
 import { useKatalogRuangan } from '../../components/domain/room/useRuangan'
@@ -7,14 +7,6 @@ import { OPSI_KAPASITAS } from '../../components/domain/room/katalog'
 import { SelectKustom } from '../../components/ui/SelectKustom'
 import { CITIES, KATEGORI_FILTER, type Kategori } from '../../data/seed'
 import { rp } from '../../lib/format'
-
-const LABEL_LOKASI: Record<string, string> = {
-  Jakarta: 'Jakarta (Semua Wilayah)',
-  Bandung: 'Bandung, Jawa Barat',
-  Surabaya: 'Surabaya, Jawa Timur',
-  Yogyakarta: 'Yogyakarta & Sekitarnya',
-  Semarang: 'Semarang, Jawa Tengah',
-}
 
 const IKON_KATEGORI: Record<Kategori, string> = {
   Ballroom: 'apartment',
@@ -173,9 +165,9 @@ export function LandingPenyewaPage() {
           <div className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-secondary/20 blur-3xl" />
           <div className="pointer-events-none absolute bottom-10 left-1/4 h-80 w-80 rounded-full bg-purple-500/25 blur-2xl" />
 
-          <div className="relative z-10 mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-space-xl lg:grid-cols-12">
+          <div className="relative z-10 mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-space-xl xl:grid-cols-12">
             {/* Kolom kiri: copywriting, social proof & search bar */}
-            <div className="flex flex-col items-start lg:col-span-7">
+            <div className="flex flex-col items-start xl:col-span-7">
               <div className="mb-space-lg inline-flex items-center gap-space-xs rounded-full bg-surface-container-lowest/95 px-space-md py-1.5 shadow-card backdrop-blur-md">
                 <Icon name="star" filled className="text-[18px] text-status-occupied" />
                 <span className="font-title-md text-label-md font-semibold text-on-surface">Terpercaya 4.9</span>
@@ -196,46 +188,46 @@ export function LandingPenyewaPage() {
               </p>
 
               {/* Search bar pil */}
-              <div className="flex w-full flex-col items-center gap-2 rounded-full bg-surface-container-lowest/95 p-2.5 shadow-card backdrop-blur-xl sm:p-3 md:flex-row">
-                <div className="flex w-full flex-1 items-center gap-2.5 border-b border-slate-300/60 px-4 py-2 md:border-b-0 md:border-r">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-purple-100 text-primary">
-                    <Icon name="location_on" className="text-[19px]" />
+              <div className="flex w-full flex-col items-center gap-2 rounded-full bg-surface-container-lowest/95 p-2.5 shadow-card backdrop-blur-xl md:flex-row sm:p-3">
+                <div className="flex w-full min-w-0 flex-[1.35] items-center gap-2 border-b border-slate-300/60 px-3 py-2 md:border-b-0 md:border-r">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-purple-100 text-primary">
+                    <Icon name="location_on" className="text-[18px]" />
                   </span>
                   <div className="flex min-w-0 flex-col">
-                    <label className="font-label-sm text-label-sm uppercase tracking-wider text-slate-500">
-                      Lokasi / Kota
+                    <label className="whitespace-nowrap font-label-sm text-label-sm uppercase tracking-wider text-slate-500">
+                      Lokasi
                     </label>
                     <SelectKustom
                       label="Lokasi / Kota"
                       polos
                       value={lokasi}
                       onChange={setLokasi}
-                      ops={CITIES.map((c) => ({ nilai: c, label: LABEL_LOKASI[c] ?? c }))}
+                      ops={CITIES.map((c) => ({ nilai: c, label: c }))}
                       menuClassName="min-w-56"
                     />
                   </div>
                 </div>
 
-                <div className="flex w-full flex-1 items-center gap-2.5 border-b border-slate-300/60 px-4 py-2 md:border-b-0 md:border-r">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-purple-100 text-primary">
-                    <Icon name="calendar_month" className="text-[19px]" />
+                <div className="flex w-full min-w-0 flex-[1.1] items-center gap-2 border-b border-slate-300/60 px-3 py-2 md:border-b-0 md:border-r">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-purple-100 text-primary">
+                    <Icon name="calendar_month" className="text-[18px]" />
                   </span>
                   <div className="flex min-w-0 flex-col">
                     <label className="whitespace-nowrap font-label-sm text-label-sm uppercase tracking-wider text-slate-500">
-                      Tanggal Sewa
+                      Tanggal
                     </label>
-                    <span className="font-title-md text-body-md font-semibold text-on-surface">
+                    <span className="truncate font-title-md text-body-md font-semibold text-on-surface">
                       Kapan saja
                     </span>
                   </div>
                 </div>
 
-                <div className="flex w-full flex-1 items-center gap-2.5 px-4 py-2">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-purple-100 text-primary">
-                    <Icon name="group" className="text-[19px]" />
+                <div className="flex w-full min-w-0 flex-[1.25] items-center gap-2 px-3 py-2">
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-purple-100 text-primary">
+                    <Icon name="group" className="text-[18px]" />
                   </span>
                   <div className="flex min-w-0 flex-col">
-                    <label className="font-label-sm text-label-sm uppercase tracking-wider text-slate-500">
+                    <label className="whitespace-nowrap font-label-sm text-label-sm uppercase tracking-wider text-slate-500">
                       Kapasitas
                     </label>
                     <SelectKustom
@@ -243,7 +235,10 @@ export function LandingPenyewaPage() {
                       polos
                       value={String(kapasitas)}
                       onChange={(v) => setKapasitas(Number(v))}
-                      ops={OPSI_KAPASITAS.map((o, i) => ({ nilai: String(i), label: o.singkat }))}
+                      ops={OPSI_KAPASITAS.map((o, i) => ({
+                        nilai: String(i),
+                        label: o.singkat === 'Semua Kapasitas' ? 'Semua' : o.singkat,
+                      }))}
                       menuClassName="min-w-56"
                     />
                   </div>
@@ -277,8 +272,9 @@ export function LandingPenyewaPage() {
             </div>
 
             {/* Kolom kanan: mockup aplikasi melayang */}
-            <div className="relative mt-8 flex justify-center lg:col-span-5 lg:mt-0 lg:justify-end">
-              <div className="relative z-20 w-[310px] rounded-lg border-4 border-purple-300/40 bg-surface-container-lowest p-4 shadow-soft-purple sm:w-[340px]">
+            <div className="relative mt-8 flex justify-center xl:col-span-5 xl:mt-0 xl:justify-end">
+              <div className="relative w-[310px] sm:w-[340px]">
+                <div className="relative z-20 w-full rounded-lg border-4 border-purple-300/40 bg-surface-container-lowest p-4 shadow-soft-purple">
                 <div className="mx-auto mb-3 h-4 w-24 rounded-full bg-slate-300/50" />
 
                 <div className="flex items-center justify-between border-b border-purple-100 pb-3">
@@ -339,35 +335,35 @@ export function LandingPenyewaPage() {
                 </div>
 
                 <div className="mt-3 text-center">
-                  <button
-                    type="button"
-                    onClick={keKatalog}
-                    className="w-full rounded-full bg-primary py-2 font-title-md text-xs text-on-primary shadow-card transition-opacity hover:opacity-90"
+                  <Link
+                    to="/cari-ruangan"
+                    className="block w-full rounded-full bg-primary py-2 font-title-md text-xs text-on-primary shadow-card transition-opacity hover:opacity-90"
                   >
                     Periksa Jadwal Lainnya
-                  </button>
+                  </Link>
                 </div>
-              </div>
+                </div>
 
-              {/* Kartu mikro melayang */}
-              <div className="absolute -left-6 top-16 z-30 flex animate-bounce items-center gap-3 rounded bg-surface-container-lowest/95 px-4 py-3 shadow-card backdrop-blur-md sm:-left-10">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-status-available-bg text-status-available">
-                  <Icon name="verified" className="text-[22px]" />
-                </span>
-                <div>
-                  <p className="font-title-md text-xs font-bold text-on-surface">Ruang Terkonfirmasi</p>
-                  <p className="font-label-sm text-[11px] font-semibold text-status-available">
-                    Instant Booking Active
-                  </p>
+                {/* Kartu mikro melayang — menempel di tepi mockup, tidak menutupi judul/kartu utama. */}
+                <div className="absolute -left-6 -top-8 z-30 flex items-center gap-3 rounded bg-surface-container-lowest/95 px-4 py-3 shadow-card backdrop-blur-md sm:-left-10">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-status-available-bg text-status-available">
+                    <Icon name="verified" className="text-[22px]" />
+                  </span>
+                  <div>
+                    <p className="font-title-md text-xs font-bold text-on-surface">Ruang Terkonfirmasi</p>
+                    <p className="font-label-sm text-[11px] font-semibold text-status-available">
+                      Pemesanan instan aktif
+                    </p>
+                  </div>
                 </div>
-              </div>
-              <div className="absolute -right-4 bottom-16 z-30 flex items-center gap-3 rounded bg-surface-container-lowest/95 px-4 py-3 shadow-card backdrop-blur-md sm:-right-8">
-                <span className="flex h-10 w-10 items-center justify-center rounded-full bg-pink-100 text-secondary">
-                  <Icon name="groups" className="text-[20px]" />
-                </span>
-                <div>
-                  <p className="font-title-md text-xs font-bold text-on-surface">Kapasitas 120 Pax</p>
-                  <p className="text-[11px] text-slate-500">Boardroom &amp; Stage Ready</p>
+                <div className="absolute -bottom-10 right-4 z-30 flex items-center gap-3 rounded bg-surface-container-lowest/95 px-4 py-3 shadow-card backdrop-blur-md sm:-bottom-12">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full bg-pink-100 text-secondary">
+                    <Icon name="groups" className="text-[20px]" />
+                  </span>
+                  <div>
+                    <p className="font-title-md text-xs font-bold text-on-surface">Kapasitas 120 Pax</p>
+                    <p className="text-[11px] text-slate-500">Siap rapat &amp; panggung</p>
+                  </div>
                 </div>
               </div>
             </div>
@@ -382,13 +378,13 @@ export function LandingPenyewaPage() {
             {STATISTIK.map((s) => (
               <div
                 key={s.angka}
-                className="flex items-center gap-space-md rounded-lg bg-surface-container-lowest p-space-lg shadow-card"
+                className="flex items-center gap-space-md rounded-lg bg-surface-container-lowest p-space-lg shadow-card md:flex-col md:items-start xl:flex-row xl:items-center"
               >
                 <span className={`flex h-16 w-16 shrink-0 items-center justify-center rounded ${s.panel}`}>
                   <Icon name={s.ikon} className="text-[32px]" />
                 </span>
-                <div>
-                  <div className="flex items-baseline gap-1">
+                <div className="min-w-0">
+                  <div className="flex flex-col items-start xl:flex-row xl:items-baseline xl:gap-x-1">
                     <h3 className={`font-display text-[32px] font-extrabold ${s.warna}`}>{s.angka}</h3>
                     <span className="font-label-sm text-xs font-semibold text-secondary">{s.label}</span>
                   </div>
@@ -398,13 +394,16 @@ export function LandingPenyewaPage() {
               </div>
             ))}
           </div>
+          <p className="mt-space-sm text-center font-label-sm text-label-sm text-slate-500">
+            Angka pada halaman ini adalah data ilustratif untuk demo.
+          </p>
         </div>
       </section>
 
       {/* ============ SECTION 3: KATALOG RUANGAN ============ */}
       <section className="w-full bg-purple-50 px-margin py-space-xl lg:px-margin-desktop">
         <div className="mx-auto max-w-[1200px]">
-          <div className="mb-space-xl flex flex-col justify-between gap-4 md:flex-row md:items-end">
+          <div className="mb-space-xl flex flex-col justify-between gap-4 xl:flex-row xl:items-end">
             <div>
               <h2 className="font-headline-lg text-headline-lg font-bold text-on-surface">
                 Rekomendasi Ruangan Terpopuler
@@ -414,8 +413,8 @@ export function LandingPenyewaPage() {
               </p>
             </div>
 
-            {/* Pill filter kategori — state */}
-            <div className="flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar md:pb-0">
+            {/* Pill filter kategori — interaktif */}
+            <div className="flex flex-wrap items-center gap-2 pb-0 xl:justify-end">
               {KATEGORI_FILTER.map((k) => {
                 const aktif = kategori === k
                 return (
@@ -465,6 +464,8 @@ export function LandingPenyewaPage() {
                     <img
                       alt={r.nama}
                       src={r.foto[0]}
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     <span className="absolute right-3 top-3 flex items-center gap-1 rounded-full bg-surface-container-lowest/95 px-2.5 py-1 font-title-md text-xs font-bold text-on-surface shadow-card">
@@ -475,9 +476,15 @@ export function LandingPenyewaPage() {
 
                   <div className="flex flex-1 flex-col justify-between p-space-lg">
                     <div>
-                      <div className="mb-1 flex items-center gap-1.5 text-body-sm text-slate-500">
-                        <Icon name="location_on" className="text-[16px] text-primary" />
-                        {r.kota}
+                      <div className="mb-1 flex items-center justify-between gap-2 text-body-sm text-slate-500">
+                        <span className="flex min-w-0 items-center gap-1.5">
+                          <Icon name="location_on" className="shrink-0 text-[16px] text-primary" />
+                          <span className="truncate">{r.kota}</span>
+                        </span>
+                        <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-purple-50 px-2.5 py-1 font-label-sm text-[11px] font-semibold text-primary">
+                          <Icon name={IKON_KATEGORI[r.kategori]} className="text-[14px]" />
+                          {r.kategori}
+                        </span>
                       </div>
                       <h3 className="font-title-md text-[18px] font-bold text-on-surface transition-colors group-hover:text-primary">
                         {r.nama}
@@ -496,13 +503,6 @@ export function LandingPenyewaPage() {
                           </span>
                         ))}
                       </div>
-
-                      <span
-                        className="mb-1 mt-2 inline-flex w-fit items-center gap-1 rounded-full bg-purple-50 px-3 py-1 font-label-sm text-xs font-semibold text-primary"
-                      >
-                        <Icon name={IKON_KATEGORI[r.kategori]} className="text-[14px]" />
-                        {r.kategori}
-                      </span>
                     </div>
 
                     <div className="mt-space-md flex items-center justify-between border-t border-slate-300/50 pt-space-md">
@@ -513,13 +513,12 @@ export function LandingPenyewaPage() {
                           <span className="text-body-sm font-normal text-slate-500">/jam</span>
                         </p>
                       </div>
-                      <button
-                        type="button"
-                        onClick={() => navigate(`/ruangan/${r.id}`)}
+                      <Link
+                        to={`/ruangan/${r.id}`}
                         className="rounded-full bg-purple-100 px-4 py-2 font-title-md text-xs font-bold text-primary transition-colors hover:bg-primary hover:text-on-primary"
                       >
                         Lihat Detail
-                      </button>
+                      </Link>
                     </div>
                   </div>
                 </article>
@@ -528,9 +527,18 @@ export function LandingPenyewaPage() {
           )}
 
           <div className="mt-space-xl text-center">
-            <Button variant="outline" size="lg" icon="east" onClick={keKatalog}>
+            <ButtonLink
+              href="/cari-ruangan"
+              onClick={(e) => {
+                e.preventDefault()
+                keKatalog()
+              }}
+              variant="outline"
+              size="lg"
+              icon="east"
+            >
               Jelajahi Semua 500+ Ruangan
-            </Button>
+            </ButtonLink>
           </div>
         </div>
       </section>
@@ -604,6 +612,7 @@ export function LandingPenyewaPage() {
                       e.preventDefault()
                       navigate('/daftar')
                     }}
+                    variant="light"
                     size="lg"
                     icon="arrow_forward"
                   >
