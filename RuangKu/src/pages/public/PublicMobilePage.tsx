@@ -153,7 +153,7 @@ export function PublicMobilePage() {
                 <Icon name="group" className="text-[18px] text-purple-500" />
                 <div className="flex min-w-0 flex-col">
                   <span className="font-label-sm text-label-sm text-slate-500">Kapasitas</span>
-                  <span className="truncate font-title-md text-body-sm text-on-surface">150 - 500 Orang</span>
+                  <span className="truncate font-title-md text-body-sm text-on-surface">150–500 pax</span>
                 </div>
               </div>
             </div>
@@ -165,16 +165,16 @@ export function PublicMobilePage() {
 
           {/* Widget jadwal hari ini — 4 chip jam interaktif */}
           <div className="mt-4 rounded bg-surface-container-low p-3 pt-3.5">
-            <div className="mb-2 flex items-center justify-between">
+            <div className="mb-2 flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
               <span className="flex items-center gap-1.5 font-label-md text-label-md font-medium text-on-surface">
                 <Icon name="schedule" className="text-[16px] text-primary" />
-                Jadwal Ruang Hari Ini
+                <span className="whitespace-nowrap">Jadwal Hari Ini</span>
               </span>
-              <span className="rounded-full bg-purple-100 px-2 py-0.5 font-label-sm text-label-sm text-purple-700">
-                Otomatis Terkunci
+              <span className="shrink-0 whitespace-nowrap rounded-full bg-purple-100 px-2 py-0.5 font-label-sm text-label-sm text-purple-700">
+                Terkunci
               </span>
             </div>
-            <div className="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
+            <div className="grid grid-cols-2 gap-1.5">
               {CHIP_JAM.map((c, i) => {
                 const aktif = jamAktif === i
                 return (
@@ -183,7 +183,7 @@ export function PublicMobilePage() {
                     type="button"
                     aria-pressed={aktif}
                     onClick={() => setJamAktif(i)}
-                    className={`flex-1 rounded px-2 py-1 text-center transition-all ${
+                    className={`rounded px-2 py-1.5 text-center transition-all ${
                       aktif ? `${c.panel} ring-2 ring-primary ring-offset-1` : c.panel
                     }`}
                   >
@@ -212,6 +212,9 @@ export function PublicMobilePage() {
             </div>
           ))}
         </div>
+        <p className="mt-2 text-center font-label-sm text-label-sm text-slate-500">
+          Angka ilustratif untuk demo.
+        </p>
       </section>
 
       {/* ============ 3. KATALOG ============ */}
@@ -229,7 +232,7 @@ export function PublicMobilePage() {
             type="button"
             onClick={bukaFilter}
             aria-expanded={filterTerbuka}
-            className={`flex items-center rounded-full px-3 py-1.5 font-title-md text-body-sm transition-colors ${
+            className={`flex items-center gap-1.5 rounded-full px-3 py-1.5 font-title-md text-body-sm transition-colors ${
               filterTerbuka ? 'bg-purple-100 text-primary' : 'text-primary hover:text-purple-700'
             }`}
           >
@@ -283,7 +286,13 @@ export function PublicMobilePage() {
               className="flex flex-col overflow-hidden rounded-lg bg-surface-container-lowest shadow-sm transition-shadow hover:shadow-md"
             >
               <div className="relative h-44 w-full overflow-hidden">
-                <img alt={r.nama} src={r.foto[0]} className="h-full w-full object-cover" />
+                <img
+                  alt={r.nama}
+                  src={r.foto[0]}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover"
+                />
                 <span
                   className={`absolute left-3 top-3 rounded-full px-2.5 py-1 font-label-sm text-label-sm font-semibold shadow-sm ${
                     i === 0 ? 'bg-status-available-bg text-status-available' : 'bg-status-occupied-bg text-status-occupied'
@@ -329,13 +338,12 @@ export function PublicMobilePage() {
                       <span className="text-body-sm font-normal text-slate-500">/jam</span>
                     </span>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => navigate(`/ruangan/${r.id}`)}
+                  <Link
+                    to={`/ruangan/${r.id}`}
                     className="rounded-full bg-primary px-4 py-2 font-title-md text-body-sm text-on-primary shadow-sm transition-colors hover:bg-purple-700"
                   >
                     Lihat Detail
-                  </button>
+                  </Link>
                 </div>
               </div>
             </article>
