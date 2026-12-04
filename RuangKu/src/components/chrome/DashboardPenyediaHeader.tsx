@@ -24,12 +24,13 @@ export function DashboardPenyediaHeader() {
           <Logo />
         </Link>
 
-        <MainNav />
+        <MainNav ringkas />
 
         <div className="flex shrink-0 items-center gap-3">
-          {/* Tanda akun disamakan dengan AdminTopBar: nama + email di kiri, ikon di kanan. */}
+          {/* Tanda akun disamakan dengan AdminTopBar: nama + email di kiri, ikon di kanan.
+              Di bawah xl hanya avatar — nama panjang akan mendesak nav pada layar tablet. */}
           <Link to="/pengaturan-penyedia" className="flex min-w-0 items-center gap-2.5">
-            <span className="hidden min-w-0 text-right leading-tight sm:block">
+            <span className="hidden min-w-0 text-right leading-tight xl:block">
               <span className="block truncate font-title-md text-body-sm font-semibold text-on-surface">
                 {user?.nama ?? 'Penyedia'}
               </span>
