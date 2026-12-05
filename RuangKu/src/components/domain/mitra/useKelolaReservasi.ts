@@ -21,7 +21,6 @@ export const UKURAN_HALAMAN = 6
 
 /** Isi form "Usulkan Jadwal Baru" — durasi tetap mengikuti reservasi (FR-D1). */
 export interface FormUsulanJadwal {
-  /** Nilai `<input type="date">` (YYYY-MM-DD). */
   tanggal: string
   jamMulai: string
   catatan: string
