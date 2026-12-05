@@ -168,11 +168,13 @@ export function LandingPenyewaPage() {
           <div className="relative z-10 mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-space-xl xl:grid-cols-12">
             {/* Kolom kiri: copywriting, social proof & search bar */}
             <div className="flex flex-col items-start xl:col-span-7">
-              <div className="mb-space-lg inline-flex items-center gap-space-xs rounded-full bg-surface-container-lowest/95 px-space-md py-1.5 shadow-card backdrop-blur-md">
+              <div className="mb-space-lg inline-flex flex-wrap items-center gap-x-space-xs gap-y-1 rounded-full bg-surface-container-lowest/95 px-space-md py-1.5 shadow-card backdrop-blur-md">
                 <Icon name="star" filled className="text-[18px] text-status-occupied" />
-                <span className="font-title-md text-label-md font-semibold text-on-surface">Terpercaya 4.9</span>
-                <span className="mx-1 h-1.5 w-1.5 rounded-full bg-slate-300" />
-                <span className="text-body-sm text-slate-500">10.000+ Pengguna Aktif</span>
+                <span className="whitespace-nowrap font-title-md text-label-md font-semibold text-on-surface">
+                  Terpercaya 4.9
+                </span>
+                <span className="mx-1 hidden h-1.5 w-1.5 rounded-full bg-slate-300 sm:block" />
+                <span className="whitespace-nowrap text-body-sm text-slate-500">10.000+ Pengguna Aktif</span>
               </div>
 
               <h1 className="font-display text-display mb-space-md font-extrabold tracking-tight text-on-primary">
@@ -188,7 +190,7 @@ export function LandingPenyewaPage() {
               </p>
 
               {/* Search bar pil */}
-              <div className="flex w-full flex-col items-center gap-2 rounded-full bg-surface-container-lowest/95 p-2.5 shadow-card backdrop-blur-xl md:flex-row sm:p-3">
+              <div className="flex w-full flex-col items-center gap-2 rounded-2xl bg-surface-container-lowest/95 p-2.5 shadow-card backdrop-blur-xl md:flex-row md:rounded-full sm:p-3">
                 <div className="flex w-full min-w-0 flex-[1.35] items-center gap-2 border-b border-slate-300/60 px-3 py-2 md:border-b-0 md:border-r">
                   <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-purple-100 text-primary">
                     <Icon name="location_on" className="text-[18px]" />
@@ -273,7 +275,7 @@ export function LandingPenyewaPage() {
 
             {/* Kolom kanan: mockup aplikasi melayang */}
             <div className="relative mt-8 flex justify-center xl:col-span-5 xl:mt-0 xl:justify-end">
-              <div className="relative w-[310px] sm:w-[340px]">
+              <div className="relative w-full max-w-[340px]">
                 <div className="relative z-20 w-full rounded-lg border-4 border-purple-300/40 bg-surface-container-lowest p-4 shadow-soft-purple">
                 <div className="mx-auto mb-3 h-4 w-24 rounded-full bg-slate-300/50" />
 
@@ -345,7 +347,7 @@ export function LandingPenyewaPage() {
                 </div>
 
                 {/* Kartu mikro melayang — menempel di tepi mockup, tidak menutupi judul/kartu utama. */}
-                <div className="absolute -left-6 -top-8 z-30 flex items-center gap-3 rounded bg-surface-container-lowest/95 px-4 py-3 shadow-card backdrop-blur-md sm:-left-10">
+                <div className="absolute left-0 -top-8 z-30 flex items-center gap-3 rounded bg-surface-container-lowest/95 px-4 py-3 shadow-card backdrop-blur-md sm:-left-10">
                   <span className="flex h-10 w-10 items-center justify-center rounded-full bg-status-available-bg text-status-available">
                     <Icon name="verified" className="text-[22px]" />
                   </span>
@@ -605,7 +607,7 @@ export function LandingPenyewaPage() {
                   Maksimalkan pendapatan ruang Anda dengan sistem reservasi digital otomatis, pengelolaan jadwal
                   bebas bentrok, dan akses ke ribuan calon penyewa korporat setiap bulan.
                 </p>
-                <div className="flex flex-wrap items-center gap-space-md">
+                <div className="flex flex-col items-stretch gap-space-md sm:flex-row sm:flex-wrap sm:items-center">
                   <ButtonLink
                     href="/daftar"
                     onClick={(e) => {
@@ -615,6 +617,7 @@ export function LandingPenyewaPage() {
                     variant="light"
                     size="lg"
                     icon="arrow_forward"
+                    className="w-full px-3! text-[13px]! sm:w-auto sm:px-8! sm:text-[15px]!"
                   >
                     Daftar Jadi Penyedia Sekarang
                   </ButtonLink>
@@ -622,7 +625,7 @@ export function LandingPenyewaPage() {
                     type="button"
                     onClick={() => setCaraKerjaFlip((v) => !v)}
                     aria-pressed={caraKerjaFlip}
-                    className="inline-flex h-14 items-center gap-2 rounded-full bg-surface-container-lowest/15 px-6 font-title-md text-sm font-semibold text-on-primary transition-colors hover:bg-surface-container-lowest/25"
+                    className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-full bg-surface-container-lowest/15 px-3 font-title-md text-[13px] font-semibold text-on-primary transition-colors hover:bg-surface-container-lowest/25 sm:w-auto sm:px-6 sm:text-sm"
                   >
                     <Icon name="help" className="text-[18px]" />
                     {caraKerjaFlip ? 'Tutup Cara Kerja' : 'Pelajari Cara Kerja'}
