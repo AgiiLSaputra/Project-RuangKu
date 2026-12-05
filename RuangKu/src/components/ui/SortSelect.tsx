@@ -11,11 +11,8 @@ interface SortSelectProps {
   opsi: OpsiPilihan[]
   nilai: string
   onPilih: (id: string) => void
-  /** Label aksesibel (aria-label) untuk tombol pemicu. */
   label: string
-  /** Ikon kiri pada tombol pemicu — mis. "tune" di mobile. */
   ikonKiri?: string
-  /** Gaya tombol pemicu (tinggi, warna, font) diatur tiap halaman. */
   className?: string
 }
 
