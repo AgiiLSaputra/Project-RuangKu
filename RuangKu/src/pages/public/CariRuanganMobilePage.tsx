@@ -181,8 +181,8 @@ export function CariRuanganMobilePage() {
         </form>
       </section>
 
-      {/* ============ 2. PILL KATEGORI (scroll horizontal) ============ */}
-      <section className="-mx-margin flex items-center gap-2 overflow-x-auto px-margin pb-1 no-scrollbar">
+      {/* ============ 2. PILL KATEGORI ============ */}
+      <section className="flex flex-wrap items-center gap-2 pb-1">
         {KATEGORI_FILTER.map((k) => {
           const aktif = kategori === k
           const jml = semua.filter((r) => k === 'Semua' || r.kategori === k).length
@@ -193,7 +193,7 @@ export function CariRuanganMobilePage() {
               aria-pressed={aktif}
               onClick={() => pilihKategori(k)}
               className={cn(
-                'shrink-0 rounded-full px-4 py-1.5 text-[14px] font-semibold shadow-card transition-colors',
+                'shrink-0 rounded-full px-4 py-2 text-[14px] font-semibold shadow-card transition-colors',
                 aktif ? 'bg-cta text-white' : 'bg-surface-container-lowest text-on-surface-variant hover:text-on-surface',
               )}
             >
@@ -205,9 +205,9 @@ export function CariRuanganMobilePage() {
 
       {/* ============ 3. STATUS HASIL + CHIP FILTER AKTIF ============ */}
       <section className="flex flex-col gap-2">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
           <div className="flex items-center gap-1.5">
-            <span className="font-headline-sm text-title-md text-on-surface">{hasil.length} Ruangan</span>
+            <span className="whitespace-nowrap font-headline-sm text-title-md text-on-surface">{hasil.length} Ruangan</span>
             <span className="inline-flex items-center gap-1 rounded-full bg-status-available-bg px-2 py-0.5 font-label-sm text-label-sm text-status-available">
               <span className="h-1.5 w-1.5 rounded-full bg-status-available" />
               Live
@@ -291,8 +291,13 @@ export function CariRuanganMobilePage() {
               className="flex flex-col overflow-hidden rounded-lg bg-surface-container-lowest shadow-card transition-all active:scale-[0.99]"
             >
               <div className="relative aspect-[4/3] w-full bg-surface-container">
-                <img alt={r.nama} src={r.foto[0]} className="h-full w-full object-cover" />
-                <div className="absolute inset-0 bg-gradient-to-t from-on-surface/40 via-transparent to-transparent" />
+                <img
+                  alt={r.nama}
+                  src={r.foto[0]}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover"
+                />
                 <div className="absolute right-3 top-3 flex items-center gap-1 rounded-full bg-surface-container-lowest/90 px-2.5 py-1 font-label-sm text-label-sm text-on-surface shadow-sm backdrop-blur-md">
                   <Icon name="star" filled className="text-[14px] text-status-occupied" />
                   <span className="font-title-md">{r.rating}</span>
@@ -302,7 +307,7 @@ export function CariRuanganMobilePage() {
 
               <div className="flex flex-col gap-3 p-4">
                 <div>
-                  <h2 className="font-headline-sm text-headline-sm font-bold leading-snug text-on-surface">{r.nama}</h2>
+                  <h2 className="font-headline-sm text-headline-sm leading-snug text-on-surface">{r.nama}</h2>
                   <div className="mt-1 flex items-center gap-1 text-body-sm text-on-surface-variant">
                     <Icon name="location_on" className="text-[16px] text-primary" />
                     <span className="truncate">
@@ -323,7 +328,7 @@ export function CariRuanganMobilePage() {
                   {r.fasilitas.slice(0, 3).map((f) => (
                     <span
                       key={f}
-                      className="rounded-full bg-purple-50 px-2.5 py-1 font-label-sm text-label-sm text-slate-500"
+                      className="rounded-full bg-purple-50 px-2.5 py-1 font-label-sm text-label-sm text-primary"
                     >
                       {f}
                     </span>
@@ -334,10 +339,10 @@ export function CariRuanganMobilePage() {
                   {r.kategori}
                 </span>
 
-                <div className="flex items-center justify-between gap-3 pt-2">
+                <div className="flex flex-wrap items-end justify-between gap-x-3 gap-y-2 pt-2">
                   <div className="min-w-0">
                     <span className="block font-label-sm text-label-sm text-slate-500">Tarif Sewa</span>
-                    <div className="font-headline-md text-headline-sm text-primary">
+                    <div className="whitespace-nowrap font-headline-md text-headline-sm text-primary">
                       {rp(r.tarifPerJam)}{' '}
                       <span className="font-body-sm text-body-sm font-normal text-slate-500">/ jam</span>
                     </div>
@@ -345,7 +350,7 @@ export function CariRuanganMobilePage() {
                   <button
                     type="button"
                     onClick={() => navigate(`/ruangan/${r.id}`)}
-                    className="shrink-0 rounded-full bg-purple-100 px-5 py-2.5 font-title-md text-body-sm text-primary shadow-sm transition-colors hover:bg-pink-100 hover:text-secondary"
+                    className="ml-auto inline-flex h-11 shrink-0 items-center justify-center rounded-full bg-purple-100 px-5 font-title-md text-body-sm text-primary shadow-sm transition-colors hover:bg-pink-100 hover:text-secondary"
                   >
                     Lihat Detail
                   </button>
@@ -456,15 +461,15 @@ export function CariRuanganMobilePage() {
               {FASILITAS.map((f) => (
                 <label
                   key={f.id}
-                  className="flex cursor-pointer items-center gap-2 rounded bg-purple-50 p-2 transition-colors hover:bg-purple-100"
+                  className="flex cursor-pointer items-start gap-2 rounded bg-purple-50 p-2 transition-colors hover:bg-purple-100"
                 >
                   <input
                     type="checkbox"
                     checked={draf.fasilitas.includes(f.id)}
                     onChange={() => toggleFasilitas(f.id)}
-                    className="h-4 w-4 cursor-pointer rounded accent-primary"
+                    className="mt-0.5 h-4 w-4 shrink-0 cursor-pointer rounded accent-primary"
                   />
-                  <span className="truncate">{f.label}</span>
+                  <span className="leading-snug">{f.label}</span>
                 </label>
               ))}
             </div>
