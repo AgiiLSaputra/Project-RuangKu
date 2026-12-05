@@ -74,7 +74,7 @@ export function MainNav({ ringkas = false }: { ringkas?: boolean } = {}) {
       ))}
 
       {seksi.length > 0 && (
-        <div ref={wrapRef} className="relative">
+        <div ref={wrapRef} className={cn('relative', ringkas && 'hidden xl:block')}>
           <button
             type="button"
             aria-haspopup="menu"
