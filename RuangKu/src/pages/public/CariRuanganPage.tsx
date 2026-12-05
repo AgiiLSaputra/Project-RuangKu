@@ -12,6 +12,7 @@ import {
   PER_MUAT,
   filterDariQuery,
   filterKeApi,
+  jumlahFilterAktif,
   saringRuangan,
   type Filter,
   type Urut,
@@ -46,6 +47,8 @@ export function CariRuanganPage() {
   const [urut, setUrut] = useState<Urut>("populer");
   const [batas, setBatas] = useState(PER_MUAT);
   const [perluLogin, setPerluLogin] = useState(false);
+  /** Di bawah `lg` panel filter dilipat agar hasil pencarian tampil lebih dulu. */
+  const [filterTerbuka, setFilterTerbuka] = useState(false);
 
   // Filter sidebar: `draf` = yang diklik, `dipakai` = yang sudah "Terapkan Filter".
   // Nilai awal diambil dari query URL yang dikirim search bar header landing.
@@ -201,135 +204,157 @@ export function CariRuanganPage() {
       {/* ============ LAYOUT 2 KOLOM ============ */}
       <div className="grid grid-cols-1 items-start gap-gutter-desktop lg:grid-cols-12">
         {/* A. SIDEBAR FILTER */}
-        <aside className="flex flex-col gap-space-lg rounded-lg bg-surface-container-lowest p-space-lg shadow-card lg:sticky lg:top-24 lg:col-span-4 xl:col-span-3">
-          <div className="flex items-center justify-between pb-space-xs">
-            <div className="flex items-center gap-space-xs">
+        <aside className="flex flex-col gap-space-md rounded-lg bg-surface-container-lowest p-4 shadow-card lg:sticky lg:top-24 lg:col-span-4 lg:gap-space-lg lg:p-space-lg xl:col-span-3">
+          <div className="flex items-center justify-between gap-2 pb-space-xs">
+            <div className="flex min-w-0 items-center gap-space-xs">
               <Icon name="tune" className="text-[20px] text-primary" />
               <span className="font-headline-sm text-headline-sm text-on-surface">
                 Filter Pencarian
               </span>
+              {jumlahFilterAktif(dipakai) > 0 && (
+                <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-purple-100 px-1.5 font-label-sm text-label-sm font-semibold text-primary">
+                  {jumlahFilterAktif(dipakai)}
+                </span>
+              )}
             </div>
-            <button
-              type="button"
-              onClick={reset}
-              className="font-label-sm text-label-sm text-primary underline hover:text-purple-700"
-            >
-              Reset
-            </button>
-          </div>
-
-          {/* 1. Wilayah / Kota */}
-          <div className="flex flex-col gap-space-xs">
-            <label className="font-title-md text-title-md text-on-surface">
-              Wilayah / Kota
-            </label>
-            <SelectKustom
-              label="Wilayah / Kota"
-              value={draf.kota}
-              onChange={(kota) => setDraf((d) => ({ ...d, kota }))}
-              ops={[
-                { nilai: "semua", label: `Semua Kota (${CITIES.join(", ")})` },
-                ...CITIES.map((c) => ({ nilai: c, label: c })),
-              ]}
-            />
-          </div>
-
-          {/* 2. Kapasitas Peserta */}
-          <div className="flex flex-col gap-space-xs">
-            <span className="font-title-md text-title-md text-on-surface">
-              Kapasitas Peserta
-            </span>
-            <div className="flex flex-col gap-space-xs">
-              {OPSI_KAPASITAS.map((o, i) => (
-                <label
-                  key={o.label}
-                  className="flex cursor-pointer items-center gap-space-sm p-2 transition-colors hover:bg-purple-50"
-                >
-                  <input
-                    type="radio"
-                    name="capacity"
-                    checked={draf.kapasitas === i}
-                    onChange={() => setDraf((d) => ({ ...d, kapasitas: i }))}
-                    className="h-4 w-4 cursor-pointer accent-primary"
-                  />
-                  <span className="text-body-md text-on-surface">
-                    {o.label}
-                  </span>
-                </label>
-              ))}
+            <div className="flex shrink-0 items-center gap-space-sm">
+              <button
+                type="button"
+                onClick={() => setFilterTerbuka((v) => !v)}
+                aria-expanded={filterTerbuka}
+                aria-controls="panel-filter-katalog"
+                className="flex items-center gap-1 rounded-full bg-purple-50 px-3 py-1 font-label-sm text-label-sm text-primary transition-colors hover:bg-purple-100 lg:hidden"
+              >
+                {filterTerbuka ? "Tutup" : "Buka"}
+                <Icon
+                  name={filterTerbuka ? "expand_less" : "expand_more"}
+                  className="text-[16px]"
+                />
+              </button>
             </div>
           </div>
 
-          {/* 3. Rentang Harga per Jam */}
-          <div className="flex flex-col gap-space-xs">
-            <div className="flex items-center justify-between">
-              <span className="font-title-md text-title-md text-on-surface">
-                Harga per Jam
-              </span>
-              <span className="font-label-sm text-label-sm font-semibold text-primary">
-                Maks Rp {draf.hargaMaks.toLocaleString("id-ID")}
-              </span>
-            </div>
-            <input
-              type="range"
-              min={HARGA_MIN}
-              max={HARGA_MAKS}
-              step={50_000}
-              value={draf.hargaMaks}
-              onChange={(e) =>
-                setDraf((d) => ({ ...d, hargaMaks: Number(e.target.value) }))
-              }
-              className="mt-1 w-full cursor-pointer accent-primary-container"
-            />
-            <div className="flex items-center justify-between pt-1 font-label-sm text-label-sm text-slate-500">
-              <span>Rp 150rb</span>
-              <span>Rp 3,0jt+</span>
-            </div>
-          </div>
-
-          {/* 4. Fasilitas Unggulan */}
-          <div className="flex flex-col gap-space-xs">
-            <span className="font-title-md text-title-md text-on-surface">
-              Fasilitas Unggulan
-            </span>
-            <div className="flex flex-col gap-1.5">
-              {FASILITAS.map((f) => (
-                <label
-                  key={f.id}
-                  className="flex cursor-pointer items-center gap-space-sm p-1.5 hover:bg-purple-50"
-                >
-                  <input
-                    type="checkbox"
-                    checked={draf.fasilitas.includes(f.id)}
-                    onChange={() => toggleFasilitas(f.id)}
-                    className="h-4 w-4 cursor-pointer rounded accent-primary"
-                  />
-                  <Icon name={f.ikon} className="text-[18px] text-slate-500" />
-                  <span className="text-body-sm text-on-surface">
-                    {f.label}
-                  </span>
-                </label>
-              ))}
-            </div>
-          </div>
-
-          {/* 5. Tombol aksi filter */}
-          <div className="flex flex-col gap-space-xs pt-space-xs">
-            <Button block onClick={terapkan} className="shadow-card">
-              Terapkan Filter
-            </Button>
-            <button
-              type="button"
-              onClick={reset}
-              className="w-full rounded-full bg-purple-100 py-2 text-center font-title-md text-title-md text-primary transition-colors hover:bg-purple-300"
-            >
-              Reset Filter
-            </button>
-            {berubah && (
-              <p className="text-center font-label-sm text-label-sm text-status-occupied">
-                Ada perubahan filter yang belum diterapkan
-              </p>
+          <div
+            id="panel-filter-katalog"
+            className={cn(
+              "flex-col gap-space-lg",
+              filterTerbuka ? "flex" : "hidden",
+              "lg:flex",
             )}
+          >
+            {/* 1. Wilayah / Kota */}
+            <div className="flex flex-col gap-space-xs">
+              <label className="font-title-md text-title-md text-on-surface">
+                Wilayah / Kota
+              </label>
+              <SelectKustom
+                label="Wilayah / Kota"
+                value={draf.kota}
+                onChange={(kota) => setDraf((d) => ({ ...d, kota }))}
+                ops={[
+                  { nilai: "semua", label: `Semua Kota (${CITIES.join(", ")})` },
+                  ...CITIES.map((c) => ({ nilai: c, label: c })),
+                ]}
+              />
+            </div>
+
+            {/* 2. Kapasitas Peserta */}
+            <div className="flex flex-col gap-space-xs">
+              <span className="font-title-md text-title-md text-on-surface">
+                Kapasitas Peserta
+              </span>
+              <div className="flex flex-col gap-space-xs">
+                {OPSI_KAPASITAS.map((o, i) => (
+                  <label
+                    key={o.label}
+                    className="flex cursor-pointer items-center gap-space-sm p-2 transition-colors hover:bg-purple-50"
+                  >
+                    <input
+                      type="radio"
+                      name="capacity"
+                      checked={draf.kapasitas === i}
+                      onChange={() => setDraf((d) => ({ ...d, kapasitas: i }))}
+                      className="h-4 w-4 cursor-pointer accent-primary"
+                    />
+                    <span className="text-body-md text-on-surface">
+                      {o.label}
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </div>
+
+            {/* 3. Rentang Harga per Jam */}
+            <div className="flex flex-col gap-space-xs">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
+                <span className="font-title-md text-title-md text-on-surface">
+                  Harga per Jam
+                </span>
+                <span className="whitespace-nowrap font-label-sm text-label-sm font-semibold text-primary">
+                  Maks Rp {draf.hargaMaks.toLocaleString("id-ID")}
+                </span>
+              </div>
+              <input
+                type="range"
+                min={HARGA_MIN}
+                max={HARGA_MAKS}
+                step={50_000}
+                value={draf.hargaMaks}
+                onChange={(e) =>
+                  setDraf((d) => ({ ...d, hargaMaks: Number(e.target.value) }))
+                }
+                className="mt-1 w-full cursor-pointer accent-primary-container"
+              />
+              <div className="flex items-center justify-between pt-1 font-label-sm text-label-sm text-slate-500">
+                <span>Rp 150rb</span>
+                <span>Rp 3,0jt+</span>
+              </div>
+            </div>
+
+            {/* 4. Fasilitas Unggulan */}
+            <div className="flex flex-col gap-space-xs">
+              <span className="font-title-md text-title-md text-on-surface">
+                Fasilitas Unggulan
+              </span>
+              <div className="flex flex-col gap-1.5">
+                {FASILITAS.map((f) => (
+                  <label
+                    key={f.id}
+                    className="flex cursor-pointer items-center gap-space-sm rounded p-2 transition-colors hover:bg-purple-50"
+                  >
+                    <input
+                      type="checkbox"
+                      checked={draf.fasilitas.includes(f.id)}
+                      onChange={() => toggleFasilitas(f.id)}
+                      className="h-4 w-4 cursor-pointer rounded accent-primary"
+                    />
+                    <Icon name={f.ikon} className="text-[18px] text-slate-500" />
+                    <span className="text-body-md text-on-surface">
+                      {f.label}
+                    </span>
+                  </label>
+                ))}
+              </div>
+            </div>
+
+            {/* 5. Tombol aksi filter */}
+            <div className="flex flex-col gap-space-xs pt-space-xs">
+              <Button block onClick={terapkan} className="shadow-card">
+                Terapkan Filter
+              </Button>
+              <button
+                type="button"
+                onClick={reset}
+                className="w-full rounded-full bg-purple-100 py-2 text-center font-title-md text-title-md text-primary transition-colors hover:bg-purple-300"
+              >
+                Reset Filter
+              </button>
+              {berubah && (
+                <p className="text-center font-label-sm text-label-sm text-status-occupied">
+                  Ada perubahan filter yang belum diterapkan
+                </p>
+              )}
+            </div>
           </div>
         </aside>
 
@@ -375,20 +400,19 @@ export function CariRuanganPage() {
               )}
             </section>
           ) : hasil.length === 0 ? (
-            <section className="relative flex flex-col items-center overflow-hidden rounded-lg bg-surface-container-lowest p-space-xl text-center shadow-card">
-              <div className="pointer-events-none absolute -top-24 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-purple-100/60 blur-3xl" />
-              <div className="relative z-10 mb-space-sm flex h-20 w-20 items-center justify-center rounded-full bg-purple-100 text-primary shadow-card">
+            <section className="flex flex-col items-center rounded-lg bg-surface-container-lowest p-space-xl text-center shadow-card">
+              <div className="mb-space-sm flex h-20 w-20 items-center justify-center rounded-full bg-purple-100 text-primary shadow-card">
                 <Icon name="travel_explore" className="text-[36px]" />
               </div>
-              <h4 className="relative z-10 mb-1 font-headline-sm text-headline-sm text-on-surface">
+              <h4 className="mb-1 font-headline-sm text-headline-sm text-on-surface">
                 Tidak Ada Ruangan yang Cocok dengan Filter Anda?
               </h4>
-              <p className="relative z-10 mb-space-md max-w-lg text-body-md text-on-surface-variant">
+              <p className="mb-space-md max-w-lg text-body-md text-on-surface-variant">
                 Coba ubah rentang harga, kurangi opsi fasilitas spesifik, atau
                 perluas pencarian wilayah kota untuk menemukan venue idaman
                 Anda.
               </p>
-              <div className="relative z-10 flex flex-wrap items-center justify-center gap-space-sm">
+              <div className="flex flex-wrap items-center justify-center gap-space-sm">
                 <Button
                   onClick={reset}
                   icon="refresh"
@@ -412,6 +436,8 @@ export function CariRuanganPage() {
                       <img
                         alt={r.nama}
                         src={r.foto[0]}
+                        loading="lazy"
+                        decoding="async"
                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
                       <span className="absolute right-3 top-3 flex items-center gap-1 rounded-full bg-surface-container-lowest/95 px-2.5 py-1 font-title-md text-body-sm shadow-card backdrop-blur-md">
@@ -431,15 +457,17 @@ export function CariRuanganPage() {
 
                     <div className="flex flex-1 flex-col gap-space-sm p-space-md">
                       <div className="flex flex-col gap-1">
-                        <h3 className="line-clamp-1 font-headline-sm text-headline-sm leading-snug text-on-surface">
+                        <h3 className="line-clamp-2 font-headline-sm text-headline-sm leading-snug text-on-surface">
                           {r.nama}
                         </h3>
-                        <p className="flex truncate items-center gap-1 font-body-sm text-body-sm text-slate-500">
+                        <p className="flex min-w-0 items-center gap-1 font-body-sm text-body-sm text-slate-500">
                           <Icon
                             name="location_on"
-                            className="text-[16px] text-primary"
+                            className="shrink-0 text-[16px] text-primary"
                           />
-                          {r.kota} • {r.gedung}
+                          <span className="truncate">
+                            {r.kota} • {r.gedung}
+                          </span>
                         </p>
                         <div className="mt-1 flex items-center gap-1.5 font-label-sm text-label-sm text-on-surface-variant">
                           <Icon
