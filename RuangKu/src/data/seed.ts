@@ -49,6 +49,8 @@ export const LINK_MAPS_CONTOH = tautanMaps('Universitas Islam Riau')
 export interface Reservasi {
   kode: string
   ruanganId: string
+  /** Nama ruangan dari server — dipakai saat katalog tidak memuat ruangan lama/nonaktif. */
+  ruanganNama?: string
   tanggal: string
   jamMulai: string
   jamSelesai: string
