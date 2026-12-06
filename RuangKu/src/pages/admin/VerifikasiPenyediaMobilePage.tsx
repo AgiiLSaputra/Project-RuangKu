@@ -1,6 +1,10 @@
 import { useNavigate } from 'react-router-dom'
 import { NADA_SLA } from '../../data/dashboardAdmin'
-import type { MitraVerifikasi } from '../../data/verifikasiPenyedia'
+import {
+  labelLokasi,
+  tautanMaps,
+  type MitraVerifikasi,
+} from '../../data/verifikasiPenyedia'
 import { cn } from '../../lib/cn'
 import { Icon } from '../../components/ui/Icon'
 import {
@@ -11,7 +15,14 @@ import {
 import { useVerifikasiPenyedia } from '../../components/domain/admin/useVerifikasiPenyedia'
 
 const KELAS_TOMBOL =
-  'inline-flex items-center justify-center gap-2 rounded-full font-title-md text-title-md font-semibold transition-all active:scale-[0.98]'
+  'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-title-md text-title-md font-semibold transition-all active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60'
+
+/** Warna chip SLA dengan teks yang tetap terbaca di atas latar pastel. */
+const SLA_CHIP: Record<MitraVerifikasi['slaNada'], string> = {
+  prioritas: 'bg-status-occupied-bg text-amber-700',
+  kritis: 'bg-status-full-bg text-red-700',
+  aman: 'bg-status-available-bg text-emerald-700',
+}
 
 /** Kartu antrean mitra varian mobile. */
 function KartuAntreanM({
@@ -30,62 +41,73 @@ function KartuAntreanM({
       onClick={onPilih}
       aria-current={aktif ? 'true' : undefined}
       className={cn(
-        'relative w-full overflow-hidden rounded-2xl border p-space-md text-left shadow-sm transition-all',
+        'w-full rounded-2xl border p-space-md text-left transition-colors',
         aktif
-          ? 'border-primary bg-purple-100'
-          : 'border-purple-100 bg-white hover:bg-purple-50',
+          ? 'border-primary/40 bg-purple-50'
+          : 'border-purple-100 bg-surface-container-lowest hover:border-purple-300 hover:bg-purple-50/60',
       )}
     >
-      {aktif && <span className="absolute inset-y-0 left-0 w-1.5 bg-primary" aria-hidden />}
-      <div className={cn('flex flex-col gap-2', aktif && 'pl-1.5')}>
-        <div className="flex items-start justify-between gap-2">
-          <span className="flex min-w-0 flex-col">
-            <span className="font-title-md text-title-md font-semibold leading-snug text-on-surface">
-              {m.nama}
-            </span>
-            <span
-              className={cn(
-                'flex items-center gap-1 text-body-sm font-medium',
-                aktif ? 'text-primary' : 'text-slate-500',
-              )}
-            >
-              <Icon name={m.ikonVenue} className="text-[16px]" />
-              {m.venue}
-            </span>
+      <span className="flex flex-col gap-2">
+        <span className="flex flex-col gap-1">
+          <span className="font-title-md text-title-md font-semibold leading-snug text-on-surface">
+            {m.nama}
           </span>
           <span
             className={cn(
-              'shrink-0 whitespace-nowrap rounded-full px-2 py-0.5 font-label-sm text-label-sm font-semibold',
-              sla.chip,
+              'flex items-center gap-1 text-body-sm font-medium',
+              aktif ? 'text-primary' : 'text-slate-500',
             )}
           >
+            <Icon name={m.ikonVenue} className="text-[16px]" />
+            {m.venue}
+          </span>
+        </span>
+        <span className="flex flex-wrap items-center gap-2">
+          <span className="flex items-center gap-1 text-body-sm text-slate-500">
+            <Icon name="location_on" className="text-[15px]" />
+            {m.lokasi}
+          </span>
+          <span
+            className={cn(
+              'ml-auto inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-0.5 font-label-sm text-label-sm font-semibold',
+              SLA_CHIP[m.slaNada],
+            )}
+          >
+            <span className={cn('h-1.5 w-1.5 rounded-full', sla.dot)} />
             {m.sla}
           </span>
-        </div>
-        <span className="flex items-center gap-1 text-body-sm text-slate-500">
-          <Icon name="location_on" className="text-[15px]" />
-          {m.lokasi}
         </span>
-        <span className="flex flex-wrap items-center justify-between gap-2 border-t border-purple-50 pt-1.5">
+        <span className="flex flex-wrap items-center justify-between gap-2 border-t border-purple-100 pt-2">
           <span className="font-label-md text-label-md text-slate-500">{m.waktu} WIB</span>
-          <span className="inline-flex items-center gap-1 rounded-full bg-purple-50 px-2.5 py-0.5 font-label-sm font-semibold text-primary">
+          <span className="ml-auto inline-flex items-center gap-1 rounded-full bg-surface-container-low px-2.5 py-0.5 font-label-sm text-label-sm font-semibold text-primary">
             <Icon name={m.ikonBerkas} className="text-[13px]" />
             {m.berkasRingkas}
           </span>
         </span>
-      </div>
+      </span>
     </button>
   )
 }
 
 /** Judul seksi bernomor varian mobile. */
-function JudulSeksiM({ nomor, judul }: { nomor: string; judul: string }) {
+function JudulSeksiM({
+  nomor,
+  judul,
+  deskripsi,
+}: {
+  nomor: string
+  judul: string
+  deskripsi: string
+}) {
   return (
-    <div className="flex items-center gap-space-sm">
-      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-purple-100 font-label-md font-bold text-primary">
+    <div className="flex items-start gap-3 border-b border-purple-100 pb-3">
+      <span className="mt-0.5 font-label-md text-label-md font-semibold tabular-nums text-primary">
         {nomor}
       </span>
-      <h2 className="font-headline-sm text-headline-sm font-semibold text-on-surface">{judul}</h2>
+      <div className="min-w-0">
+        <h2 className="font-title-md text-title-md font-semibold text-on-surface">{judul}</h2>
+        <p className="mt-0.5 text-body-sm leading-relaxed text-slate-500">{deskripsi}</p>
+      </div>
     </div>
   )
 }
@@ -101,54 +123,90 @@ export function VerifikasiPenyediaMobilePage() {
   /** Panel memuat: saat list masuk ATAU detail pengajuan yang dipilih sedang diambil. */
   const memuatPanel = verif.memuat || (verif.memuatDetail && verif.antrean.length > 0)
 
+  const tautanLokasi = m ? tautanMaps(m.maps) : ''
+  const waHref =
+    m?.wa.nomor && m.wa.nomor !== '—'
+      ? `https://wa.me/${m.wa.nomor.replace(/\D/g, '')}`
+      : ''
+  const adaDokumen = Boolean(m?.dokumen.url)
+  const ringkasanDokumen =
+    m && adaDokumen
+      ? `${m.dokumen.jenis}${m.dokumen.terbit ? `, terbit ${m.dokumen.terbit}` : ''}${
+          m.dokumen.berlaku ? `, berlaku hingga ${m.dokumen.berlaku}` : ''
+        }.`
+      : ''
+  const ringkasanEtalase = m
+    ? [
+        { label: 'Tipe Ruangan', nilai: m.rangkuman.tipe, catatan: '' },
+        { label: 'Estimasi Kapasitas', nilai: m.rangkuman.kapasitas, catatan: '' },
+        { label: 'Jam Operasional', nilai: m.rangkuman.jam, catatan: '' },
+        {
+          label: 'Jeda Sterilisasi',
+          nilai: m.rangkuman.jeda,
+          catatan: m.rangkuman.jeda !== '—' ? 'Otomatis terkunci sistem' : '',
+        },
+      ]
+    : []
+  const adaRangkuman = ringkasanEtalase.some(
+    (item) => item.nilai !== '—' && item.nilai !== '',
+  )
+
   const pilihDanScroll = (id: string) => {
     verif.pilih(id)
-    document.getElementById('panel-verifikasi')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    document
+      .getElementById('panel-verifikasi')
+      ?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
   return (
-    <div className="space-y-6 pb-6 pt-4">
+    <div className="space-y-5 pb-6 pt-4">
       {/* 1. Judul halaman + target SLA */}
       <section className="space-y-2">
-        <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-body-sm text-slate-500">
-          <button type="button" onClick={() => navigate('/admin')} className="transition-colors hover:text-primary">
+        <nav
+          aria-label="Breadcrumb"
+          className="flex flex-wrap items-center gap-1.5 text-body-sm text-slate-500"
+        >
+          <button
+            type="button"
+            onClick={() => navigate('/admin')}
+            className="transition-colors hover:text-primary"
+          >
             Beranda
           </button>
           <Icon name="chevron_right" className="text-[14px] text-outline-variant" />
           <span>Admin</span>
           <Icon name="chevron_right" className="text-[14px] text-outline-variant" />
-          <span className="font-medium text-primary">Verifikasi</span>
+          <span className="font-medium text-primary">Verifikasi Penyedia</span>
         </nav>
         <div className="flex flex-wrap items-center gap-2">
           <h1 className="font-headline-lg-mobile text-headline-lg-mobile tracking-tight text-on-surface">
             Verifikasi Mitra Penyedia Baru
           </h1>
-          <span className="rounded-full bg-status-occupied-bg px-2.5 py-0.5 font-label-md text-label-md font-semibold text-status-occupied">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-status-occupied-bg px-2.5 py-0.5 font-label-md text-label-md font-semibold text-amber-700">
+            <span className="h-1.5 w-1.5 rounded-full bg-status-occupied" />
             {verif.ringkas.menunggu} Menunggu
           </span>
         </div>
         <p className="text-body-sm leading-relaxed text-slate-500">
-          Tinjau kelengkapan identitas fisik venue, keabsahan dokumen perizinan, dan titik
-          koordinat Google Maps sebelum penayangan etalase publik.
+          Tinjau identitas venue, dokumen perizinan, dan titik lokasi sebelum etalase tayang
+          di katalog publik.
         </p>
-        <div className="flex items-center gap-space-sm rounded-2xl bg-purple-100 px-space-md py-2.5 shadow-sm">
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary text-white">
+        <div className="flex items-center gap-3 rounded-2xl border border-purple-100 bg-surface-container-lowest px-4 py-3 shadow-card">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-purple-50 text-primary">
             <Icon name="timer" className="text-[18px]" />
           </span>
-          <span className="flex flex-col">
-            <span className="font-label-sm font-semibold uppercase tracking-wider text-primary">
-              Target Verifikasi
-            </span>
-            <span className="text-body-sm font-semibold text-on-surface">
-              Prioritas SLA: {'<'} 24 Jam sejak diajukan
+          <span className="flex flex-col whitespace-nowrap">
+            <span className="text-body-sm text-slate-500">Target verifikasi</span>
+            <span className="font-title-md text-title-md font-semibold text-on-surface">
+              &lt; 24 jam <span className="font-normal text-slate-500">sejak diajukan</span>
             </span>
           </span>
         </div>
       </section>
 
       {/* 2. Antrean kandidat */}
-      <section className="space-y-space-sm">
-        <div className="flex flex-col gap-space-sm rounded-2xl bg-surface-container-lowest p-space-md shadow-sm">
+      <section className="space-y-3">
+        <div className="flex flex-col gap-space-sm rounded-2xl border border-purple-100 bg-surface-container-lowest p-space-md shadow-card">
           <div className="relative flex items-center">
             <Icon
               name="search"
@@ -163,15 +221,15 @@ export function VerifikasiPenyediaMobilePage() {
               className="h-11 w-full rounded-full bg-purple-50 pl-10 pr-3.5 text-body-sm text-on-surface placeholder:text-slate-500 transition-all focus:outline-none focus:ring-2 focus:ring-primary/20"
             />
           </div>
-          <div className="flex items-center justify-between gap-2 pt-1">
-            <div className="flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => verif.setFilter('semua')}
                 className={cn(
-                  'rounded-full px-3 py-1 font-label-sm text-label-sm font-semibold transition-colors',
+                  'whitespace-nowrap rounded-full px-3 py-1.5 font-label-sm text-label-sm font-semibold transition-colors',
                   verif.filter === 'semua'
-                    ? 'bg-primary text-white shadow-sm'
+                    ? 'bg-primary text-white'
                     : 'bg-purple-50 text-slate-500',
                 )}
               >
@@ -181,9 +239,9 @@ export function VerifikasiPenyediaMobilePage() {
                 type="button"
                 onClick={() => verif.setFilter('prioritas')}
                 className={cn(
-                  'rounded-full px-3 py-1 font-label-sm text-label-sm font-semibold transition-colors',
+                  'whitespace-nowrap rounded-full px-3 py-1.5 font-label-sm text-label-sm font-semibold transition-colors',
                   verif.filter === 'prioritas'
-                    ? 'bg-primary text-white shadow-sm'
+                    ? 'bg-primary text-white'
                     : 'bg-purple-50 text-slate-500',
                 )}
               >
@@ -193,20 +251,63 @@ export function VerifikasiPenyediaMobilePage() {
             <button
               type="button"
               onClick={() => verif.setUrutTerbaru((v) => !v)}
-              className="font-label-sm text-label-sm text-slate-500 transition-colors hover:text-primary"
+              aria-label={`Urutkan: ${verif.urutTerbaru ? 'Terbaru' : 'Terlama'}`}
+              className="ml-auto inline-flex items-center gap-1 whitespace-nowrap font-label-sm text-label-sm text-slate-500 transition-colors hover:text-primary"
             >
-              Urut: {verif.urutTerbaru ? 'Terbaru' : 'Terlama'}
+              <Icon name="swap_vert" className="text-[15px]" />
+              {verif.urutTerbaru ? 'Terbaru' : 'Terlama'}
             </button>
           </div>
         </div>
 
         {verif.antrean.length === 0 ? (
-          <div className="rounded-2xl border border-purple-100 bg-white p-space-lg text-center shadow-sm">
-            <p className="font-title-md text-title-md font-semibold text-on-surface">
-              Tidak ada mitra yang cocok
-            </p>
-            <p className="mt-1 text-body-sm text-slate-500">Ubah filter atau kata kunci pencarian.</p>
-          </div>
+          verif.memuat ? (
+            <div className="flex items-center gap-3 rounded-2xl border border-purple-100 bg-surface-container-lowest p-space-md shadow-card">
+              <Icon name="hourglass_top" className="animate-pulse text-[20px] text-primary" />
+              <span className="text-body-sm text-slate-500">Memuat antrean verifikasi…</span>
+            </div>
+          ) : verif.galatMuat ? (
+            <div className="flex flex-col items-start gap-2 rounded-2xl border border-error/20 bg-surface-container-lowest p-space-md shadow-card">
+              <span className="flex items-center gap-2 font-title-md text-title-md font-semibold text-on-surface">
+                <Icon name="error" className="text-[18px] text-error" />
+                Antrean gagal dimuat
+              </span>
+              <span className="text-body-sm leading-relaxed text-slate-500">
+                {verif.galatMuat}
+              </span>
+              <button
+                type="button"
+                onClick={verif.resetDemo}
+                className="text-body-sm font-semibold text-primary hover:underline"
+              >
+                Coba Lagi
+              </button>
+            </div>
+          ) : verif.ringkas.menunggu === 0 &&
+            verif.filter === 'semua' &&
+            verif.cari === '' ? null : (
+            <div className="rounded-2xl border border-dashed border-purple-200 bg-surface-container-lowest p-space-lg text-center">
+              <Icon name="search_off" className="text-[28px] text-slate-500" />
+              <p className="mt-2 font-title-md text-title-md font-semibold text-on-surface">
+                Tidak ada mitra yang cocok
+              </p>
+              <p className="mt-1 text-body-sm text-slate-500">
+                Ubah filter atau kata kunci pencarian.
+              </p>
+              {(verif.filter !== 'semua' || verif.cari !== '') && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    verif.setFilter('semua')
+                    verif.setCari('')
+                  }}
+                  className="mt-3 text-body-sm font-semibold text-primary hover:underline"
+                >
+                  Tampilkan semua antrean
+                </button>
+              )}
+            </div>
+          )
         ) : (
           verif.antrean.map((kandidat) => (
             <KartuAntreanM
@@ -218,43 +319,51 @@ export function VerifikasiPenyediaMobilePage() {
           ))
         )}
 
-        <div className="flex flex-wrap items-center justify-between gap-2 px-2 font-label-sm text-label-sm text-slate-500">
-          <span>
-            Menampilkan {verif.antrean.length} dari {verif.ringkas.menunggu} permohonan aktif
-          </span>
-          {(verif.filter !== 'semua' || verif.cari !== '') && (
-            <button
-              type="button"
-              onClick={() => {
-                verif.setFilter('semua')
-                verif.setCari('')
-              }}
-              className="flex items-center gap-0.5 font-semibold text-primary hover:underline"
-            >
-              Lihat Semua Antrean
-              <Icon name="arrow_forward" className="text-[14px]" />
-            </button>
-          )}
-        </div>
+        {!verif.memuat &&
+          !(verif.galatMuat && verif.antrean.length === 0) &&
+          (verif.ringkas.menunggu > 0 || verif.antrean.length > 0) && (
+          <div className="flex flex-wrap items-center justify-between gap-2 px-2 font-label-sm text-label-sm text-slate-500">
+            <span>
+              Menampilkan {verif.antrean.length} dari {verif.ringkas.menunggu} permohonan aktif
+            </span>
+            {(verif.filter !== 'semua' || verif.cari !== '') && verif.antrean.length > 0 && (
+              <button
+                type="button"
+                onClick={() => {
+                  verif.setFilter('semua')
+                  verif.setCari('')
+                }}
+                className="flex items-center gap-0.5 font-semibold text-primary hover:underline"
+              >
+                Lihat Semua Antrean
+                <Icon name="arrow_forward" className="text-[14px]" />
+              </button>
+            )}
+          </div>
+        )}
       </section>
 
       {/* 3. Panel verifikasi detail */}
-      <section id="panel-verifikasi" className="scroll-mt-24 space-y-space-lg">
+      <section id="panel-verifikasi" className="scroll-mt-24 space-y-4">
         {verif.hasil && (
           <div
             className={cn(
-              'flex items-start gap-space-sm rounded-2xl p-space-md shadow-sm',
-              verif.hasil.nada === 'sukses' ? 'bg-status-available-bg' : 'bg-error-container',
+              'flex items-start gap-space-sm rounded-2xl border p-space-md',
+              verif.hasil.nada === 'sukses'
+                ? 'border-status-available/20 bg-status-available-bg'
+                : 'border-error/20 bg-error-container',
             )}
           >
             <Icon
               name={verif.hasil.nada === 'sukses' ? 'check_circle' : 'cancel'}
               className={cn(
                 'mt-0.5 shrink-0 text-[20px]',
-                verif.hasil.nada === 'sukses' ? 'text-status-available' : 'text-error',
+                verif.hasil.nada === 'sukses' ? 'text-emerald-700' : 'text-error',
               )}
             />
-            <p className="flex-1 text-body-sm leading-relaxed text-on-surface">{verif.hasil.teks}</p>
+            <p className="flex-1 text-body-sm leading-relaxed text-on-surface">
+              {verif.hasil.teks}
+            </p>
             <button
               type="button"
               aria-label="Tutup ringkasan keputusan"
@@ -266,36 +375,35 @@ export function VerifikasiPenyediaMobilePage() {
           </div>
         )}
 
-        {!m ? (
-          memuatPanel ? (
-            <div className="flex flex-col items-center gap-space-md rounded-2xl bg-surface-container-lowest p-space-lg text-center shadow-sm">
-              <span className="flex h-14 w-14 animate-pulse items-center justify-center rounded-full bg-purple-100 text-primary">
-                <Icon name="hourglass_top" className="text-[28px]" />
+        {verif.galatMuat && m && (
+          <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-error/20 bg-error-container p-space-md">
+            <Icon name="error" className="text-[18px] text-error" />
+            <p className="min-w-0 flex-1 text-body-sm text-on-surface">
+              Gagal memuat ulang antrean: {verif.galatMuat}
+            </p>
+            <button
+              type="button"
+              onClick={verif.resetDemo}
+              className="font-label-sm text-label-sm font-semibold text-error hover:underline"
+            >
+              Coba lagi
+            </button>
+          </div>
+        )}
+
+        {verif.antrean.length === 0 ? (
+          verif.memuat || verif.galatMuat ? null : verif.ringkas.menunggu > 0 ? null : (
+            <div className="flex flex-col items-center gap-3 rounded-2xl border border-purple-100 bg-surface-container-lowest p-6 text-center shadow-card">
+              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-status-available-bg text-emerald-700">
+                <Icon name="verified" className="text-[24px]" />
               </span>
-              <p className="font-headline-sm text-headline-sm font-semibold text-on-surface">
-                Memuat Antrean Verifikasi…
-              </p>
-              <p className="text-body-sm leading-relaxed text-slate-500">
-                Mengambil data pengajuan terbaru dari server RuangKu.
-              </p>
-            </div>
-          ) : (
-            <div className="flex flex-col items-center gap-space-md rounded-2xl bg-surface-container-lowest p-space-lg text-center shadow-sm">
-              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-status-available-bg text-status-available">
-                <Icon name="verified" className="text-[28px]" />
-              </span>
-              {verif.galatMuat && (
-                <p className="font-label-md font-semibold text-status-full">
-                  Gagal memuat: {verif.galatMuat}
-                </p>
-              )}
               <div>
-                <p className="font-headline-sm text-headline-sm font-semibold text-on-surface">
+                <p className="font-title-md text-title-md font-semibold text-on-surface">
                   Seluruh antrean verifikasi selesai diputus
                 </p>
                 <p className="mt-1 text-body-sm leading-relaxed text-slate-500">
-                  Semua permohonan mitra sudah disetujui atau ditolak, dan setiap keputusan tercatat
-                  permanen di sistem.
+                  Semua permohonan mitra sudah disetujui atau ditolak, dan setiap keputusan
+                  tercatat permanen di sistem.
                 </p>
               </div>
               <button
@@ -303,7 +411,7 @@ export function VerifikasiPenyediaMobilePage() {
                 onClick={verif.resetDemo}
                 className={cn(
                   KELAS_TOMBOL,
-                  'h-11 bg-purple-50 px-space-md text-primary shadow-sm hover:bg-purple-100',
+                  'h-10 bg-purple-50 px-4 text-primary hover:bg-purple-100',
                 )}
               >
                 <Icon name="refresh" className="text-[18px]" />
@@ -311,294 +419,345 @@ export function VerifikasiPenyediaMobilePage() {
               </button>
             </div>
           )
+        ) : !m ? (
+          memuatPanel ? (
+            <div className="flex flex-col items-center gap-3 rounded-2xl border border-purple-100 bg-surface-container-lowest p-6 text-center shadow-card">
+              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-purple-50 text-primary">
+                <Icon name="hourglass_top" className="animate-pulse text-[24px]" />
+              </span>
+              <div>
+                <p className="font-title-md text-title-md font-semibold text-on-surface">
+                  Memuat antrean verifikasi…
+                </p>
+                <p className="mt-1 text-body-sm leading-relaxed text-slate-500">
+                  Mengambil data pengajuan terbaru dari server RuangKu.
+                </p>
+              </div>
+            </div>
+          ) : null
         ) : (
-          <div className="overflow-hidden rounded-2xl bg-surface-container-lowest shadow-sm">
+          <div className="rounded-2xl border border-purple-100 bg-surface-container-lowest shadow-card">
             {/* Kepala identitas mitra */}
-            <div className="space-y-3 bg-surface-container-low p-space-md">
+            <div className="space-y-4 rounded-t-2xl border-b border-purple-100 bg-surface-container-low p-space-md">
               <div className="space-y-1.5">
-                <h2 className="font-headline-md text-headline-md font-semibold text-on-surface">
-                  {m.nama}
-                </h2>
-                <div className="flex flex-wrap gap-1.5">
-                  <span className="rounded-full bg-status-occupied-bg px-2.5 py-0.5 font-label-sm font-semibold text-status-occupied">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h2 className="font-headline-md text-headline-md font-semibold text-on-surface">
+                    {m.nama}
+                  </h2>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-status-occupied-bg px-2.5 py-0.5 font-label-sm text-label-sm font-semibold text-amber-700">
+                    <span className="h-1.5 w-1.5 rounded-full bg-status-occupied" />
                     Menunggu Verifikasi
                   </span>
                 </div>
-                <div className="flex flex-wrap items-center gap-1.5 text-body-sm text-slate-500">
-                  <span className="font-label-sm font-semibold uppercase tracking-wider text-primary">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-body-sm text-slate-500">
+                  <span className="font-label-md text-label-md font-semibold text-primary">
                     ID Mitra: {m.idMitra}
                   </span>
-                  <span>•</span>
+                  <span className="text-outline-variant" aria-hidden>
+                    •
+                  </span>
                   <span>
-                    Diajukan {m.diajukan} ({m.usia})
+                    Diajukan {m.diajukan}{' '}
+                    <span className="whitespace-nowrap text-slate-400">({m.usia})</span>
                   </span>
                 </div>
               </div>
-              <a
-                href={`https://wa.me/${m.wa.nomor}`}
-                target="_blank"
-                rel="noreferrer"
-                className="flex h-10 items-center justify-center gap-2 rounded-full bg-status-available-bg text-body-sm font-semibold text-status-available shadow-sm transition-colors hover:bg-status-available hover:text-white"
-              >
-                <Icon name="chat" className="text-[18px]" />
-                Hubungi via WhatsApp
-              </a>
+
+              {waHref ? (
+                <a
+                  href={waHref}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-status-available/30 bg-surface-container-lowest text-body-sm font-semibold text-emerald-700 transition-colors hover:bg-status-available-bg"
+                >
+                  <Icon name="chat" className="text-[18px]" />
+                  Hubungi via WhatsApp
+                </a>
+              ) : (
+                <span className="flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-full border border-purple-100 bg-surface-container-lowest text-body-sm font-medium text-slate-500">
+                  <Icon name="chat" className="text-[18px]" />
+                  Nomor WhatsApp belum tersedia
+                </span>
+              )}
 
               {/* Data PIC */}
-              <div className="grid grid-cols-1 gap-space-sm sm:grid-cols-3">
-                {[
-                  { label: 'Penanggung Jawab (PIC)', nilai: m.pic.nama, kaki: m.pic.jabatan, mono: false },
-                  {
-                    label: 'Email Terdaftar',
-                    nilai: m.email,
-                    kaki: 'Domain Perusahaan Valid',
-                    ikonKaki: 'check_circle',
-                    kakiHijau: true,
-                    mono: false,
-                  },
-                  {
-                    label: 'WhatsApp Operasional',
-                    nilai: m.wa.tampil,
-                    kaki: 'Aktif',
-                    mono: true,
-                  },
-                ].map((kartu) => (
-                  <div
-                    key={kartu.label}
-                    className="flex flex-col gap-1 rounded-2xl bg-surface-container-lowest p-space-md shadow-sm"
-                  >
-                    <span className="font-label-sm font-medium uppercase tracking-wider text-slate-500">
-                      {kartu.label}
-                    </span>
-                    <span
-                      className={cn(
-                        'truncate font-title-md text-title-md font-semibold text-on-surface',
-                        kartu.mono && 'font-label-md',
-                      )}
-                      title={kartu.nilai}
-                    >
-                      {kartu.nilai}
-                    </span>
-                    <span
-                      className={cn(
-                        'flex items-center gap-1 text-body-sm font-medium',
-                        kartu.kakiHijau ? 'text-status-available' : 'text-slate-500',
-                      )}
-                    >
-                      {kartu.ikonKaki && <Icon name={kartu.ikonKaki} className="text-[14px]" />}
-                      {kartu.kaki}
-                    </span>
-                  </div>
-                ))}
-              </div>
+              <dl className="grid grid-cols-1 border-t border-purple-100 pt-3 sm:grid-cols-[1fr_1.25fr_1fr] sm:divide-x sm:divide-purple-100">
+                <div className="min-w-0 py-2.5 sm:py-0 sm:pr-4">
+                  <dt className="text-body-sm text-slate-500">Penanggung jawab (PIC)</dt>
+                  <dd className="mt-1 font-title-md text-title-md font-semibold text-on-surface">
+                    {m.pic.nama}
+                  </dd>
+                  {m.pic.jabatan && m.pic.jabatan !== '—' && (
+                    <dd className="mt-0.5 text-body-sm text-slate-500">{m.pic.jabatan}</dd>
+                  )}
+                </div>
+                <div className="min-w-0 border-t border-purple-100 py-2.5 sm:border-t-0 sm:px-3 sm:py-0 xl:px-4">
+                  <dt className="text-body-sm text-slate-500">Email terdaftar</dt>
+                  <dd className="mt-1 break-words font-title-md text-body-md font-semibold text-on-surface">
+                    {m.email}
+                  </dd>
+                </div>
+                <div className="min-w-0 border-t border-purple-100 py-2.5 sm:border-t-0 sm:py-0 sm:pl-4">
+                  <dt className="text-body-sm text-slate-500">WhatsApp operasional</dt>
+                  <dd className="mt-1 font-label-md text-label-md font-semibold text-on-surface">
+                    {m.wa.tampil}
+                  </dd>
+                </div>
+              </dl>
             </div>
 
             {/* Isi panel */}
-            <div className="flex flex-col gap-space-xl p-space-md">
+            <div className="flex flex-col gap-space-lg p-space-md">
               {/* Seksi 1: bukti fisik */}
               <section className="flex flex-col gap-space-md">
-                <JudulSeksiM nomor="1" judul="Bukti Fisik Bangunan" />
+                <JudulSeksiM
+                  nomor="01"
+                  judul="Bukti Fisik Bangunan & Gedung"
+                  deskripsi="Periksa foto bangunan, tata ruang, dan pencahayaan venue."
+                />
                 {m.foto.length === 0 ? (
-                  <div className="flex items-center justify-center rounded-2xl bg-surface-container p-space-md text-body-sm text-slate-500 shadow-sm">
+                  <div className="flex h-36 items-center justify-center rounded-2xl border border-dashed border-purple-200 bg-surface-container-low text-body-sm text-slate-500">
                     Belum ada foto pada pengajuan ini
                   </div>
                 ) : (
-                <button
-                  type="button"
-                  onClick={() =>
-                    verif.setFotoBesar({ src: m.foto[0].src, judul: m.foto[0].judul ?? m.venue })
-                  }
-                  className="group relative aspect-[16/10] overflow-hidden rounded-2xl bg-surface-container text-left shadow-sm"
-                >
-                  <img
-                    src={m.foto[0].src}
-                    alt={m.foto[0].judul ?? m.venue}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <span className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-inverse-surface/80 via-inverse-surface/20 to-transparent p-space-md text-white">
-                    <span className="mb-1 inline-flex w-fit items-center gap-1 rounded-full bg-primary/80 px-2.5 py-0.5 font-label-sm font-semibold backdrop-blur-md">
-                      {m.foto[0].label}
-                    </span>
-                    <span className="font-title-md text-title-md font-semibold">
-                      {m.foto[0].judul}
-                    </span>
-                    <span className="font-label-sm opacity-90">{m.foto[0].meta}</span>
-                  </span>
-                </button>
-                )}
-                <div className="grid grid-cols-2 gap-space-sm">
-                  {m.foto.slice(1).map((foto) => (
+                  <>
                     <button
-                      key={foto.label}
                       type="button"
-                      onClick={() => verif.setFotoBesar({ src: foto.src, judul: foto.label })}
-                      className="group relative aspect-[16/10] overflow-hidden rounded-2xl bg-surface-container shadow-sm"
+                      onClick={() =>
+                        verif.setFotoBesar({
+                          src: m.foto[0].src,
+                          judul: m.foto[0].judul ?? m.venue,
+                        })
+                      }
+                      className="group relative h-56 overflow-hidden rounded-2xl bg-surface-container text-left"
                     >
                       <img
-                        src={foto.src}
-                        alt={foto.label}
-                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                        src={m.foto[0].src}
+                        alt={m.foto[0].judul ?? m.venue}
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                       />
-                      <span className="absolute inset-0 flex items-end bg-gradient-to-t from-inverse-surface/75 to-transparent p-2.5 text-white">
-                        <span className="flex items-center gap-1 font-label-sm font-semibold">
-                          <Icon name="zoom_in" className="text-[14px]" />
-                          {foto.label}
+                      <span className="absolute inset-0 bg-gradient-to-t from-inverse-surface/85 via-inverse-surface/15 to-transparent" />
+                      <span className="absolute inset-x-0 bottom-0 flex flex-col gap-1 p-3.5 text-white">
+                        <span className="inline-flex w-fit items-center rounded-full bg-inverse-surface/70 px-2.5 py-0.5 font-label-sm text-label-sm font-semibold">
+                          {m.foto[0].label}
+                        </span>
+                        <span className="flex flex-wrap items-end justify-between gap-2">
+                          <span className="font-title-md text-title-md font-semibold">
+                            {m.foto[0].judul ?? m.venue}
+                          </span>
+                          {m.foto[0].meta && (
+                            <span className="shrink-0 font-label-sm text-label-sm text-white/80">
+                              {m.foto[0].meta}
+                            </span>
+                          )}
                         </span>
                       </span>
                     </button>
-                  ))}
-                </div>
+                    {m.foto.length > 1 && (
+                      <div className="grid grid-cols-2 gap-space-sm">
+                        {m.foto.slice(1).map((foto) => (
+                          <button
+                            key={foto.label}
+                            type="button"
+                            onClick={() =>
+                              verif.setFotoBesar({ src: foto.src, judul: foto.label })
+                            }
+                            className="group relative h-28 overflow-hidden rounded-2xl bg-surface-container"
+                          >
+                            <img
+                              src={foto.src}
+                              alt={foto.label}
+                              className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                            />
+                            <span className="absolute inset-x-0 bottom-0 flex items-center gap-1 bg-gradient-to-t from-inverse-surface/80 to-transparent p-2.5 font-label-sm text-label-sm font-semibold text-white">
+                              <Icon name="zoom_in" className="text-[14px]" />
+                              {foto.label}
+                            </span>
+                          </button>
+                        ))}
+                      </div>
+                    )}
+                  </>
+                )}
               </section>
 
               {/* Seksi 2: lokasi & dokumen */}
               <section className="flex flex-col gap-space-md">
-                <JudulSeksiM nomor="2" judul="Lokasi & Dokumen Perizinan" />
-                {/* Maps */}
-                <div className="flex flex-col gap-space-md rounded-2xl bg-purple-50 p-space-md">
-                  <div className="flex flex-col gap-2">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="flex items-center gap-2">
-                        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-status-available-bg text-status-available">
-                          <Icon name="location_on" className="text-[18px]" />
-                        </span>
-                        <span className="font-title-md text-title-md font-semibold text-on-surface">
-                          Tautan Maps Terverifikasi
-                        </span>
+                <JudulSeksiM
+                  nomor="02"
+                  judul="Lokasi & Dokumen Perizinan"
+                  deskripsi="Periksa titik lokasi dan dokumen perizinan pendukung."
+                />
+                <div className="divide-y divide-purple-100">
+                  {/* Lokasi */}
+                  <div className="flex flex-col gap-3 pb-4">
+                    <div className="flex items-start gap-3">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-purple-50 text-primary">
+                        <Icon name="location_on" className="text-[18px]" />
                       </span>
+                      <div className="min-w-0">
+                        <h3 className="font-title-md text-title-md font-semibold text-on-surface">
+                          Tautan Google Maps
+                        </h3>
+                        <p className="mt-1 break-words text-body-sm leading-relaxed text-slate-500">
+                          {labelLokasi(m.maps)}
+                        </p>
+                        {m.maps.koordinat && (
+                          <p className="mt-1 font-label-sm text-label-sm text-slate-500">
+                            {m.maps.koordinat}
+                          </p>
+                        )}
+                      </div>
                     </div>
+                    {tautanLokasi ? (
+                      <a
+                        href={tautanLokasi}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="flex h-10 items-center justify-center gap-1.5 rounded-full border border-purple-100 bg-surface-container-low text-body-sm font-semibold text-primary transition-colors hover:bg-purple-100"
+                      >
+                        Buka di Google Maps
+                        <Icon name="open_in_new" className="text-[16px]" />
+                      </a>
+                    ) : (
+                      <span className="flex h-10 items-center justify-center gap-1.5 rounded-full border border-dashed border-purple-200 text-body-sm text-slate-500">
+                        <Icon name="link_off" className="text-[16px]" />
+                        Tautan lokasi belum tersedia
+                      </span>
+                    )}
                   </div>
-                  <div className="relative flex h-28 items-center justify-center overflow-hidden rounded-xl bg-surface-container-high shadow-sm">
-                    <span className="absolute inset-0 bg-primary/5" aria-hidden />
-                    <span className="relative z-10 flex flex-col items-center gap-1">
-                      <span className="flex h-7 w-7 animate-bounce items-center justify-center rounded-full bg-status-full text-white shadow-md">
-                        <Icon name="pin_drop" className="text-[16px]" />
+
+                  {/* Dokumen */}
+                  <div className="flex flex-col gap-3 pt-4">
+                    <div className="flex items-start gap-3">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-purple-50 text-primary">
+                        <Icon name="verified_user" className="text-[18px]" />
                       </span>
-                      <span className="rounded-full bg-surface-container-lowest/90 px-2 py-0.5 font-label-sm font-semibold text-on-surface shadow-sm">
-                        {m.maps.tempat}
-                      </span>
-                    </span>
-                  </div>
-                  <a
-                    href={`https://maps.google.com/?q=${m.maps.koordinat}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="flex h-10 items-center justify-center gap-1.5 rounded-full bg-surface-container-lowest text-body-sm font-semibold text-primary shadow-sm transition-colors hover:bg-purple-100"
-                  >
-                    Buka Titik di Google Maps
-                    <Icon name="open_in_new" className="text-[16px]" />
-                  </a>
-                </div>
-                {/* Dokumen */}
-                <div className="flex flex-col gap-space-md rounded-2xl bg-purple-50 p-space-md">
-                  <div className="flex flex-col gap-2">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="flex items-center gap-2">
-                        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-purple-100 text-primary">
-                          <Icon name="verified_user" className="text-[18px]" />
-                        </span>
-                        <span className="font-title-md text-title-md font-semibold text-on-surface">
-                          Sertifikat &amp; Izin Usaha
-                        </span>
-                      </span>
+                      <div className="min-w-0">
+                        <h3 className="font-title-md text-title-md font-semibold text-on-surface">
+                          Dokumen Perizinan
+                        </h3>
+                        {adaDokumen && (
+                          <p className="mt-1 text-body-sm leading-relaxed text-slate-500">
+                            {ringkasanDokumen}
+                          </p>
+                        )}
+                      </div>
                     </div>
-                    <p className="text-body-sm leading-relaxed text-on-surface-variant">
-                      {`${m.dokumen.jenis} terintegrasi OSS${m.dokumen.berlaku ? `, berlaku hingga ${m.dokumen.berlaku}` : ''}.`}
-                    </p>
-                    <div className="flex items-center gap-3 rounded-xl bg-surface-container-lowest p-3 shadow-sm">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-pink-100 text-secondary">
-                        <Icon name="picture_as_pdf" className="text-[24px]" />
-                      </span>
-                      <span className="flex min-w-0 flex-1 flex-col">
-                        <span className="truncate font-title-md text-title-md font-semibold text-on-surface">
-                          {m.dokumen.nama}
+
+                    {adaDokumen ? (
+                      <div className="flex items-center gap-3 py-3">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-pink-100 text-secondary">
+                          <Icon name="picture_as_pdf" className="text-[24px]" />
                         </span>
-                        <span className="font-label-sm text-slate-500">
-                          {m.dokumen.ukuran} {m.dokumen.meta}
+                        <div className="min-w-0">
+                          <p className="truncate font-title-md text-title-md font-semibold text-on-surface">
+                            {m.dokumen.nama}
+                          </p>
+                          <p className="text-body-sm text-slate-500">
+                            {m.dokumen.ukuran} {m.dokumen.meta}
+                          </p>
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="flex items-center gap-3 py-3">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-surface-container text-slate-500">
+                          <Icon name="folder_off" className="text-[24px]" />
                         </span>
-                      </span>
-                    </div>
+                        <div className="min-w-0">
+                          <p className="font-title-md text-title-md font-semibold text-on-surface">
+                            Belum ada berkas
+                          </p>
+                          <p className="text-body-sm text-slate-500">
+                            Pemohon belum mengunggah dokumen perizinan.
+                          </p>
+                        </div>
+                      </div>
+                    )}
+
+                    <button
+                      type="button"
+                      onClick={() => verif.setDokBuka(true)}
+                      className={cn(
+                        'flex h-10 items-center justify-center gap-1.5 rounded-full text-body-sm font-semibold transition-colors',
+                        adaDokumen
+                          ? 'bg-primary text-white hover:bg-purple-700'
+                          : 'border border-purple-100 bg-surface-container-low text-primary hover:bg-purple-100',
+                      )}
+                    >
+                      <Icon name="visibility" className="text-[16px]" />
+                      {adaDokumen ? 'Pratinjau Dokumen' : 'Lihat Detail Dokumen'}
+                    </button>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => verif.setDokBuka(true)}
-                    className="flex h-10 items-center justify-center gap-1 rounded-full bg-primary text-body-sm font-semibold text-white shadow-sm transition-colors hover:bg-purple-700"
-                  >
-                    <Icon name="visibility" className="text-[16px]" />
-                    Pratinjau Dokumen
-                  </button>
                 </div>
               </section>
 
               {/* Seksi 3: rangkuman etalase */}
               <section className="flex flex-col gap-space-md">
-                <JudulSeksiM nomor="3" judul="Rangkuman Rencana Etalase" />
-                <div className="grid grid-cols-2 gap-space-sm">
-                  {[
-                    { label: 'Tipe Ruangan', nilai: m.rangkuman.tipe, kaki: m.rangkuman.tipeSub, hijau: false },
-                    {
-                      label: 'Estimasi Kapasitas',
-                      nilai: m.rangkuman.kapasitas,
-                      kaki: m.rangkuman.kapasitasSub,
-                      primer: true,
-                    },
-                    { label: 'Jam Operasional', nilai: m.rangkuman.jam, kaki: m.rangkuman.jamSub },
-                    {
-                      label: 'Jeda Sterilisasi',
-                      nilai: m.rangkuman.jeda,
-                      kaki: 'Otomatis terkunci',
-                      hijau: true,
-                    },
-                  ].map((kartu) => (
-                    <div
-                      key={kartu.label}
-                      className="flex flex-col gap-1 rounded-2xl bg-surface-container-low p-space-md"
-                    >
-                      <span className="font-label-sm font-medium uppercase tracking-wider text-slate-500">
-                        {kartu.label}
-                      </span>
-                      <span
-                        className={cn(
-                          'font-headline-sm text-headline-sm font-semibold',
-                          kartu.primer ? 'text-primary' : kartu.hijau ? 'text-status-available' : 'text-on-surface',
+                <JudulSeksiM
+                  nomor="03"
+                  judul="Rencana Etalase & Operasional"
+                  deskripsi="Konfigurasi venue yang akan tayang setelah disetujui."
+                />
+                {adaRangkuman ? (
+                  <div className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-purple-100 bg-purple-100">
+                    {ringkasanEtalase.map((item) => (
+                      <div key={item.label} className="flex min-w-0 flex-col gap-1 bg-surface-container-lowest p-3.5">
+                        <span className="text-body-sm text-slate-500">{item.label}</span>
+                        <span
+                          className={cn(
+                            'font-title-md text-title-md font-semibold',
+                            item.label === 'Estimasi Kapasitas'
+                              ? 'text-primary'
+                              : 'text-on-surface',
+                          )}
+                        >
+                          {item.nilai}
+                        </span>
+                        {item.catatan && (
+                          <span className="flex items-center gap-1 text-body-sm text-emerald-700">
+                            <Icon name="lock_clock" className="text-[15px]" />
+                            {item.catatan}
+                          </span>
                         )}
-                      >
-                        {kartu.nilai}
-                      </span>
-                      <span
-                        className={cn(
-                          'text-body-sm text-slate-500',
-                          kartu.hijau && 'text-status-available',
-                        )}
-                      >
-                        {kartu.kaki}
-                      </span>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="flex items-start gap-3 rounded-2xl border border-dashed border-purple-200 bg-surface-container-low p-3.5">
+                    <Icon name="info" className="mt-0.5 shrink-0 text-[20px] text-primary" />
+                    <div>
+                      <p className="font-title-md text-title-md font-semibold text-on-surface">
+                        Rincian etalase belum diisi
+                      </p>
+                      <p className="mt-1 text-body-sm leading-relaxed text-slate-500">
+                        Pemohon belum mengisi tipe ruangan, kapasitas, jam operasional, dan jeda
+                        sterilisasi pada pengajuan ini.
+                      </p>
                     </div>
-                  ))}
-                </div>
+                  </div>
+                )}
               </section>
 
               {/* Seksi 4: catatan keputusan mengikat */}
-              <section className="flex items-start gap-space-sm rounded-2xl bg-purple-100/60 p-space-md">
-                <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+              <section className="flex items-start gap-3 rounded-2xl border border-status-occupied/20 bg-status-occupied-bg/60 p-3.5">
+                <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-amber-700">
                   <Icon name="gavel" className="text-[18px]" />
                 </span>
-                <span className="flex flex-col gap-0.5">
-                  <span className="font-title-md text-title-md font-semibold text-on-surface">
+                <div>
+                  <p className="font-title-md text-title-md font-semibold text-on-surface">
                     Keputusan Bersifat Mengikat
-                  </span>
-                  <span className="text-body-sm leading-relaxed text-slate-500">
-                    Persetujuan dan penolakan langsung tersimpan di sistem dan berlaku permanen.
-                    Pastikan seluruh data telah ditinjau dengan saksama sebelum memberi keputusan.
-                  </span>
-                </span>
+                  </p>
+                  <p className="mt-1 text-body-sm leading-relaxed text-slate-500">
+                    Persetujuan dan penolakan langsung tersimpan permanen. Tinjau seluruh data
+                    sebelum memutuskan.
+                  </p>
+                </div>
               </section>
             </div>
 
             {/* Bar aksi keputusan (sticky) */}
-            <div className="sticky bottom-0 z-20 flex flex-col gap-space-sm border-t border-purple-100 bg-surface-container-lowest/95 px-space-md py-space-md shadow-lg backdrop-blur-md">
-              <span className="font-title-md text-title-md font-semibold text-on-surface">
-                Keputusan Verifikasi
-              </span>
+            <div className="sticky bottom-0 z-20 rounded-b-2xl border-t border-purple-100 bg-surface-container-lowest px-space-md py-3 shadow-[0_-8px_24px_-18px_rgba(20,19,42,0.35)]">
               <div className="flex flex-col gap-space-sm sm:flex-row">
                 <button
                   type="button"
@@ -606,7 +765,7 @@ export function VerifikasiPenyediaMobilePage() {
                   disabled={Boolean(verif.proses)}
                   className={cn(
                     KELAS_TOMBOL,
-                    'h-12 flex-1 bg-error-container px-space-md text-error shadow-sm hover:bg-error hover:text-white disabled:opacity-60',
+                    'h-11 w-full border border-error/20 bg-error-container px-space-md text-error hover:bg-error hover:text-white sm:w-auto sm:flex-1',
                   )}
                 >
                   <Icon name="cancel" className="text-[20px]" />
@@ -618,7 +777,7 @@ export function VerifikasiPenyediaMobilePage() {
                   disabled={Boolean(verif.proses)}
                   className={cn(
                     KELAS_TOMBOL,
-                    'h-12 flex-1 bg-status-available px-space-md text-white shadow-md hover:opacity-95 disabled:opacity-60',
+                    'h-11 w-full bg-emerald-700 px-space-md text-white shadow-card hover:bg-emerald-800 sm:w-auto sm:flex-1',
                   )}
                 >
                   {verif.proses === 'setuju' ? (
