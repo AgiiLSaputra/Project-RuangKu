@@ -68,6 +68,24 @@ export interface MitraVerifikasi {
   detailSiap?: boolean
 }
 
+/** Tautan Google Maps yang bisa dibuka dari data pengajuan. */
+export function tautanMaps(maps: MitraVerifikasi['maps']): string {
+  const tempat = maps.tempat.trim()
+  if (/^https?:\/\//i.test(tempat)) return tempat
+  const kueri = maps.koordinat.trim() || maps.alamat.trim() || tempat
+  return kueri
+    ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(kueri)}`
+    : ''
+}
+
+/** Label lokasi yang jujur: alamat, nama tempat, atau keterangan tautan terlampir. */
+export function labelLokasi(maps: MitraVerifikasi['maps']): string {
+  if (maps.alamat.trim()) return maps.alamat.trim()
+  const tempat = maps.tempat.trim()
+  if (tempat && !/^https?:\/\//i.test(tempat)) return tempat
+  return 'Tautan lokasi dilampirkan pada pengajuan.'
+}
+
 /** Alasan standar penolakan sesuai SOP FR-G1 (bisa lebih dari satu). */
 export const ALASAN_PENOLAKAN: string[] = [
   'Foto gedung tidak jelas, blur, atau tidak mencerminkan lokasi ballroom yang sebenarnya',
