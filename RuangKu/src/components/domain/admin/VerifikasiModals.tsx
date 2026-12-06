@@ -108,9 +108,6 @@ export function ModalPenolakan({ verif }: { verif: VerifikasiPenyedia }) {
               </span>
             </span>
           </div>
-          <span className="shrink-0 rounded-full bg-error-container px-3 py-1 font-label-sm text-label-sm font-semibold text-error">
-            Perlu Revisi Mitra
-          </span>
         </div>
 
         <div className="mt-space-md flex flex-col gap-2.5">
@@ -123,7 +120,7 @@ export function ModalPenolakan({ verif }: { verif: VerifikasiPenyedia }) {
               <label
                 key={alasan}
                 className={cn(
-                  'flex cursor-pointer items-center gap-3 rounded-xl p-3 transition-colors',
+                  'flex cursor-pointer items-center gap-3 rounded-2xl p-3 transition-colors',
                   aktif ? 'bg-purple-100' : 'bg-purple-50 hover:bg-purple-100/70',
                 )}
               >
@@ -152,7 +149,7 @@ export function ModalPenolakan({ verif }: { verif: VerifikasiPenyedia }) {
             onChange={(e) => verif.setCatatan(e.target.value)}
             rows={3}
             placeholder="Cth: Mohon unggah ulang foto tampak depan yang memperlihatkan plang nama gedung secara terang..."
-            className="w-full rounded-xl bg-purple-50 p-space-md text-body-sm text-on-surface placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-error/20"
+            className="w-full rounded-2xl bg-purple-50 p-space-md text-body-sm text-on-surface placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-error/20"
           />
         </div>
 
@@ -272,13 +269,15 @@ export function ModalDokumen({ verif }: { verif: VerifikasiPenyedia }) {
         <div className="flex items-start justify-between gap-3 pr-10">
           <span className="flex min-w-0 flex-col">
             <span id="judul-dok" className="font-headline-sm text-headline-sm font-semibold text-on-surface">
-              Pratinjau Dokumen Perizinan
+              Dokumen Perizinan
             </span>
             <span className="truncate text-body-sm text-slate-500">{d.nama}</span>
           </span>
-          <span className="shrink-0 rounded-full bg-pink-100 px-3 py-1 font-label-sm text-label-sm font-semibold text-secondary">
-            {pdf ? 'PDF' : 'Berkas'}
-          </span>
+          {d.url && (
+            <span className="shrink-0 rounded-full bg-pink-100 px-3 py-1 font-label-sm text-label-sm font-semibold text-secondary">
+              {pdf ? 'PDF' : 'Berkas'}
+            </span>
+          )}
         </div>
 
         {/* Pratinjau berkas asli (bila ada) — PDF lewat Blob, sisanya data URI langsung. */}
@@ -320,7 +319,9 @@ export function ModalDokumen({ verif }: { verif: VerifikasiPenyedia }) {
           ].map(([label, nilai]) => (
             <div key={label} className="flex items-baseline justify-between gap-space-sm">
               <dt className="shrink-0 text-slate-500">{label}</dt>
-              <dd className="text-right font-label-md text-label-md text-on-surface">{nilai}</dd>
+              <dd className="min-w-0 break-words text-right font-label-md text-label-md text-on-surface">
+                {nilai || '—'}
+              </dd>
             </div>
           ))}
         </dl>
