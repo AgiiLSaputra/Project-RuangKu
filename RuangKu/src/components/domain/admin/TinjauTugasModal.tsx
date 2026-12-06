@@ -39,7 +39,7 @@ export function TinjauTugasModal({ admin }: { admin: DashboardAdmin }) {
           </span>
         </div>
 
-        <div className="mt-space-md rounded-xl bg-purple-50 p-space-md">
+        <div className="mt-space-md rounded-2xl bg-purple-50 p-space-md">
           <p className="font-title-md text-title-md font-semibold text-on-surface">{t?.nama}</p>
           <p className="text-body-sm text-slate-500">{t?.sub}</p>
           <div className="mt-2 space-y-1.5 border-t border-purple-100 pt-2">
@@ -47,21 +47,24 @@ export function TinjauTugasModal({ admin }: { admin: DashboardAdmin }) {
               <span className="text-body-sm text-slate-500">Waktu Pengajuan</span>
               <span className="whitespace-nowrap font-label-md text-label-md text-on-surface">{t?.waktu} WIB</span>
             </div>
-            <div className="flex items-baseline justify-between gap-space-sm">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-space-sm gap-y-1">
               <span className="text-body-sm text-slate-500">Status SLA</span>
               <span
                 className={cn(
-                  'whitespace-nowrap rounded-full px-2.5 py-0.5 font-label-sm text-label-sm font-semibold',
+                  'ml-auto inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-0.5 font-label-sm text-label-sm font-semibold',
                   sla?.chip,
                 )}
               >
+                {sla && <span className={cn('h-1.5 w-1.5 rounded-full', sla.dot)} />}
                 {t?.sla}
               </span>
             </div>
           </div>
         </div>
 
-        <p className="mt-space-md text-body-sm leading-relaxed text-on-surface">{t?.detail}</p>
+        <p className="mt-space-md text-body-sm leading-relaxed text-on-surface sm:text-body-md">
+          {t?.detail}
+        </p>
 
         {t?.berkas && t.berkas.length > 0 && (
           <div className="mt-space-sm flex flex-wrap gap-1.5">
@@ -77,15 +80,15 @@ export function TinjauTugasModal({ admin }: { admin: DashboardAdmin }) {
           </div>
         )}
 
-        <div className="mt-space-md flex items-start gap-space-sm rounded-xl bg-status-occupied-bg p-space-md">
+        <div className="mt-space-md flex items-start gap-space-sm rounded-2xl bg-status-occupied-bg p-space-md">
           <Icon name="verified_user" className="mt-0.5 shrink-0 text-[20px] text-status-occupied" />
-          <p className="text-body-sm leading-relaxed text-on-surface">
+          <p className="text-body-sm leading-relaxed text-on-surface sm:text-body-md">
             Menandai selesai akan mengeluarkan tugas dari antrean dan langsung memperbarui seluruh
             statistik dashboard.
           </p>
         </div>
 
-        <div className="mt-space-lg flex flex-col-reverse gap-space-sm sm:flex-row sm:justify-end">
+        <div className="mt-space-lg flex flex-col gap-space-sm sm:flex-row sm:justify-end">
           {t?.mitraId && (
             <Link
               to={`/admin/verifikasi-penyedia?mitra=${t.mitraId}`}
