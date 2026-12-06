@@ -29,16 +29,12 @@ export function RiwayatStrukPage() {
   }, [daftarStruk, filter, q])
 
   return (
-    <div className="relative w-full overflow-hidden bg-purple-50">
-      <div className="pointer-events-none absolute -top-24 left-1/2 h-[350px] w-[650px] -translate-x-1/2 rounded-full bg-gradient-to-br from-primary-fixed/60 via-secondary-fixed/40 to-transparent blur-3xl" />
-      <div className="pointer-events-none absolute -left-32 top-1/3 h-80 w-80 rounded-full bg-purple-100/70 blur-2xl" />
-      <div className="pointer-events-none absolute -right-28 top-2/3 h-80 w-80 rounded-full bg-pink-100/60 blur-2xl" />
-
-      <div className="relative mx-auto flex w-full max-w-[1320px] flex-col gap-8 px-6 py-8 lg:px-10">
+    <div className="w-full bg-purple-50">
+      <div className="mx-auto flex w-full max-w-[1320px] flex-col gap-8 px-6 py-8 lg:px-10">
         {/* Hero */}
-        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div className="flex flex-col gap-4 md:flex-row md:flex-wrap md:items-end md:justify-between">
           <div className="flex flex-col gap-2">
-            <h1 className="font-headline-lg text-headline-lg font-extrabold tracking-tight text-on-surface">
+            <h1 className="font-headline-lg text-headline-lg tracking-tight text-on-surface">
               Pusat Struk &amp; E-Tiket Reservasi
             </h1>
             <p className="max-w-2xl font-body-md text-body-md text-on-surface-variant">
@@ -46,17 +42,18 @@ export function RiwayatStrukPage() {
               kapan pun. Dokumen lama tetap tersimpan permanen dan valid sebagai bukti transaksi.
             </p>
           </div>
-          <div className="flex items-center gap-2 self-start rounded-full border border-slate-300/40 bg-surface-container-lowest p-1.5 shadow-sm md:self-auto">
+          <div className="flex shrink-0 items-center gap-1 self-start rounded-full border border-slate-300/40 bg-surface-container-lowest p-1.5 shadow-sm md:ml-auto md:self-auto">
             {FILTER.map((f) => (
               <button
                 key={f.nilai}
                 type="button"
+                aria-pressed={filter === f.nilai}
                 onClick={() => setFilter(f.nilai)}
                 className={cn(
-                  'rounded-full px-3.5 py-1.5 font-title-md transition-all',
+                  'whitespace-nowrap rounded-full px-3.5 py-1.5 font-title-md transition-all',
                   filter === f.nilai
-                    ? 'bg-primary font-bold text-on-primary'
-                    : 'font-medium text-on-surface-variant hover:text-primary',
+                    ? 'bg-primary text-on-primary shadow-sm'
+                    : 'text-on-surface-variant hover:bg-purple-50 hover:text-primary',
                 )}
               >
                 {f.label} ({hitungStruk(f.nilai, daftarStruk)})
@@ -67,7 +64,7 @@ export function RiwayatStrukPage() {
 
         {/* Konten: daftar struk (detail dibuka di halaman terpisah) */}
         <div className="flex flex-col gap-4">
-          <div className="flex items-center justify-between gap-3 rounded-lg border border-slate-300/40 bg-surface-container-lowest p-4 shadow-sm">
+          <div className="flex items-center gap-3 rounded-lg border border-slate-300/40 bg-surface-container-lowest p-4 shadow-sm transition-shadow focus-within:border-primary/40 focus-within:ring-2 focus-within:ring-primary/20">
             <div className="flex flex-1 items-center gap-2">
               <Icon name="search" className="text-[20px] text-slate-500" />
               <input
@@ -75,6 +72,7 @@ export function RiwayatStrukPage() {
                 value={q}
                 onChange={(e) => setQ(e.target.value)}
                 placeholder="Cari kode booking / nama gedung..."
+                aria-label="Cari struk berdasarkan kode booking atau nama gedung"
                 className="w-full bg-transparent font-body-sm font-medium text-on-surface placeholder:text-slate-500 focus:outline-none"
               />
             </div>
@@ -86,19 +84,15 @@ export function RiwayatStrukPage() {
                 key={s.kode}
                 type="button"
                 onClick={() => navigate('/struk/' + s.kode)}
-                className={cn(
-                  'rounded-lg border-2 border-slate-300/30 bg-surface-container-lowest p-4 text-left shadow-sm transition-all hover:border-primary/40 hover:bg-purple-50/50 hover:shadow-[0_8px_24px_-4px_rgba(108,92,231,0.14)] active:scale-[0.99]',
-                  s.grup === 'arsip' && 'opacity-85',
-                )}
+                className="group rounded-lg border border-slate-300/50 bg-surface-container-lowest p-4 text-left shadow-card transition-all hover:border-primary/40 hover:bg-purple-50/40 hover:shadow-card-highlight active:scale-[0.99]"
               >
                 <div className="mb-2 flex items-start justify-between gap-2">
                   <div className="flex min-w-0 items-center gap-2">
-                    <span className="truncate font-label-md font-bold tracking-wide text-on-surface">{s.kode}</span>
-                    {s.status.dot && <span className="h-2 w-2 shrink-0 rounded-full bg-status-occupied" />}
+                    <span className="truncate font-label-md text-label-md font-bold tracking-wide text-on-surface">{s.kode}</span>
                   </div>
                   <span
                     className={cn(
-                      'shrink-0 rounded-full px-2.5 py-0.5 font-label-sm text-[11px] font-bold',
+                      'shrink-0 rounded-full px-2.5 py-0.5 font-label-sm text-label-sm font-bold',
                       s.status.badge,
                     )}
                   >
@@ -110,7 +104,7 @@ export function RiwayatStrukPage() {
                 <div className="mt-3 flex items-center justify-between gap-2 border-t border-dashed border-slate-300/60 pt-2.5">
                   <span
                     className={cn(
-                      'font-label-md font-extrabold',
+                      'font-title-md text-title-md font-semibold',
                       s.aksiMerah ? 'text-slate-500 line-through' : 'text-on-surface',
                     )}
                   >
@@ -119,7 +113,7 @@ export function RiwayatStrukPage() {
                   <span
                     className={cn(
                       'flex items-center gap-1 font-body-sm transition-colors',
-                      s.aksiMerah ? 'text-slate-500 hover:text-error' : 'text-slate-500 hover:text-primary',
+                      s.aksiMerah ? 'text-slate-500 group-hover:text-error' : 'text-slate-500 group-hover:text-primary',
                     )}
                   >
                     {s.aksi}
@@ -131,8 +125,19 @@ export function RiwayatStrukPage() {
           </div>
 
           {terlihat.length === 0 && (
-            <div className="rounded-lg border border-slate-300/40 bg-surface-container-lowest p-6 text-center font-body-sm text-body-sm text-slate-500 shadow-sm">
-              Struk tidak ditemukan. Coba ubah kata kunci atau pilih filter lain.
+            <div
+              role="status"
+              className="flex flex-col items-center gap-3 rounded-lg bg-surface-container-lowest p-8 text-center shadow-card"
+            >
+              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-purple-100 text-primary">
+                <Icon name="search_off" className="text-[28px]" />
+              </span>
+              <div className="flex max-w-md flex-col gap-1">
+                <h3 className="font-headline-sm text-headline-sm text-on-surface">Struk tidak ditemukan</h3>
+                <p className="font-body-sm text-body-sm text-slate-500">
+                  Coba ubah kata kunci pencarian atau pilih filter lainnya.
+                </p>
+              </div>
             </div>
           )}
 
