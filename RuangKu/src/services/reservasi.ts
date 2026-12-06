@@ -7,6 +7,7 @@ import type { BuktiTransfer as BuktiTransferReservasi, Reservasi, StatusReservas
 export interface ReservasiApi {
   kode: string
   ruanganId: string
+  ruanganNama?: string
   tanggal: string
   jamMulai: string
   jamSelesai: string
@@ -28,6 +29,7 @@ export function dariApi(r: ReservasiApi): Reservasi {
   return {
     kode: r.kode,
     ruanganId: r.ruanganId,
+    ruanganNama: r.ruanganNama,
     tanggal: r.tanggal,
     jamMulai: r.jamMulai,
     jamSelesai: r.jamSelesai,
