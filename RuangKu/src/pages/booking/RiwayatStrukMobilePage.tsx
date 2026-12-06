@@ -44,7 +44,7 @@ export function RiwayatStrukMobilePage() {
         {/* Intro */}
         <div className="flex flex-col gap-2">
           <h1 className="font-headline-lg text-headline-lg-mobile tracking-tight text-on-surface">
-            Pusat Struk &amp; E-Tiket Reservasi
+            Pusat Struk &amp; <span className="whitespace-nowrap">E-Tiket</span> Reservasi
           </h1>
           <p className="font-body-sm leading-relaxed text-body-sm text-on-surface-variant">
             Klik salah satu riwayat untuk membuka struk lengkapnya. Akses dan unduh arsip struk resmi pemesanan ruang
@@ -59,12 +59,13 @@ export function RiwayatStrukMobilePage() {
               <button
                 key={f.nilai}
                 type="button"
+                aria-pressed={filter === f.nilai}
                 onClick={() => setFilter(f.nilai)}
                 className={cn(
-                  'shrink-0 whitespace-nowrap rounded-full font-title-md text-body-sm transition-all',
+                  'shrink-0 whitespace-nowrap rounded-full px-4 py-2 font-title-md text-body-sm transition-all',
                   filter === f.nilai
-                    ? 'bg-primary px-4 py-2 font-bold text-on-primary shadow-sm active:scale-95'
-                    : 'border border-slate-300/40 bg-surface-container-lowest px-3.5 py-2 text-on-surface-variant hover:text-on-surface',
+                    ? 'bg-primary text-on-primary shadow-sm active:scale-95'
+                    : 'border border-slate-300/40 bg-surface-container-lowest text-on-surface-variant hover:text-on-surface',
                 )}
               >
                 {f.label} ({hitungStruk(f.nilai, daftarStruk)})
@@ -78,7 +79,8 @@ export function RiwayatStrukMobilePage() {
               value={q}
               onChange={(e) => setQ(e.target.value)}
               placeholder="Cari kode booking / nama gedung..."
-              className="h-11 w-full rounded-full bg-surface-container-lowest pl-10 pr-4 font-body-sm text-body-sm text-on-surface shadow-[0_2px_10px_rgba(108,92,231,0.05)] transition-all placeholder:text-outline focus:shadow-[0_0_0_2px_rgba(108,92,231,0.3)] focus:outline-none"
+              aria-label="Cari struk berdasarkan kode booking atau nama gedung"
+              className="h-11 w-full rounded-full bg-surface-container-lowest pl-10 pr-4 font-body-sm text-body-sm text-on-surface shadow-sm transition-all placeholder:text-outline focus:shadow-focus focus:outline-none"
             />
           </div>
         </div>
@@ -90,19 +92,15 @@ export function RiwayatStrukMobilePage() {
               key={s.kode}
               type="button"
               onClick={() => navigate('/struk/' + s.kode)}
-              className={cn(
-                'rounded-lg border-2 border-slate-300/30 bg-surface-container-lowest p-4 text-left shadow-sm transition-all hover:bg-purple-50/50 active:scale-[0.99]',
-                s.grup === 'arsip' && 'opacity-85',
-              )}
+              className="group rounded-lg border border-slate-300/50 bg-surface-container-lowest p-4 text-left shadow-card transition-all hover:border-primary/40 hover:bg-purple-50/50 hover:shadow-card-highlight active:scale-[0.99]"
             >
-              <div className="mb-2 flex items-start justify-between gap-2">
+              <div className="mb-2 flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5">
                 <div className="flex min-w-0 items-center gap-2">
-                  <span className="truncate font-label-md font-bold tracking-wide text-on-surface">{s.kode}</span>
-                  {s.status.dot && <span className="h-2 w-2 shrink-0 rounded-full bg-status-occupied" />}
+                  <span className="font-label-md text-label-md font-bold tracking-wide text-on-surface">{s.kode}</span>
                 </div>
                 <span
                   className={cn(
-                    'shrink-0 rounded-full px-2.5 py-0.5 font-label-sm text-[11px] font-bold',
+                    'ml-auto shrink-0 rounded-full px-2.5 py-0.5 font-label-sm text-label-sm font-bold',
                     s.status.badge,
                   )}
                 >
@@ -111,10 +109,10 @@ export function RiwayatStrukMobilePage() {
               </div>
               <h4 className="font-title-md text-title-md font-semibold text-on-surface">{s.nama}</h4>
               <p className="mt-0.5 font-body-sm text-body-sm text-slate-500">{s.ringkas}</p>
-              <div className="mt-3 flex items-center justify-between gap-2 border-t border-dashed border-slate-300/60 pt-2.5">
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-x-2 gap-y-2 border-t border-dashed border-slate-300/60 pt-2.5">
                 <span
                   className={cn(
-                    'font-label-md font-extrabold',
+                    'font-title-md text-title-md font-semibold',
                     s.aksiMerah ? 'text-slate-500 line-through' : 'text-on-surface',
                   )}
                 >
@@ -122,8 +120,8 @@ export function RiwayatStrukMobilePage() {
                 </span>
                 <span
                   className={cn(
-                    'flex items-center gap-1 font-body-sm transition-colors',
-                    s.aksiMerah ? 'text-slate-500 hover:text-error' : 'text-slate-500 hover:text-primary',
+                    'ml-auto flex items-center gap-1 whitespace-nowrap font-body-sm transition-colors',
+                    s.aksiMerah ? 'text-slate-500 group-hover:text-error' : 'text-slate-500 group-hover:text-primary',
                   )}
                 >
                   {s.aksi}
@@ -134,12 +132,12 @@ export function RiwayatStrukMobilePage() {
           ))}
 
           {terlihat.length === 0 && (
-            <div className="flex flex-col items-center gap-3 rounded-lg bg-purple-100 p-5 text-center">
+            <div role="status" className="flex flex-col items-center gap-3 rounded-lg bg-purple-100 p-5 text-center">
               <div className="flex h-12 w-12 items-center justify-center rounded-full bg-surface-container-lowest text-primary shadow-sm">
                 <Icon name="search_off" className="text-[26px]" />
               </div>
               <div className="flex max-w-[320px] flex-col gap-1">
-                <h3 className="font-headline-sm text-headline-sm font-bold text-on-surface">Struk tidak ditemukan</h3>
+                <h3 className="font-headline-sm text-headline-sm text-on-surface">Struk tidak ditemukan</h3>
                 <p className="font-body-sm text-body-sm text-on-surface-variant">
                   Coba ubah kata kunci pencarian atau pilih filter lainnya.
                 </p>
