@@ -56,7 +56,7 @@ export function reservasiKeStruk(r: Reservasi, sumber?: SumberRuangan): Struk {
 
   return {
     kode: r.kode,
-    nama: ruangan.nama,
+    nama: r.ruanganNama ?? ruangan.nama,
     sektor: ruangan.kategori,
     tanggal: labelTanggal(r.tanggal),
     ringkas: `${labelTanggalPendek(r.tanggal)} • ${r.jamMulai} - ${r.jamSelesai} WIB`,
@@ -146,7 +146,7 @@ export function reservasiKePesanan(r: Reservasi, sumber?: SumberRuangan): Pesana
     waktu: `${r.jamMulai} - ${r.jamSelesai} WIB`,
     waTeks: `Halo Admin ${ruangan.penyedia}, saya ingin konfirmasi pembayaran booking ${r.kode}`,
     desktop: {
-      nama: ruangan.nama,
+      nama: r.ruanganNama ?? ruangan.nama,
       kategori: ruangan.kategori,
       lokasi: `${ruangan.kota} • ${ruangan.penyedia}`,
       tanggal: tanggalPendek,
@@ -158,7 +158,7 @@ export function reservasiKePesanan(r: Reservasi, sumber?: SumberRuangan): Pesana
       hargaKelas: harga.kelas,
     },
     mobile: {
-      nama: ruangan.nama,
+      nama: r.ruanganNama ?? ruangan.nama,
       kategori:
         status === 'cancelled' ? 'Void' : status === 'expired' ? 'Kedaluwarsa' : ruangan.kategori,
       lokasi: `${ruangan.kota} • ${ruangan.penyedia}`,
