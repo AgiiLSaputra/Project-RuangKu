@@ -133,7 +133,7 @@ function dariBarisApi(b: BarisVerifikasiApi): MitraVerifikasi {
     slaNada,
     waktu: labelWaktuPendek(b.diajukanPada),
     masukHariIni: hariWib(new Date(b.diajukanPada)) === hariWib(),
-    berkasRingkas: 'Foto + Dokumen Verifikasi',
+    berkasRingkas: 'Berkas verifikasi',
     ikonBerkas: 'attach_file',
     idMitra: b.pemohon.ref,
     diajukan: labelWaktuPenuh(b.diajukanPada),
