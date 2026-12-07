@@ -14,7 +14,7 @@ import {
 import { cn } from '../../lib/cn'
 
 const KELAS_KARTU =
-  'overflow-hidden rounded-2xl bg-surface-container-lowest shadow-card transition-all hover:shadow-card-highlight'
+  'overflow-hidden rounded-2xl bg-surface-container-lowest shadow-card'
 const KELAS_TOMBOL =
   'inline-flex items-center gap-2 whitespace-nowrap rounded-full font-title-md text-body-md font-semibold transition-all active:scale-[0.95]'
 
@@ -68,8 +68,8 @@ function BarisTugas({ t, onTinjau }: { t: TugasAdmin; onTinjau: (t: TugasAdmin) 
   const sla = NADA_SLA[t.slaNada]
 
   return (
-    <tr className="group transition-colors hover:bg-purple-50/40">
-      <td className="px-6 py-4 align-middle">
+    <tr className="transition-colors hover:bg-purple-50/40">
+      <td className="hidden px-6 py-4 align-middle xl:table-cell">
         <span
           className={cn(
             'inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1 font-label-sm text-label-sm font-semibold tracking-wide',
@@ -80,19 +80,31 @@ function BarisTugas({ t, onTinjau }: { t: TugasAdmin; onTinjau: (t: TugasAdmin) 
           {jenis.label}
         </span>
       </td>
-      <td className="px-6 py-4 align-middle">
-        <div className="font-title-md text-title-md font-semibold text-on-surface transition-colors group-hover:text-primary">
+      <td className="px-3 py-4 align-middle xl:px-6">
+        <span
+          className={cn(
+            'mb-1.5 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-0.5 font-label-sm text-label-sm font-semibold tracking-wide xl:hidden',
+            jenis.kelas,
+          )}
+        >
+          <Icon name={jenis.ikon} className="text-[13px]" />
+          {jenis.label}
+        </span>
+        <div className="font-title-md text-title-md font-semibold text-on-surface">
           {t.nama}
         </div>
         <div className="text-body-sm text-slate-500">{t.sub}</div>
+        <div className="mt-1 text-body-sm text-slate-500 xl:hidden">
+          {t.waktu} <span className="text-label-sm">WIB</span>
+        </div>
       </td>
-      <td className="px-6 py-4 align-middle">
+      <td className="px-3 py-4 align-middle xl:px-6">
         {t.berkas ? (
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-1.5">
             {t.berkas.map((b) => (
               <span
                 key={b.label}
-                className="inline-flex items-center gap-1 rounded-full bg-purple-100 px-2.5 py-1 font-label-sm text-label-sm text-primary"
+                className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-purple-100 px-2.5 py-1 font-label-sm text-label-sm text-primary"
               >
                 <Icon name={b.ikon} className="text-[14px]" />
                 {b.label}
@@ -100,43 +112,62 @@ function BarisTugas({ t, onTinjau }: { t: TugasAdmin; onTinjau: (t: TugasAdmin) 
             ))}
           </div>
         ) : (
-          <p className="line-clamp-1 max-w-sm text-body-sm text-on-surface-variant" title={t.detail}>
+          <p className="line-clamp-2 max-w-sm text-body-sm text-on-surface-variant" title={t.detail}>
             {t.detail}
           </p>
         )}
       </td>
-      <td className="whitespace-nowrap px-6 py-4 align-middle">
+      <td className="hidden whitespace-nowrap px-6 py-4 align-middle xl:table-cell">
         <span className="font-label-md text-label-md text-on-surface">{t.waktu}</span>
         <span className="ml-1 text-body-sm text-slate-500">WIB</span>
       </td>
-      <td className="px-6 py-4 align-middle">
+      <td className="px-3 py-4 align-middle xl:px-6">
         <span
           className={cn(
-            'inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1 font-label-sm text-label-sm font-semibold',
+            'inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-left font-label-sm text-label-sm font-semibold leading-snug xl:whitespace-nowrap',
             sla.chip,
             t.slaNada === 'kritis' && 'animate-pulse',
           )}
         >
-          <span className={cn('h-1.5 w-1.5 rounded-full', sla.dot)} />
+          <span className={cn('h-1.5 w-1.5 shrink-0 rounded-full', sla.dot)} />
           {t.sla}
         </span>
       </td>
-      <td className="px-6 py-4 text-right align-middle">
+      <td className="px-3 py-4 text-right align-middle xl:px-6">
         <button
           type="button"
           onClick={() => onTinjau(t)}
+          title={t.aksi}
+          aria-label={t.aksi}
           className={cn(
             KELAS_TOMBOL,
-            'h-9 px-4',
+            'h-9 w-9 justify-center px-0 xl:w-auto xl:px-4',
             t.jenis === 'anomali'
               ? 'bg-purple-50 text-primary hover:bg-purple-100'
               : 'bg-cta text-white shadow-cta hover:opacity-90',
           )}
         >
-          {t.aksi}
+          <span className="xl:hidden">
+            <Icon name="fact_check" className="text-[18px]" />
+          </span>
+          <span className="hidden xl:inline">{t.aksi}</span>
         </button>
       </td>
     </tr>
+  )
+}
+
+/** Pesan keadaan kosong — dipakai di dalam sel tabel. */
+function PesanKosong() {
+  return (
+    <>
+      <p className="font-title-md text-title-md font-semibold text-on-surface">
+        Tidak ada aktivitas yang cocok
+      </p>
+      <p className="mt-1 text-body-sm text-slate-500">
+        Ubah tab filter atau kata kunci pencarian.
+      </p>
+    </>
   )
 }
 
@@ -251,24 +282,20 @@ export function DashboardAdminPage() {
           />
         </section>
 
-        {/* 3. Banner protokol keamanan */}
-        <section className="flex flex-col items-start justify-between gap-4 rounded-2xl bg-gradient-to-r from-purple-100 via-surface-container-high to-pink-100 p-space-md shadow-card md:flex-row md:items-center">
-          <div className="flex items-center gap-4">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-surface-container-lowest shadow-sm">
-              <Icon name="shield_person" className="text-[24px] text-primary" />
-            </span>
-            <div className="space-y-0.5">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="font-title-md text-title-md font-semibold text-on-surface">
-                  Protokol Keamanan &amp; Integritas Operasional Admin
-                </span>
-              </div>
-              <p className="text-body-sm text-slate-500">
-                Seluruh tindakan verifikasi penyedia, pemrosesan banding, dan
-                penonaktifan akun divalidasi server, sehingga status akun dan antrean selalu
-                tersinkron di seluruh halaman konsol admin.
-              </p>
-            </div>
+        {/* 3. Catatan protokol keamanan */}
+        <section className="flex items-start gap-space-md rounded-2xl bg-purple-50 p-space-md">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface-container-lowest text-primary shadow-sm">
+            <Icon name="shield_person" className="text-[22px]" />
+          </span>
+          <div className="min-w-0 space-y-0.5">
+            <p className="font-title-md text-title-md font-semibold text-on-surface">
+              Protokol Keamanan &amp; Integritas Operasional Admin
+            </p>
+            <p className="max-w-4xl text-body-sm leading-relaxed text-slate-500">
+              Seluruh tindakan verifikasi penyedia, pemrosesan banding, dan
+              penonaktifan akun divalidasi server, sehingga status akun dan antrean selalu
+              tersinkron di seluruh halaman konsol admin.
+            </p>
           </div>
         </section>
 
@@ -277,7 +304,7 @@ export function DashboardAdminPage() {
           id="antrean-admin"
           className="flex scroll-mt-28 flex-col overflow-hidden rounded-2xl bg-surface-container-lowest shadow-card"
         >
-          <div className="flex flex-col gap-4 bg-surface-container-lowest p-space-lg lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-col gap-4 bg-surface-container-lowest p-space-lg xl:flex-row xl:items-center xl:justify-between">
             <div className="flex items-center gap-3">
               <h2 className="font-headline-sm text-headline-sm font-semibold tracking-tight text-on-surface">
                 Aktivitas Terbaru Membutuhkan Tindakan
@@ -320,29 +347,43 @@ export function DashboardAdminPage() {
           </div>
 
           <div className="overflow-x-auto">
-            <table className="w-full border-collapse text-left">
+            <table className="w-full table-fixed border-collapse text-left xl:table-auto">
               <thead>
                 <tr className="bg-purple-50/70 font-label-sm text-label-sm uppercase tracking-wider text-slate-500">
-                  <th className="px-6 py-3.5 font-semibold">Jenis Aksi</th>
-                  <th className="px-6 py-3.5 font-semibold">Nama Akun</th>
-                  <th className="px-6 py-3.5 font-semibold">Detail Informasi &amp; Berkas</th>
-                  <th className="px-6 py-3.5 font-semibold">Waktu Pengajuan</th>
-                  <th className="px-6 py-3.5 font-semibold">Status SLA</th>
-                  <th className="px-6 py-3.5 text-right font-semibold">Aksi</th>
+                  <th className="hidden px-6 py-3.5 font-semibold xl:table-cell">
+                    Jenis Aksi
+                  </th>
+                  <th className="w-[27%] px-3 py-3.5 font-semibold xl:w-auto xl:px-6">
+                    Nama Akun
+                  </th>
+                  <th className="px-3 py-3.5 font-semibold xl:px-6">
+                    Detail Informasi &amp; Berkas
+                  </th>
+                  <th className="hidden px-6 py-3.5 font-semibold xl:table-cell">
+                    Waktu Pengajuan
+                  </th>
+                  <th className="w-[240px] px-3 py-3.5 font-semibold xl:w-auto xl:px-6">
+                    Status SLA
+                  </th>
+                  <th className="w-[76px] px-3 py-3.5 text-right font-semibold xl:w-auto xl:px-6">
+                    Aksi
+                  </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-purple-50 text-body-md">
                 {admin.tampil.length === 0 ? (
-                  <tr>
-                    <td colSpan={6} className="px-6 py-10 text-center">
-                      <p className="font-title-md text-title-md font-semibold text-on-surface">
-                        Tidak ada aktivitas yang cocok
-                      </p>
-                      <p className="mt-1 text-body-sm text-slate-500">
-                        Ubah tab filter atau kata kunci pencarian.
-                      </p>
-                    </td>
-                  </tr>
+                  <>
+                    <tr className="xl:hidden">
+                      <td colSpan={4} className="px-6 py-10 text-center">
+                        <PesanKosong />
+                      </td>
+                    </tr>
+                    <tr className="hidden xl:table-row">
+                      <td colSpan={6} className="px-6 py-10 text-center">
+                        <PesanKosong />
+                      </td>
+                    </tr>
+                  </>
                 ) : (
                   admin.tampil.map((t) => <BarisTugas key={t.id} t={t} onTinjau={admin.setDitinjau} />)
                 )}
