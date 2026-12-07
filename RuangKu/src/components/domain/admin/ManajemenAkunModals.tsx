@@ -8,7 +8,7 @@ const KELAS_TOMBOL =
   'inline-flex h-11 items-center justify-center gap-2 rounded-full px-space-md font-title-md text-title-md font-semibold transition-all active:scale-[0.98]'
 
 const KELAS_OPSI =
-  'flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left font-title-md text-body-md transition-colors'
+  'flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left font-title-md text-body-md transition-colors'
 
 /** Menu opsi kelola akun (pengganti dropdown "more_vert" agar konsisten lintas varian). */
 export function ModalOpsiAkun({ admin }: { admin: ManajemenAkun }) {
@@ -92,7 +92,7 @@ export function ModalOpsiAkun({ admin }: { admin: ManajemenAkun }) {
         </div>
 
         {a && (
-          <p className="mt-space-md rounded-xl bg-purple-50 p-3 text-body-sm leading-relaxed text-slate-500">
+          <p className="mt-space-md rounded-2xl bg-purple-50 p-3 text-body-sm leading-relaxed text-slate-500">
             Status saat ini:{' '}
             <span className={cn('font-semibold', NADA_STATUS[a.status].chip.split(' ')[1])}>
               {NADA_STATUS[a.status].label}
@@ -154,7 +154,7 @@ export function ModalNonaktif({ admin }: { admin: ManajemenAkun }) {
           </div>
         </div>
 
-        <div className="mt-space-md flex flex-col gap-2 rounded-xl bg-status-full-bg/60 p-space-md">
+        <div className="mt-space-md flex flex-col gap-2 rounded-2xl bg-status-full-bg/60 p-space-md">
           <span className="font-label-sm text-label-sm uppercase tracking-wider text-status-full">
             Alasan Penonaktifan
           </span>
@@ -162,7 +162,7 @@ export function ModalNonaktif({ admin }: { admin: ManajemenAkun }) {
             {admin.ALASAN_NONAKTIF.map((alasan) => (
               <label
                 key={alasan}
-                className="flex cursor-pointer items-center gap-3 rounded-xl px-3 py-2 text-left font-title-md text-body-md text-on-surface transition-colors hover:bg-white/60"
+                className="flex cursor-pointer items-center gap-3 rounded-2xl px-3 py-2 text-left font-title-md text-body-md text-on-surface transition-colors hover:bg-white/60"
               >
                 <input
                   type="radio"
@@ -181,18 +181,18 @@ export function ModalNonaktif({ admin }: { admin: ManajemenAkun }) {
             rows={2}
             maxLength={500}
             placeholder="Catatan tambahan (opsional, maks. 500 karakter)…"
-            className="mt-1 w-full resize-none rounded-xl border border-purple-200 bg-white px-3 py-2.5 text-body-md text-on-surface placeholder:text-slate-400 focus:border-primary focus:outline-none"
+            className="mt-1 w-full resize-none rounded-2xl border border-purple-200 bg-white px-3 py-2.5 text-body-md text-on-surface placeholder:text-slate-400 focus:border-primary focus:outline-none"
           />
         </div>
 
         {admin.galatNonaktif && (
-          <p className="mt-space-sm flex items-start gap-2 rounded-xl bg-status-full-bg/60 p-3 text-body-sm font-medium text-status-full">
+          <p className="mt-space-sm flex items-start gap-2 rounded-2xl bg-status-full-bg/60 p-3 text-body-sm font-medium text-status-full">
             <Icon name="error" className="mt-0.5 shrink-0 text-[16px]" />
             {admin.galatNonaktif}
           </p>
         )}
 
-        <div className="mt-space-md flex flex-col gap-2 rounded-xl bg-status-full-bg/60 p-space-md">
+        <div className="mt-space-md flex flex-col gap-2 rounded-2xl bg-status-full-bg/60 p-space-md">
           <span className="font-label-sm text-label-sm uppercase tracking-wider text-status-full">
             Konsekuensi Penonaktifan (FR-G2)
           </span>
@@ -290,7 +290,7 @@ export function ModalAuditTrail({ admin }: { admin: ManajemenAkun }) {
           })}
         </ol>
 
-        <p className="mt-space-md rounded-xl bg-purple-50 p-3 text-body-sm leading-relaxed text-slate-500">
+        <p className="mt-space-md rounded-2xl bg-purple-50 p-3 text-body-sm leading-relaxed text-slate-500">
           Audit Log terenkripsi bersifat append-only: setiap entri baru menempel permanen dan tidak
           dapat diubah atau dihapus oleh siapa pun, termasuk Admin (FR-I1).
         </p>
