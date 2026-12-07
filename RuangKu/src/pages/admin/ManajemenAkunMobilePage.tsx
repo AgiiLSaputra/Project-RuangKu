@@ -74,7 +74,7 @@ function KartuBandingM({
       <button
         type="button"
         onClick={onProses}
-        className={cn(KELAS_TOMBOL, 'h-10 w-full bg-cta text-white shadow-cta hover:opacity-90')}
+        className={cn(KELAS_TOMBOL, 'h-11 w-full bg-cta text-white shadow-cta hover:opacity-90')}
       >
         Proses Banding
         <Icon name="arrow_forward" className="text-[16px]" />
@@ -104,11 +104,25 @@ function KartuAkunM({
               : 'bg-surface-container text-on-surface-variant',
           )}
         >
-          <Icon name={a.peran === 'penyedia' ? 'corporate_fare' : 'person'} className="text-[20px]" />
+          <Icon
+            name={
+              a.peran === 'penyedia'
+                ? a.status === 'ditolak'
+                  ? 'domain_disabled'
+                  : 'corporate_fare'
+                : a.status === 'nonaktif'
+                  ? 'person_off'
+                  : 'person'
+            }
+            className="text-[20px]"
+          />
         </span>
         <div className="flex min-w-0 flex-1 flex-col">
           <div className="flex items-start justify-between gap-2">
-            <span className="truncate font-title-md text-title-md font-semibold text-on-surface">
+            <span
+              className="break-words font-title-md text-title-md font-semibold text-on-surface"
+              title={a.nama}
+            >
               {a.nama}
             </span>
             <span className="flex shrink-0 items-center gap-1">
@@ -116,29 +130,38 @@ function KartuAkunM({
                 type="button"
                 aria-label={`Buka detail ${a.nama}`}
                 onClick={onPilih}
-                className="rounded-full p-2 text-primary transition-colors hover:bg-purple-100"
+                className="flex h-11 w-11 items-center justify-center rounded-full text-primary transition-colors hover:bg-purple-100"
               >
-                <Icon name="visibility" className="text-[18px]" />
+                <Icon name="visibility" className="text-[20px]" />
               </button>
               <button
                 type="button"
                 aria-label={`Opsi kelola ${a.nama}`}
                 onClick={onOpsi}
-                className="rounded-full p-2 text-slate-500 transition-colors hover:bg-surface-container hover:text-on-surface"
+                className="flex h-11 w-11 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-surface-container hover:text-on-surface"
               >
-                <Icon name="more_vert" className="text-[18px]" />
+                <Icon name="more_vert" className="text-[20px]" />
               </button>
             </span>
           </div>
-          <span className="truncate text-body-sm text-slate-500">
-            {a.peran === 'penyedia' ? `PIC: ${a.pic} • ` : ''}
+          <span
+            className="truncate text-body-sm text-slate-500"
+            title={
+              a.peran === 'penyedia' && a.pic && a.pic !== '-'
+                ? `PIC: ${a.pic}`
+                : undefined
+            }
+          >
+            {a.peran === 'penyedia' && a.pic && a.pic !== '-'
+              ? `PIC: ${a.pic} • `
+              : ''}
             <span className="font-label-sm text-label-sm">{a.ref}</span>
           </span>
           <span className="mt-1 flex flex-wrap items-center gap-1.5">
             <ChipPeran peran={a.peran} kecil />
             <ChipStatus status={a.status} kecil />
             {a.bandingId && (
-              <span className="inline-flex items-center gap-1 rounded-full bg-status-full-bg px-2 py-0.5 font-label-sm text-label-sm font-semibold text-status-full">
+              <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-status-full-bg px-2 py-0.5 font-label-sm text-label-sm font-semibold text-status-full">
                 <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-status-full" />
                 Banding
               </span>
@@ -146,10 +169,10 @@ function KartuAkunM({
           </span>
         </div>
       </div>
-      <div className="grid grid-cols-1 gap-1 rounded-xl bg-purple-50 p-3 text-body-sm sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-1 rounded-2xl bg-purple-50 p-3 text-body-sm sm:grid-cols-2">
         <span className="flex min-w-0 flex-col">
           <span className="text-slate-500">Email</span>
-          <span className="truncate text-on-surface">{a.email}</span>
+          <span className="break-all text-on-surface">{a.email}</span>
         </span>
         <span className="flex min-w-0 flex-col">
           <span className="text-slate-500">WhatsApp</span>
@@ -322,27 +345,29 @@ export function ManajemenAkunMobilePage() {
         )}
 
         {admin.bandingAktif.length === 0 ? (
-          <div className="flex flex-col items-center gap-space-sm rounded-2xl bg-surface-container-lowest p-space-lg text-center shadow-card">
-            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-status-available-bg text-status-available">
-              <Icon name="gavel" className="text-[24px]" />
+          <div className="flex items-center gap-3 rounded-2xl bg-surface-container-lowest p-space-md shadow-card">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-status-available-bg text-status-available">
+              <Icon name="gavel" className="text-[20px]" />
             </span>
-            <p className="font-title-md text-title-md font-semibold text-on-surface">
-              Tidak ada banding aktif
-            </p>
-            <p className="text-body-sm text-slate-500">
-              Seluruh pengajuan banding sudah diputus.
-            </p>
+            <span className="flex min-w-0 flex-col text-left">
+              <span className="font-title-md text-title-md font-semibold text-on-surface">
+                Tidak ada banding aktif
+              </span>
+              <span className="text-body-sm text-slate-500">
+                Seluruh pengajuan banding sudah diputus.
+              </span>
+            </span>
             {admin.berubah && (
               <button
                 type="button"
                 onClick={admin.resetDemo}
                 className={cn(
                   KELAS_TOMBOL,
-                  'h-10 bg-purple-100 px-4 text-primary shadow-sm hover:bg-purple-300/40',
+                  'ml-auto h-10 shrink-0 bg-purple-100 px-4 text-primary shadow-sm hover:bg-purple-300/40',
                 )}
               >
                 <Icon name="refresh" className="text-[18px]" />
-                Muat Ulang Data
+                Muat Ulang
               </button>
             )}
           </div>
@@ -368,14 +393,41 @@ export function ManajemenAkunMobilePage() {
       {/* 5. Daftar akun */}
       <section className="flex flex-col gap-space-sm">
         <div className="flex items-center justify-between gap-2">
-          <h2 className="font-headline-sm text-headline-sm font-semibold text-on-surface">
+          <h2 className="min-w-0 font-headline-sm text-headline-sm font-semibold text-on-surface">
             Daftar Akun Terdaftar
           </h2>
-          <span className="rounded-full bg-purple-100 px-2.5 py-0.5 font-label-sm text-label-sm font-semibold text-primary">
-            {admin.tampil.length} Akun
+          <span className="shrink-0 whitespace-nowrap rounded-full bg-purple-100 px-2.5 py-0.5 font-label-sm text-label-sm font-semibold text-primary">
+            {admin.memuat && admin.akun.length === 0
+              ? "Memuat…"
+              : `${admin.tampil.length} Akun`}
           </span>
         </div>
-        {admin.halamanTampil.length === 0 ? (
+        {admin.memuat && admin.akun.length === 0 ? (
+          <div className="rounded-2xl bg-surface-container-lowest p-space-lg text-center text-body-sm text-slate-500 shadow-card">
+            Memuat daftar akun…
+          </div>
+        ) : admin.galatMuat ? (
+          <div className="flex flex-col items-center gap-space-sm rounded-2xl bg-surface-container-lowest p-space-lg text-center shadow-card">
+            <span className="flex h-12 w-12 items-center justify-center rounded-full bg-error-container text-error">
+              <Icon name="cloud_off" className="text-[24px]" />
+            </span>
+            <p className="font-title-md text-title-md font-semibold text-on-surface">
+              Daftar akun belum bisa dimuat
+            </p>
+            <p className="text-body-sm text-slate-500">{admin.galatMuat}</p>
+            <button
+              type="button"
+              onClick={() => void admin.muat()}
+              className={cn(
+                KELAS_TOMBOL,
+                "h-11 bg-purple-100 px-4 text-primary shadow-sm hover:bg-purple-300/40",
+              )}
+            >
+              <Icon name="refresh" className="text-[18px]" />
+              Coba lagi
+            </button>
+          </div>
+        ) : admin.halamanTampil.length === 0 ? (
           <div className="rounded-2xl bg-surface-container-lowest p-space-lg text-center shadow-card">
             <p className="font-title-md text-title-md font-semibold text-on-surface">
               Tidak ada akun yang cocok
