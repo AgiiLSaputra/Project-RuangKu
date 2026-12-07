@@ -16,7 +16,7 @@ export function ChipStatus({ status, kecil }: { status: StatusAkun; kecil?: bool
   return (
     <span
       className={cn(
-        'inline-flex items-center rounded-full font-title-md font-semibold',
+        'inline-flex items-center whitespace-nowrap rounded-full font-title-md font-semibold',
         kecil ? 'px-2.5 py-0.5 text-label-sm' : 'px-3 py-0.5 text-body-sm',
         n.chip,
       )}
@@ -32,7 +32,7 @@ export function ChipPeran({ peran, kecil }: { peran: PeranAkun; kecil?: boolean 
   return (
     <span
       className={cn(
-        'inline-flex items-center rounded-full font-title-md font-semibold',
+        'inline-flex items-center whitespace-nowrap rounded-full font-title-md font-semibold',
         kecil ? 'px-2.5 py-0.5 text-label-sm' : 'px-3 py-0.5 text-body-sm',
         p.chip,
       )}
@@ -95,7 +95,7 @@ export function FilterPeranPopover({ admin }: { admin: ManajemenAkun }) {
         {admin.peran === 'semua' ? 'Filter' : `Peran: ${aktif.label}`}
       </button>
       {admin.filterBuka && (
-        <div className="absolute right-0 top-full z-30 mt-2 w-52 rounded-2xl bg-surface-container-lowest p-1.5 shadow-lg">
+        <div className="absolute left-0 right-auto top-full z-30 mt-2 w-52 rounded-2xl border border-purple-100 bg-surface-container-lowest p-1.5 shadow-overlay lg:left-auto lg:right-0">
           <span className="block px-3 py-2 font-label-sm text-label-sm uppercase tracking-wider text-slate-500">
             Saring Peran
           </span>
@@ -108,7 +108,7 @@ export function FilterPeranPopover({ admin }: { admin: ManajemenAkun }) {
                 admin.setFilterBuka(false)
               }}
               className={cn(
-                'flex w-full items-center justify-between gap-2 rounded-xl px-3 py-2 text-left font-title-md text-body-md transition-colors',
+                'flex w-full items-center justify-between gap-2 rounded-2xl px-3 py-2 text-left font-title-md text-body-md transition-colors',
                 admin.peran === o.id
                   ? 'bg-purple-100 font-semibold text-primary'
                   : 'text-on-surface hover:bg-purple-50',
@@ -212,7 +212,10 @@ export function PanelAkun({ admin, onTutup }: { admin: ManajemenAkun; onTutup?: 
             <Icon name={ikonAkun} className="text-[32px]" />
           </span>
           <span className="flex min-w-0 flex-col">
-            <span className="truncate font-headline-sm text-headline-sm font-semibold text-on-surface">
+            <span
+              className="break-words font-headline-sm text-headline-sm font-semibold text-on-surface"
+              title={a.nama}
+            >
               {a.nama}
             </span>
             <span className="font-label-md text-label-md font-semibold tracking-wide text-primary">
@@ -238,7 +241,7 @@ export function PanelAkun({ admin, onTutup }: { admin: ManajemenAkun; onTutup?: 
 
       <div className="flex flex-col gap-space-md p-space-lg">
         {/* Kartu profil */}
-        <div className="flex flex-col gap-3 rounded-xl bg-purple-50 p-space-md">
+        <div className="flex flex-col gap-3 rounded-2xl bg-purple-50 p-space-md">
           <span className="font-label-sm text-label-sm uppercase tracking-wider text-slate-500">
             {a.peran === 'penyedia' ? 'Profil Penyedia' : 'Profil Penyewa'}
           </span>
@@ -259,7 +262,7 @@ export function PanelAkun({ admin, onTutup }: { admin: ManajemenAkun; onTutup?: 
               <span className="block text-slate-500">
                 {a.peran === 'penyedia' ? 'Email Korporat' : 'Email Terdaftar'}
               </span>
-              <span className="font-medium text-on-surface">{a.email}</span>
+              <span className="break-all font-medium text-on-surface">{a.email}</span>
             </div>
             <div>
               <span className="block text-slate-500">Terdaftar Sejak</span>
@@ -278,7 +281,7 @@ export function PanelAkun({ admin, onTutup }: { admin: ManajemenAkun; onTutup?: 
 
         {/* Kartu pengajuan banding (hanya akun dengan banding aktif) */}
         {b ? (
-          <div className="flex flex-col gap-space-sm rounded-xl bg-purple-50 p-space-md shadow-sm">
+          <div className="flex flex-col gap-space-sm rounded-2xl bg-purple-50 p-space-md shadow-sm">
             <div className="flex items-center justify-between gap-2">
               <span className="flex min-w-0 items-center gap-2">
                 <Icon name="mark_email_unread" className="shrink-0 text-[22px] text-primary" />
@@ -297,7 +300,7 @@ export function PanelAkun({ admin, onTutup }: { admin: ManajemenAkun; onTutup?: 
                 {b.diajukan}
               </span>
             </div>
-            <div className="rounded-xl bg-surface-container-lowest p-3">
+            <div className="rounded-2xl bg-surface-container-lowest p-3">
               <span className="mb-1 block font-label-sm text-label-sm uppercase tracking-wider text-slate-500">
                 Alasan Banding Pengguna:
               </span>
@@ -319,7 +322,7 @@ export function PanelAkun({ admin, onTutup }: { admin: ManajemenAkun; onTutup?: 
                 onChange={(e) => admin.setCatatan(e.target.value)}
                 rows={3}
                 placeholder="Tulis catatan verifikasi/alasan keputusan untuk audit log..."
-                className="w-full resize-none rounded-xl bg-surface-container-lowest p-3 text-body-sm text-on-surface shadow-inner placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-primary/20"
+                className="w-full resize-none rounded-2xl bg-surface-container-lowest p-3 text-body-sm text-on-surface shadow-inner placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-primary/20"
               />
             </div>
 
@@ -367,7 +370,7 @@ export function PanelAkun({ admin, onTutup }: { admin: ManajemenAkun; onTutup?: 
             </div>
           </div>
         ) : (
-          <div className="flex items-center gap-3 rounded-xl bg-purple-50 p-space-md">
+          <div className="flex items-center gap-3 rounded-2xl bg-purple-50 p-space-md">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-status-available-bg text-status-available">
               <Icon name="gavel" className="text-[20px]" />
             </span>
