@@ -56,7 +56,7 @@ export function ModalTolakAkun({ admin }: { admin: ManajemenAkun }) {
           disabled={sibuk}
           onChange={(e) => admin.setAlasanTolak(e.target.value)}
           placeholder="Contoh: Foto gedung tidak jelas, mohon unggah ulang."
-          className="w-full resize-none rounded-xl bg-purple-50 p-3 text-body-md text-on-surface placeholder:text-slate-500 shadow-inner focus:outline-none focus:ring-2 focus:ring-primary/20"
+          className="w-full resize-none rounded-2xl bg-purple-50 p-3 text-body-md text-on-surface placeholder:text-slate-500 shadow-inner focus:outline-none focus:ring-2 focus:ring-primary/20"
         />
         <div className="flex items-center justify-between text-body-sm">
           <span className={cn('flex items-center gap-1 text-error', !admin.galatTolak && 'invisible')}>
