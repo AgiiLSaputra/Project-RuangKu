@@ -131,7 +131,7 @@ function BarisAkun({
           : "hover:bg-purple-50/50",
       )}
     >
-      <td className="px-5 py-4 align-middle">
+      <td className="px-4 py-4 align-middle">
         <div className="flex items-center gap-3">
           <span
             className={cn(
@@ -151,74 +151,85 @@ function BarisAkun({
                 "truncate font-title-md text-title-md font-semibold",
                 dipilih ? "text-primary" : "text-on-surface",
               )}
+              title={a.nama}
             >
               {a.nama}
             </span>
-            <span className="truncate text-body-sm text-slate-500">
-              {a.peran === "penyedia" ? `PIC: ${a.pic} • ` : ""}
+            <span
+              className="truncate text-body-sm text-slate-500"
+              title={
+                a.peran === "penyedia" && a.pic && a.pic !== "-"
+                  ? `PIC: ${a.pic}`
+                  : undefined
+              }
+            >
+              {a.peran === "penyedia" && a.pic && a.pic !== "-"
+                ? `PIC: ${a.pic} • `
+                : ""}
               <span className="font-label-sm text-label-sm">{a.ref}</span>
+            </span>
+            <span className="text-label-sm text-label-sm text-slate-500">
+              Terdaftar {a.terdaftar}
+            </span>
+            <span className="mt-1 lg:hidden">
+              <ChipPeran peran={a.peran} kecil />
             </span>
           </span>
         </div>
       </td>
-      <td className="px-4 py-4 align-middle">
+      <td className="hidden px-4 py-4 align-middle lg:table-cell">
         <ChipPeran peran={a.peran} />
       </td>
       <td className="px-4 py-4 align-middle">
         <span className="flex min-w-0 flex-col">
-          <span className="truncate text-on-surface">{a.email}</span>
+          <span className="truncate text-on-surface" title={a.email}>
+            {a.email}
+          </span>
           <span className="font-label-sm text-label-sm text-slate-500">
             {a.wa}
           </span>
         </span>
       </td>
-      <td className="whitespace-nowrap px-4 py-4 align-middle font-label-md text-label-md text-slate-500">
-        {a.terdaftar}
-      </td>
       <td className="px-4 py-4 align-middle">
         <span className="flex flex-col items-start gap-1">
           <ChipStatus status={a.status} />
           {a.bandingId && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-status-full-bg px-2 py-0.5 font-label-sm text-label-sm font-semibold text-status-full">
+            <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-status-full-bg px-2 py-0.5 font-label-sm text-label-sm font-semibold text-status-full">
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-status-full" />
               Banding Aktif
             </span>
           )}
         </span>
       </td>
-      <td className="whitespace-nowrap px-5 py-4 text-right align-middle">
+      <td className="whitespace-nowrap px-4 py-4 text-right align-middle">
         <span className="inline-flex items-center gap-1">
           {a.status === "menunggu" && (
             <>
               <button
                 type="button"
                 disabled={sibuk}
+                title={`Setujui akun ${a.nama}`}
+                aria-label={`Setujui akun ${a.nama}`}
                 onClick={(e) => {
                   e.stopPropagation();
                   onSetujui();
                 }}
-                className={cn(
-                  KELAS_TOMBOL,
-                  "h-8 bg-status-available-bg px-3 text-status-available hover:opacity-80 disabled:opacity-50",
-                )}
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-status-available-bg text-status-available transition-colors hover:bg-status-available hover:text-white disabled:opacity-50"
               >
-                <Icon name="check" className="text-[16px]" />
-                Setujui
+                <Icon name="check" className="text-[18px]" />
               </button>
               <button
                 type="button"
                 disabled={sibuk}
+                title={`Tolak akun ${a.nama}`}
+                aria-label={`Tolak akun ${a.nama}`}
                 onClick={(e) => {
                   e.stopPropagation();
                   onTolak();
                 }}
-                className={cn(
-                  KELAS_TOMBOL,
-                  "h-8 bg-status-full-bg px-3 text-status-full hover:opacity-80 disabled:opacity-50",
-                )}
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-status-full-bg text-status-full transition-colors hover:bg-status-full hover:text-white disabled:opacity-50"
               >
-                <Icon name="close" className="text-[16px]" />
-                Tolak
+                <Icon name="close" className="text-[18px]" />
               </button>
             </>
           )}
@@ -231,7 +242,7 @@ function BarisAkun({
               onPilih();
             }}
             className={cn(
-              "rounded-full p-2 transition-colors",
+              "flex h-9 w-9 items-center justify-center rounded-full transition-colors",
               dipilih
                 ? "bg-primary text-on-primary shadow-sm"
                 : "text-primary hover:bg-purple-100",
@@ -247,7 +258,7 @@ function BarisAkun({
               e.stopPropagation();
               onOpsi();
             }}
-            className="rounded-full p-2 text-slate-500 transition-colors hover:bg-surface-container hover:text-on-surface"
+            className="flex h-9 w-9 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-surface-container hover:text-on-surface"
           >
             <Icon name="more_vert" className="text-[18px]" />
           </button>
@@ -268,6 +279,21 @@ export function ManajemenAkunPage() {
 
   /** Proses banding dari baris seksi mendesak → pilih akun & gulir ke panel. */
   const prosesDariSeksi = (b: BandingAkun) => admin.prosesBanding(b.akunId);
+
+  /**
+   * Buka panel detail dari baris tabel. Saat panel berada di bawah tabel
+   * (di bawah breakpoint xl), gulir supaya panel yang baru terbuka terlihat.
+   */
+  const bukaPanel = (id: string) => {
+    admin.pilih(id);
+    if (!window.matchMedia("(min-width: 1280px)").matches) {
+      window.setTimeout(() => {
+        document
+          .getElementById("panel-akun")
+          ?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 60);
+    }
+  };
 
   return (
     <div className="mx-auto w-full max-w-[1560px] pb-6 pt-4">
@@ -306,8 +332,8 @@ export function ManajemenAkunPage() {
               RuangKu.
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-space-sm">
-            <div className="relative min-w-[280px] flex-1 sm:min-w-[340px]">
+          <div className="flex flex-wrap items-center gap-space-sm lg:flex-nowrap">
+            <div className="relative min-w-[240px] flex-1 xl:min-w-[340px]">
               <Icon
                 name="search"
                 className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[20px] text-slate-500"
@@ -382,25 +408,6 @@ export function ManajemenAkunPage() {
           </div>
         )}
 
-        {admin.memuat && (
-          <p className="text-body-sm text-slate-500">Memuat daftar akun...</p>
-        )}
-        {admin.galatMuat && (
-          <div className="flex items-center justify-between gap-space-sm rounded-2xl bg-error-container p-space-md">
-            <p className="text-body-sm text-on-surface">{admin.galatMuat}</p>
-            <button
-              type="button"
-              onClick={() => void admin.muat()}
-              className={cn(
-                KELAS_TOMBOL,
-                "h-9 bg-white px-4 text-primary shadow-sm",
-              )}
-            >
-              Coba lagi
-            </button>
-          </div>
-        )}
-
         {/* 3. Tab pill filter status */}
         <div className="flex items-center gap-space-xs overflow-x-auto pb-1">
           {TAB_AKUN.map((t) => (
@@ -465,23 +472,25 @@ export function ManajemenAkunPage() {
           </div>
 
           {admin.bandingAktif.length === 0 ? (
-            <div className="flex flex-col items-center gap-space-sm rounded-xl bg-purple-50 p-space-lg text-center">
-              <span className="flex h-12 w-12 items-center justify-center rounded-full bg-status-available-bg text-status-available">
-                <Icon name="gavel" className="text-[24px]" />
+            <div className="flex flex-col items-center gap-space-sm rounded-2xl bg-purple-50 p-space-md text-center sm:flex-row sm:text-left">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-status-available-bg text-status-available">
+                <Icon name="gavel" className="text-[20px]" />
               </span>
-              <p className="font-title-md text-title-md font-semibold text-on-surface">
-                Tidak ada banding aktif
-              </p>
-              <p className="max-w-md text-body-sm text-slate-500">
-                Seluruh pengajuan banding sudah diputus.
-              </p>
+              <span className="flex flex-col">
+                <span className="font-title-md text-title-md font-semibold text-on-surface">
+                  Tidak ada banding aktif
+                </span>
+                <span className="text-body-sm text-slate-500">
+                  Seluruh pengajuan banding sudah diputus.
+                </span>
+              </span>
               {admin.berubah && (
                 <button
                   type="button"
                   onClick={admin.resetDemo}
                   className={cn(
                     KELAS_TOMBOL,
-                    "h-10 bg-purple-100 px-4 text-primary shadow-sm hover:bg-purple-300/40",
+                    "h-10 bg-purple-100 px-4 text-primary shadow-sm hover:bg-purple-300/40 sm:ml-auto",
                   )}
                 >
                   <Icon name="refresh" className="text-[18px]" />
@@ -526,26 +535,61 @@ export function ManajemenAkunPage() {
         </section>
 
         {/* 5. Master-detail: tabel akun + panel detail */}
-        <div className="grid grid-cols-1 items-start gap-space-lg xl:grid-cols-12">
-          <div className="flex flex-col overflow-hidden rounded-2xl bg-surface-container-lowest shadow-card xl:col-span-8">
+        <div className="grid grid-cols-1 items-start gap-space-lg xl:grid-cols-[minmax(0,1fr)_340px]">
+          <div className="flex min-w-0 flex-col overflow-hidden rounded-2xl bg-surface-container-lowest shadow-card">
             <div className="overflow-x-auto">
-              <table className="w-full border-collapse text-left">
+              <table className="w-full table-fixed border-collapse text-left">
                 <thead>
                   <tr className="bg-purple-50/70 font-label-sm text-label-sm uppercase tracking-wider text-slate-500">
-                    <th className="px-5 py-4 font-semibold">Nama Akun</th>
-                    <th className="px-4 py-4 font-semibold">Peran</th>
-                    <th className="px-4 py-4 font-semibold">
+                    <th className="px-4 py-4 font-semibold">Nama Akun</th>
+                    <th className="hidden w-[96px] px-4 py-4 font-semibold lg:table-cell">
+                      Peran
+                    </th>
+                    <th className="w-[22%] px-4 py-4 font-semibold">
                       Email &amp; Kontak
                     </th>
-                    <th className="px-4 py-4 font-semibold">Terdaftar</th>
-                    <th className="px-4 py-4 font-semibold">Status Akun</th>
-                    <th className="px-5 py-4 text-right font-semibold">Aksi</th>
+                    <th className="w-[152px] px-4 py-4 font-semibold">
+                      Status Akun
+                    </th>
+                    <th className="w-[190px] px-4 py-4 text-right font-semibold">
+                      Aksi
+                    </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-purple-50 text-body-md">
-                  {admin.halamanTampil.length === 0 ? (
+                  {admin.memuat && admin.akun.length === 0 ? (
                     <tr>
-                      <td colSpan={6} className="px-6 py-10 text-center">
+                      <td
+                        colSpan={5}
+                        className="px-6 py-12 text-center text-body-sm text-slate-500"
+                      >
+                        Memuat daftar akun…
+                      </td>
+                    </tr>
+                  ) : admin.galatMuat ? (
+                    <tr>
+                      <td colSpan={5} className="px-6 py-12 text-center">
+                        <p className="font-title-md text-title-md font-semibold text-on-surface">
+                          Daftar akun belum bisa dimuat
+                        </p>
+                        <p className="mx-auto mt-1 max-w-md text-body-sm text-slate-500">
+                          {admin.galatMuat}
+                        </p>
+                        <button
+                          type="button"
+                          onClick={() => void admin.muat()}
+                          className={cn(
+                            KELAS_TOMBOL,
+                            "mt-space-sm h-9 bg-purple-50 px-4 text-primary hover:bg-purple-100",
+                          )}
+                        >
+                          Coba lagi
+                        </button>
+                      </td>
+                    </tr>
+                  ) : admin.halamanTampil.length === 0 ? (
+                    <tr>
+                      <td colSpan={5} className="px-6 py-10 text-center">
                         <p className="font-title-md text-title-md font-semibold text-on-surface">
                           Tidak ada akun yang cocok
                         </p>
@@ -563,7 +607,7 @@ export function ManajemenAkunPage() {
                         key={a.id}
                         a={a}
                         dipilih={admin.terpilih?.id === a.id}
-                        onPilih={() => admin.pilih(a.id)}
+                        onPilih={() => bukaPanel(a.id)}
                         onOpsi={() => admin.setOpsiId(a.id)}
                       />
                     ))
@@ -580,7 +624,7 @@ export function ManajemenAkunPage() {
             </div>
           </div>
 
-          <aside className="xl:col-span-4">
+          <aside className="xl:sticky xl:top-24">
             {admin.terpilih ? (
               <PanelAkun admin={admin} onTutup={() => admin.pilih("")} />
             ) : (
@@ -607,7 +651,7 @@ export function ManajemenAkunPage() {
         <footer className="flex flex-col items-center justify-between gap-2 pt-2 text-slate-500 sm:flex-row">
           <span className="flex items-center gap-2 font-label-sm text-label-sm">
             <span className="h-2 w-2 rounded-full bg-status-available" />
-            RuangKu Admin v1.0 
+            RuangKu Admin v1.0
           </span>
         </footer>
       </div>
