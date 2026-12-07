@@ -36,19 +36,24 @@ function KartuStatM({
 }) {
   return (
     <div className="overflow-hidden rounded-2xl bg-surface-container-lowest shadow-card">
-      <div className="flex items-start justify-between gap-2 p-space-md">
-        <div className="min-w-0">
-          <span className="block font-label-sm text-label-sm uppercase tracking-wider text-slate-400">
-            {label}
-          </span>
-          <div className="flex items-baseline gap-1 pt-1">
+      <div className="p-space-md">
+        <span className="block break-keep font-label-sm text-label-sm uppercase tracking-wider text-slate-400">
+          {label}
+        </span>
+        <div className="mt-1 flex items-center justify-between gap-2">
+          <div className="flex min-w-0 items-baseline gap-1">
             <span className="font-display text-display-mobile text-on-surface">{nilai}</span>
             <span className="text-body-sm font-semibold text-on-surface-variant">{satuan}</span>
           </div>
+          <span
+            className={cn(
+              'hidden h-9 w-9 shrink-0 items-center justify-center rounded-full min-[390px]:flex',
+              gayaIkon,
+            )}
+          >
+            <Icon name={ikon} className="text-[20px]" />
+          </span>
         </div>
-        <span className={cn('flex h-9 w-9 shrink-0 items-center justify-center rounded-full', gayaIkon)}>
-          <Icon name={ikon} className="text-[20px]" />
-        </span>
       </div>
       <div className="flex items-start gap-2 border-t border-purple-50 bg-purple-50/50 px-space-md py-2.5">
         <span className={cn('mt-1.5 h-2 w-2 shrink-0 rounded-full', titik)} />
@@ -65,7 +70,7 @@ function KartuTugas({ t, onTinjau }: { t: TugasAdmin; onTinjau: (t: TugasAdmin) 
 
   return (
     <div className="space-y-2.5 rounded-2xl border border-purple-100 bg-white p-space-md shadow-sm">
-      <div className="flex items-start justify-between gap-2">
+      <div className="flex flex-wrap items-start justify-between gap-x-2 gap-y-1">
         <span
           className={cn(
             'inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 font-label-sm text-label-sm font-semibold',
@@ -75,7 +80,7 @@ function KartuTugas({ t, onTinjau }: { t: TugasAdmin; onTinjau: (t: TugasAdmin) 
           <Icon name={jenis.ikon} className="text-[14px]" />
           {jenis.label}
         </span>
-        <span className="shrink-0 whitespace-nowrap pt-0.5 text-right font-label-md text-label-md text-on-surface">
+        <span className="ml-auto shrink-0 whitespace-nowrap pt-0.5 text-right font-label-md text-label-md text-on-surface">
           {t.waktu}
           <span className="ml-1 text-body-sm text-slate-500">WIB</span>
         </span>
@@ -92,7 +97,7 @@ function KartuTugas({ t, onTinjau }: { t: TugasAdmin; onTinjau: (t: TugasAdmin) 
           {t.berkas.map((b) => (
             <span
               key={b.label}
-              className="inline-flex items-center gap-1 rounded-full bg-purple-100 px-2.5 py-1 font-label-sm text-label-sm text-primary"
+              className="inline-flex items-center gap-1 whitespace-nowrap rounded-full bg-purple-100 px-2.5 py-1 font-label-sm text-label-sm text-primary"
             >
               <Icon name={b.ikon} className="text-[14px]" />
               {b.label}
@@ -237,20 +242,20 @@ export function DashboardAdminMobilePage() {
         />
       </section>
 
-      {/* 3. Banner protokol keamanan */}
-      <section className="space-y-3 rounded-2xl bg-gradient-to-r from-purple-100 via-surface-container-high to-pink-100 p-space-md shadow-card">
-        <div className="flex items-center gap-3">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface-container-lowest shadow-sm">
-            <Icon name="shield_person" className="text-[22px] text-primary" />
-          </span>
-          <span className="font-title-md text-title-md font-semibold text-on-surface">
+      {/* 3. Catatan protokol keamanan */}
+      <section className="flex items-start gap-3 rounded-2xl bg-purple-50 p-space-md">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-surface-container-lowest text-primary shadow-sm">
+          <Icon name="shield_person" className="text-[22px]" />
+        </span>
+        <div className="min-w-0">
+          <p className="font-title-md text-title-md font-semibold text-on-surface">
             Protokol Keamanan &amp; Integritas Operasional
-          </span>
+          </p>
+          <p className="mt-0.5 text-body-sm leading-relaxed text-slate-500">
+            Seluruh tindakan verifikasi penyedia, pemrosesan banding, dan penonaktifan
+            akun divalidasi server, sehingga status akun dan antrean selalu tersinkron di konsol admin.
+          </p>
         </div>
-        <p className="text-body-sm leading-relaxed text-slate-500">
-          Seluruh tindakan verifikasi penyedia, pemrosesan banding, dan penonaktifan
-          akun divalidasi server, sehingga status akun dan antrean selalu tersinkron di konsol admin.
-        </p>
       </section>
 
       {/* 4. Antrean tugas terbaru — kartu */}
@@ -261,14 +266,14 @@ export function DashboardAdminMobilePage() {
           </h2>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1 rounded-full bg-purple-50 p-1">
+        <div className="grid grid-cols-2 gap-1 rounded-2xl bg-purple-50 p-1">
           {admin.tabOpsi.map((t) => (
             <button
               key={t.id}
               type="button"
               onClick={() => admin.setTab(t.id)}
               className={cn(
-                'flex-1 whitespace-nowrap rounded-full px-3 py-1.5 font-title-md text-body-sm font-medium transition-all',
+                'whitespace-nowrap rounded-full px-3 py-2 text-center font-title-md text-body-sm font-medium transition-all',
                 admin.tab === t.id ? 'bg-primary text-on-primary shadow-sm' : 'text-slate-500',
               )}
             >
