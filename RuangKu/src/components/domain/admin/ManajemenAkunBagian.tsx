@@ -48,7 +48,7 @@ export function ChipSisa({ sisaLabel, nada }: { sisaLabel: string; nada: 'kritis
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-label-sm text-label-sm font-semibold',
+        'inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1 font-label-sm text-label-sm font-semibold',
         n.chip,
         nada === 'kritis' && 'animate-pulse',
       )}
