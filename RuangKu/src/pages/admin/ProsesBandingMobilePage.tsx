@@ -38,13 +38,17 @@ function KartuBandingM({ b, i, onProses }: { b: Banding; i: number; onProses: ()
           {inisialNama(b.nama)}
         </span>
         <div className="flex min-w-0 flex-1 flex-col">
-          <span className="truncate font-title-md text-title-md font-semibold text-on-surface">
+          <span
+            className="line-clamp-2 font-title-md text-title-md font-semibold text-on-surface"
+            title={b.nama}
+          >
             {b.nama}
           </span>
-          <span className="flex items-center gap-2">
+          <span className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1">
+            <ChipStatusBanding status={b.status} kecil />
             <span
               className={cn(
-                'rounded-full px-2 py-0.5 font-label-sm text-label-sm font-semibold',
+                'whitespace-nowrap rounded-full px-2 py-0.5 font-label-sm text-label-sm font-semibold',
                 b.peran === 'penyedia'
                   ? 'bg-status-blocked-bg text-status-blocked'
                   : 'bg-purple-100 text-primary',
@@ -55,9 +59,8 @@ function KartuBandingM({ b, i, onProses }: { b: Banding; i: number; onProses: ()
             <span className="font-label-sm text-label-sm text-slate-500">ID: {b.ref}</span>
           </span>
         </div>
-        <ChipStatusBanding status={b.status} kecil />
       </div>
-      <div className="grid grid-cols-2 gap-2 rounded-xl bg-purple-50 p-3 text-body-sm">
+      <div className="grid grid-cols-2 gap-2 rounded-md bg-purple-50 p-3 text-body-sm">
         <span className="flex min-w-0 flex-col">
           <span className="text-slate-500">Penonaktifan</span>
           <span className="truncate font-label-md text-label-md font-semibold text-on-surface">
@@ -72,12 +75,14 @@ function KartuBandingM({ b, i, onProses }: { b: Banding; i: number; onProses: ()
         </span>
         <span className="col-span-2 flex min-w-0 flex-col">
           <span className="text-slate-500">Alasan Penonaktifan</span>
-          <span className="truncate text-on-surface">{b.alasanPenonaktifan}</span>
+          <span className="line-clamp-2 text-on-surface" title={b.alasanPenonaktifan}>
+            {b.alasanPenonaktifan}
+          </span>
         </span>
       </div>
       {b.sisaLabel && b.nadaSisa && (
         <div className="flex items-center justify-between gap-2">
-          <span className="text-body-sm text-slate-500">Sisa waktu keputusan (FR-H5)</span>
+          <span className="text-body-sm text-slate-500">Sisa waktu keputusan</span>
           <ChipSisa sisaLabel={b.sisaLabel} nada={b.nadaSisa} />
         </div>
       )}
@@ -262,7 +267,7 @@ export function ProsesBandingMobilePage() {
       )}
 
       {/* 4. Tab pill filter status */}
-      <div className="flex items-center gap-space-xs overflow-x-auto pb-1">
+      <div className="flex flex-wrap items-center gap-space-xs pb-1">
         {TAB_BANDING.map((t) => (
           <button
             key={t.id}
@@ -304,27 +309,47 @@ export function ProsesBandingMobilePage() {
         </div>
       )}
 
-      <div className="flex flex-col items-center gap-space-sm rounded-2xl bg-purple-50/40 p-space-md">
-        <span className="text-body-sm text-slate-500">
-          Menampilkan{' '}
-          <span className="font-semibold text-on-surface">
-            {admin.ringkasHalaman.dari} -{' '}
-            {Math.min(admin.ringkasHalaman.sampai, admin.ringkasHalaman.total)}
-          </span>{' '}
-          dari <span className="font-semibold text-on-surface">{admin.ringkasHalaman.total}</span>{' '}
-          pengajuan banding
-        </span>
-        <Paginasi
-          halaman={admin.ringkasHalaman.halaman}
-          jumlahHalaman={admin.ringkasHalaman.jumlahHalaman}
-          onPilih={admin.setHalaman}
-        />
-      </div>
+      {admin.ringkasHalaman.total > 0 && (
+        <div className="flex flex-col items-center gap-space-sm rounded-2xl bg-purple-50/40 p-space-md">
+          <span className="text-body-sm text-slate-500">
+            Menampilkan{' '}
+            <span className="font-semibold text-on-surface">
+              {admin.ringkasHalaman.dari} -{' '}
+              {Math.min(admin.ringkasHalaman.sampai, admin.ringkasHalaman.total)}
+            </span>{' '}
+            dari{' '}
+            <span className="font-semibold text-on-surface">{admin.ringkasHalaman.total}</span>{' '}
+            pengajuan banding
+          </span>
+          <Paginasi
+            halaman={admin.ringkasHalaman.halaman}
+            jumlahHalaman={admin.ringkasHalaman.jumlahHalaman}
+            onPilih={admin.setHalaman}
+          />
+        </div>
+      )}
 
       {/* 6. Panel konfirmasi — di bawah daftar, bukan slide-over */}
-      <section className="overflow-hidden rounded-2xl bg-surface-container-lowest shadow-card">
-        <PanelKonfirmasi admin={admin} />
-      </section>
+      {admin.terpilih ? (
+        <section className="overflow-hidden rounded-2xl bg-surface-container-lowest shadow-card">
+          <PanelKonfirmasi admin={admin} />
+        </section>
+      ) : admin.halamanTampil.length > 0 ? (
+        <div
+          id="panel-konfirmasi"
+          className="flex scroll-mt-24 flex-col items-center gap-space-sm rounded-2xl bg-surface-container-lowest p-space-lg text-center shadow-card"
+        >
+          <span className="flex h-12 w-12 items-center justify-center rounded-full bg-purple-100 text-primary">
+            <Icon name="gavel" className="text-[24px]" />
+          </span>
+          <p className="font-title-md text-title-md font-semibold text-on-surface">
+            Pilih pengajuan untuk melihat detail
+          </p>
+          <p className="max-w-xs text-body-sm text-slate-500">
+            Ketuk Proses Banding atau Lihat Detail pada kartu di atas.
+          </p>
+        </div>
+      ) : null}
 
       {/* 7. Info mode demo */}
       <footer className="flex flex-col items-center gap-1 text-slate-500">
