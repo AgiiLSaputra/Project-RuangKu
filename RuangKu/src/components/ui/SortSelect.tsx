@@ -16,11 +16,6 @@ interface SortSelectProps {
   className?: string
 }
 
-/**
- * Dropdown urutan kustom — pengganti `<select>` bawaan browser.
- * Pola interaksi mengikuti dropdown seksi dashboard di `MainNav`:
- * tutup saat klik luar / Esc, item aktif diberi centang.
- */
 export function SortSelect({ opsi, nilai, onPilih, label, ikonKiri, className }: SortSelectProps) {
   const [buka, setBuka] = useState(false)
   const wrapRef = useRef<HTMLDivElement>(null)
