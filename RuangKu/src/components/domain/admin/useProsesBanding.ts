@@ -189,7 +189,6 @@ export function useProsesBanding() {
       setData(kolam.map(dariApi))
       const preset = params.get('banding')
       if (preset) setPilihId((lama) => (lama !== '' ? lama : preset))
-      setPilihId((lama) => (lama === '' ? (kolam[0]?.id ?? '') : lama))
     } catch (err) {
       setGalatMuat(err instanceof ApiError ? err.message : 'Terjadi kesalahan. Coba lagi.')
     } finally {
