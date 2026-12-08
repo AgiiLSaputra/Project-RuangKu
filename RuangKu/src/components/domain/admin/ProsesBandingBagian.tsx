@@ -35,7 +35,7 @@ export function KartuStatBanding({
   return (
     <div className="flex items-start justify-between gap-space-sm rounded-2xl bg-surface-container-lowest p-space-md shadow-card lg:p-space-lg">
       <div className="flex min-w-0 flex-col gap-1">
-        <span className="font-label-sm text-label-sm uppercase tracking-wider text-slate-500">
+        <span className="break-keep font-label-sm text-label-sm uppercase tracking-wider text-slate-500">
           {label}
         </span>
         <span className={cn('font-display leading-none', nilaiKelas, n.teks)}>{nilai}</span>
@@ -43,7 +43,7 @@ export function KartuStatBanding({
       </div>
       <span
         className={cn(
-          'flex h-11 w-11 shrink-0 items-center justify-center rounded-full',
+          'hidden h-11 w-11 shrink-0 items-center justify-center rounded-full min-[430px]:flex',
           n.latar,
           n.teks,
         )}
@@ -66,7 +66,7 @@ export function ChipStatusBanding({
   return (
     <span
       className={cn(
-        'inline-flex items-center rounded-full font-title-md font-semibold',
+        'inline-flex items-center whitespace-nowrap rounded-full font-title-md font-semibold',
         kecil ? 'px-2.5 py-0.5 text-label-sm' : 'px-3 py-0.5 text-body-sm',
         n.chip,
       )}
@@ -102,7 +102,7 @@ export function FilterPeranPopover({ admin }: { admin: ProsesBanding }) {
         aria-expanded={admin.filterBuka}
         className={cn(
           KELAS_TOMBOL,
-          'h-11 px-5 shadow-sm',
+          'h-11 shrink-0 whitespace-nowrap px-5 shadow-sm',
           admin.peran === 'semua'
             ? 'bg-purple-100 text-primary hover:bg-purple-300/40'
             : 'bg-primary text-white hover:bg-purple-700',
@@ -112,7 +112,7 @@ export function FilterPeranPopover({ admin }: { admin: ProsesBanding }) {
         {admin.peran === 'semua' ? 'Filter' : `Peran: ${aktif.label}`}
       </button>
       {admin.filterBuka && (
-        <div className="absolute right-0 top-full z-30 mt-2 w-52 rounded-2xl bg-surface-container-lowest p-1.5 shadow-lg">
+        <div className="absolute left-0 top-full z-30 mt-2 w-52 rounded-2xl bg-surface-container-lowest p-1.5 shadow-lg md:left-auto md:right-0">
           <span className="block px-3 py-2 font-label-sm text-label-sm uppercase tracking-wider text-slate-500">
             Saring Peran
           </span>
@@ -211,7 +211,8 @@ export function PanelKonfirmasi({ admin, onTutup }: { admin: ProsesBanding; onTu
             Alasan Banding Pemohon
           </span>
           <span className="font-label-md text-label-md font-semibold text-primary">
-            Diajukan {b.diajukan}, {b.jam}
+            Diajukan {b.diajukan},{' '}
+            <span className="whitespace-nowrap">{b.jam}</span>
           </span>
           {b.diajukan24Jam && (
             <p className="flex items-start gap-2 rounded-md bg-status-available-bg p-3 text-body-sm text-status-available">
@@ -234,7 +235,10 @@ export function PanelKonfirmasi({ admin, onTutup }: { admin: ProsesBanding; onTu
               <span className="flex min-w-0 items-center gap-2">
                 <Icon name="attach_file" className="shrink-0 text-[20px] text-primary" />
                 <span className="flex min-w-0 flex-col">
-                  <span className="truncate font-label-md text-label-md font-semibold text-on-surface">
+                  <span
+                    className="truncate font-label-md text-label-md font-semibold text-on-surface"
+                    title={b.lampiran.nama}
+                  >
                     {b.lampiran.nama}
                   </span>
                   <span className="truncate text-body-sm text-slate-500">
@@ -262,7 +266,7 @@ export function PanelKonfirmasi({ admin, onTutup }: { admin: ProsesBanding; onTu
               <span className="font-title-md text-title-md font-semibold text-on-surface">
                 Keputusan Admin
               </span>
-              <span className="font-label-sm text-label-sm font-semibold text-status-full">
+              <span className="shrink-0 whitespace-nowrap font-label-sm text-label-sm font-semibold text-status-full">
                 * Wajib Diisi
               </span>
             </div>
