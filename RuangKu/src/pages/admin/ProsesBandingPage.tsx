@@ -44,7 +44,7 @@ function BarisBanding({
           : 'hover:bg-purple-50/60',
       )}
     >
-      <td className="px-space-md py-5 align-middle">
+      <td className="px-3 py-4 align-middle xl:px-space-md xl:py-5">
         <div className="flex items-center gap-3">
           <span
             className={cn(
@@ -55,13 +55,16 @@ function BarisBanding({
             {inisialNama(b.nama)}
           </span>
           <span className="flex min-w-0 flex-col">
-            <span className="truncate font-title-md text-title-md font-semibold text-on-surface">
+            <span
+              className="line-clamp-2 font-title-md text-title-md font-semibold text-on-surface"
+              title={b.nama}
+            >
               {b.nama}
             </span>
-            <span className="flex items-center gap-2">
+            <span className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
               <span
                 className={cn(
-                  'rounded-full px-2 py-0.5 font-label-sm text-label-sm font-semibold',
+                  'whitespace-nowrap rounded-full px-2 py-0.5 font-label-sm text-label-sm font-semibold',
                   b.peran === 'penyedia'
                     ? 'bg-status-blocked-bg text-status-blocked'
                     : 'bg-purple-100 text-primary',
@@ -71,18 +74,27 @@ function BarisBanding({
               </span>
               <span className="font-label-sm text-label-sm text-slate-500">ID: {b.ref}</span>
             </span>
+            <span className="mt-0.5 text-body-sm text-slate-500 xl:hidden">
+              Diajukan {b.diajukan},{' '}
+              <span className="whitespace-nowrap">{b.jam}</span>
+            </span>
           </span>
         </div>
       </td>
-      <td className="px-space-md py-5 align-middle">
+      <td className="px-3 py-4 align-middle xl:px-space-md xl:py-5">
         <span className="flex min-w-0 flex-col">
           <span className="font-label-md text-label-md font-semibold text-on-surface">
             {b.dinonaktifkan}
           </span>
-          <span className="truncate text-body-sm text-slate-500">{b.alasanPenonaktifan}</span>
+          <span
+            className="truncate text-body-sm text-slate-500"
+            title={b.alasanPenonaktifan}
+          >
+            {b.alasanPenonaktifan}
+          </span>
         </span>
       </td>
-      <td className="px-space-md py-5 align-middle">
+      <td className="hidden px-3 py-4 align-middle xl:table-cell xl:px-space-md xl:py-5">
         <span className="flex min-w-0 flex-col">
           <span className="font-label-md text-label-md font-semibold text-on-surface">
             {b.diajukan}
@@ -90,29 +102,40 @@ function BarisBanding({
           <span className="font-label-sm text-label-sm text-primary">{b.jam}</span>
         </span>
       </td>
-      <td className="px-space-md py-5 align-middle">
+      <td className="hidden px-3 py-4 align-middle xl:table-cell xl:px-space-md xl:py-5">
         {b.sisaLabel && b.nadaSisa ? (
           <ChipSisa sisaLabel={b.sisaLabel} nada={b.nadaSisa} />
         ) : (
           <span className="text-body-sm text-slate-500">—</span>
         )}
       </td>
-      <td className="px-space-md py-5 align-middle">
-        <ChipStatusBanding status={b.status} />
+      <td className="px-3 py-4 align-middle xl:px-space-md xl:py-5">
+        <div className="flex flex-col items-start gap-1.5">
+          <ChipStatusBanding status={b.status} />
+          {b.sisaLabel && b.nadaSisa && (
+            <span className="xl:hidden">
+              <ChipSisa sisaLabel={b.sisaLabel} nada={b.nadaSisa} />
+            </span>
+          )}
+        </div>
       </td>
-      <td className="px-space-md py-5 text-right align-middle">
+      <td className="px-3 py-4 text-right align-middle xl:px-space-md xl:py-5">
         <button
           type="button"
           onClick={onProses}
+          title={b.status === 'menunggu' ? 'Proses banding' : 'Lihat detail banding'}
+          aria-label={b.status === 'menunggu' ? 'Proses banding' : 'Lihat detail banding'}
           className={cn(
             KELAS_TOMBOL,
-            'h-9 px-4',
+            'h-9 w-9 justify-center px-0 xl:w-auto xl:px-3',
             b.status === 'menunggu'
               ? 'bg-cta text-white shadow-cta hover:opacity-90'
               : 'bg-surface-container text-on-surface hover:bg-purple-100',
           )}
         >
-          {b.status === 'menunggu' ? 'Proses' : 'Detail'}
+          <span className="hidden xl:inline">
+            {b.status === 'menunggu' ? 'Proses' : 'Detail'}
+          </span>
           <Icon name="arrow_forward" className="text-[16px]" />
         </button>
       </td>
@@ -148,7 +171,7 @@ export function ProsesBandingPage() {
     <div className="mx-auto w-full max-w-[1440px] pb-6 pt-4">
       <div className="flex flex-col gap-space-lg">
         {/* 1. Kepala halaman: judul + cari + filter + ekspor */}
-        <section className="flex flex-col justify-between gap-space-md rounded-2xl bg-surface-container-lowest p-space-lg shadow-card lg:flex-row lg:items-center">
+        <section className="flex flex-col justify-between gap-space-md rounded-2xl bg-surface-container-lowest p-space-lg shadow-card xl:flex-row xl:items-center">
           <div className="flex flex-col gap-1">
             <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-body-sm text-slate-500">
               <Link to="/admin" className="transition-colors hover:text-primary">
@@ -169,8 +192,8 @@ export function ProsesBandingPage() {
               regulasi platform RuangKu.
             </p>
           </div>
-          <div className="flex flex-wrap items-center gap-space-sm">
-            <div className="relative min-w-[280px] flex-1 sm:min-w-[340px]">
+          <div className="flex flex-wrap items-center gap-space-sm xl:flex-nowrap">
+            <div className="relative min-w-[240px] flex-1 xl:min-w-[340px]">
               <Icon
                 name="search"
                 className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[20px] text-slate-500"
@@ -190,7 +213,7 @@ export function ProsesBandingPage() {
               onClick={admin.eksporCsv}
               className={cn(
                 KELAS_TOMBOL,
-                'h-11 bg-surface-container px-5 text-on-surface shadow-sm hover:bg-surface-container-high',
+                'h-11 shrink-0 whitespace-nowrap bg-surface-container px-5 text-on-surface shadow-sm hover:bg-surface-container-high',
               )}
             >
               <Icon name="file_download" className="text-[18px]" />
@@ -200,13 +223,15 @@ export function ProsesBandingPage() {
               <button
                 type="button"
                 onClick={admin.resetDemo}
+                title="Muat ulang data banding"
+                aria-label="Muat ulang data banding"
                 className={cn(
                   KELAS_TOMBOL,
-                  'h-11 bg-purple-100 px-4 text-primary shadow-sm hover:bg-purple-300/40',
+                  'h-11 shrink-0 bg-purple-100 px-3 text-primary shadow-sm hover:bg-purple-300/40 xl:px-4',
                 )}
               >
                 <Icon name="refresh" className="text-[18px]" />
-                Muat Ulang Data
+                <span className="hidden whitespace-nowrap xl:inline">Muat Ulang Data</span>
               </button>
             )}
           </div>
@@ -324,29 +349,53 @@ export function ProsesBandingPage() {
         {/* 5. Tabel pengajuan banding */}
         <div className="overflow-hidden rounded-2xl bg-surface-container-lowest shadow-card">
           <div className="overflow-x-auto">
-            <table className="w-full border-collapse text-left">
+            <table className="w-full table-fixed border-collapse text-left">
               <thead>
                 <tr className="bg-purple-50/70 font-label-sm text-label-sm uppercase tracking-wider text-slate-500">
-                  <th className="px-space-md py-4 font-semibold">Nama &amp; Peran</th>
-                  <th className="px-space-md py-4 font-semibold">Penonaktifan</th>
-                  <th className="px-space-md py-4 font-semibold">Pengajuan Banding</th>
-                  <th className="px-space-md py-4 font-semibold">Sisa Waktu</th>
-                  <th className="px-space-md py-4 font-semibold">Status</th>
-                  <th className="px-space-md py-4 text-right font-semibold">Aksi</th>
+                  <th className="w-[32%] px-3 py-3.5 font-semibold xl:w-[27%] xl:px-space-md xl:py-4">
+                    Nama &amp; Peran
+                  </th>
+                  <th className="w-[29%] px-3 py-3.5 font-semibold xl:w-[16%] xl:px-space-md xl:py-4">
+                    Penonaktifan
+                  </th>
+                  <th className="hidden px-space-md py-4 font-semibold xl:table-cell xl:w-[14%]">
+                    Pengajuan Banding
+                  </th>
+                  <th className="hidden px-space-md py-4 font-semibold xl:table-cell xl:w-[16%]">
+                    Sisa Waktu
+                  </th>
+                  <th className="w-[28%] px-3 py-3.5 font-semibold xl:w-[16%] xl:px-space-md xl:py-4">
+                    Status
+                  </th>
+                  <th className="w-[11%] px-3 py-3.5 text-right font-semibold xl:w-[11%] xl:px-space-md xl:py-4">
+                    Aksi
+                  </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-purple-50 text-body-md">
                 {admin.halamanTampil.length === 0 ? (
-                  <tr>
-                    <td colSpan={6} className="px-space-md py-10 text-center">
-                      <p className="font-title-md text-title-md font-semibold text-on-surface">
-                        Tidak ada pengajuan yang cocok
-                      </p>
-                      <p className="mt-1 text-body-sm text-slate-500">
-                        Ubah tab filter, peran, atau kata kunci pencarian.
-                      </p>
-                    </td>
-                  </tr>
+                  <>
+                    <tr className="xl:hidden">
+                      <td colSpan={4} className="px-6 py-10 text-center">
+                        <p className="font-title-md text-title-md font-semibold text-on-surface">
+                          Tidak ada pengajuan yang cocok
+                        </p>
+                        <p className="mt-1 text-body-sm text-slate-500">
+                          Ubah tab filter, peran, atau kata kunci pencarian.
+                        </p>
+                      </td>
+                    </tr>
+                    <tr className="hidden xl:table-row">
+                      <td colSpan={6} className="px-6 py-10 text-center">
+                        <p className="font-title-md text-title-md font-semibold text-on-surface">
+                          Tidak ada pengajuan yang cocok
+                        </p>
+                        <p className="mt-1 text-body-sm text-slate-500">
+                          Ubah tab filter, peran, atau kata kunci pencarian.
+                        </p>
+                      </td>
+                    </tr>
+                  </>
                 ) : (
                   admin.halamanTampil.map((b, i) => (
                     <BarisBanding key={b.id} b={b} i={i} onProses={() => bukaDrawer(b.id)} />
@@ -355,21 +404,25 @@ export function ProsesBandingPage() {
               </tbody>
             </table>
           </div>
-          <div className="flex flex-col items-center justify-between gap-space-sm bg-purple-50/40 p-space-md sm:flex-row">
-            <span className="text-body-sm text-slate-500">
-              Menampilkan{' '}
-              <span className="font-semibold text-on-surface">
-                {ringkasHalaman.dari} - {Math.min(ringkasHalaman.sampai, ringkasHalaman.total)}
-              </span>{' '}
-              dari <span className="font-semibold text-on-surface">{ringkasHalaman.total}</span>{' '}
-              pengajuan banding
-            </span>
-            <Paginasi
-              halaman={ringkasHalaman.halaman}
-              jumlahHalaman={ringkasHalaman.jumlahHalaman}
-              onPilih={admin.setHalaman}
-            />
-          </div>
+          {ringkasHalaman.total > 0 && (
+            <div className="flex flex-col items-center justify-between gap-space-sm bg-purple-50/40 p-space-md sm:flex-row">
+              <span className="text-body-sm text-slate-500">
+                Menampilkan{' '}
+                <span className="font-semibold text-on-surface">
+                  {ringkasHalaman.dari} -{' '}
+                  {Math.min(ringkasHalaman.sampai, ringkasHalaman.total)}
+                </span>{' '}
+                dari{' '}
+                <span className="font-semibold text-on-surface">{ringkasHalaman.total}</span>{' '}
+                pengajuan banding
+              </span>
+              <Paginasi
+                halaman={ringkasHalaman.halaman}
+                jumlahHalaman={ringkasHalaman.jumlahHalaman}
+                onPilih={admin.setHalaman}
+              />
+            </div>
+          )}
         </div>
 
         {/* 6. Info mode demo */}
