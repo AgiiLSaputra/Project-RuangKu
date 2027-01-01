@@ -5,6 +5,8 @@ import { Icon } from '../../components/ui/Icon'
 import { Logo } from '../../components/chrome/Logo'
 import { AuthInput, PasswordField } from '../../components/domain/auth/AuthInput'
 import { useAuth } from '../../context/AuthContext'
+import { api, ApiError } from '../../lib/api'
+import { simpanLangkah1 } from '../../lib/pendaftaran'
 
 type Peran = 'penyewa' | 'penyedia'
 type Form = { nama: string; email: string; wa: string; sandi: string }
@@ -31,18 +33,43 @@ export function RegistrasiAkunMobilePage() {
   const [form, setForm] = useState<Form>(AWAL)
   const [setuju, setSetuju] = useState(false)
   const [errors, setErrors] = useState<Record<string, string>>({})
+  const [loading, setLoading] = useState(false)
 
   function set<K extends keyof Form>(key: K, value: string) {
     setForm((f) => ({ ...f, [key]: value }))
     setErrors((e) => ({ ...e, [key]: '' }))
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const e = validasi(form, setuju)
     setErrors(e)
-    if (Object.keys(e).length > 0) return
-    if (peran === 'penyewa') {
+    if (Object.keys(e).length > 0 || loading) return
+
+    if (peran === 'penyedia') {
+      simpanLangkah1({
+        nama: form.nama.trim(),
+        email: form.email.trim(),
+        wa: form.wa.trim(),
+        sandi: form.sandi,
+      })
+      navigate('/daftar/verifikasi-gedung')
+      return
+    }
+
+    setLoading(true)
+    try {
+      await api('/auth/register', {
+        method: 'POST',
+        body: {
+          peran: 'penyewa',
+          nama: form.nama.trim(),
+          email: form.email.trim(),
+          sandi: form.sandi,
+          wa: form.wa.trim(),
+        },
+      })
+      // Backend tidak membuat sesi: akun baru harus disetujui admin dulu.
       login({
         nama: form.nama.trim(),
         email: form.email.trim(),
@@ -50,9 +77,25 @@ export function RegistrasiAkunMobilePage() {
         status: 'menunggu',
         terverifikasi: false,
       })
-      navigate('/status-akun?tab=email')
-    } else {
-      navigate('/daftar/verifikasi-gedung')
+      navigate('/status-akun?tab=review')
+    } catch (err) {
+      if (err instanceof ApiError && err.kode === 'EMAIL_SUDAH_TERDAFTAR') {
+        setErrors({ email: 'Email ini sudah terdaftar.' })
+      } else if (
+        err instanceof ApiError &&
+        err.kode === 'VALIDASI_GAGAL' &&
+        Array.isArray(err.detail)
+      ) {
+        const m: Record<string, string> = {}
+        for (const d of err.detail as { field: string; pesan: string }[]) m[d.field] = d.pesan
+        setErrors(m)
+      } else {
+        setErrors({
+          form: err instanceof ApiError ? err.message : 'Terjadi kesalahan. Coba lagi.',
+        })
+      }
+    } finally {
+      setLoading(false)
     }
   }
 
@@ -257,8 +300,15 @@ export function RegistrasiAkunMobilePage() {
                 )}
               </div>
 
+              {errors.form && (
+                <p className="flex items-center justify-center gap-1 text-body-sm text-error">
+                  <Icon name="error" className="text-[14px]" />
+                  {errors.form}
+                </p>
+              )}
+
               <div className="pt-2">
-                <Button type="submit" block size="lg" className="font-bold">
+                <Button type="submit" block size="lg" className="font-bold" disabled={loading}>
                   <span>Lanjutkan Pendaftaran</span>
                   <Icon name="arrow_forward" className="text-[20px]" />
                 </Button>
