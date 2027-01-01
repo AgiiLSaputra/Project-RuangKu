@@ -387,27 +387,41 @@ export function PanelAkun({ admin, onTutup }: { admin: ManajemenAkun; onTutup?: 
 
         {/* Konfirmasi akun menunggu verifikasi */}
         {a.status === 'menunggu' && (
-          <button
-            type="button"
-            onClick={() => void admin.setujui(a.id)}
-            disabled={Boolean(admin.proses)}
-            className={cn(
-              KELAS_TOMBOL,
-              'h-11 w-full bg-cta px-4 text-white shadow-cta hover:opacity-90 disabled:opacity-60',
-            )}
-          >
-            {admin.proses === `akun-${a.id}` ? (
-              <>
-                <Icon name="sync" className="animate-spin text-[18px]" />
-                Memproses...
-              </>
-            ) : (
-              <>
-                <Icon name="check_circle" className="text-[18px]" />
-                Konfirmasi Akun
-              </>
-            )}
-          </button>
+          <div className="flex flex-col gap-2 sm:flex-row">
+            <button
+              type="button"
+              onClick={() => void admin.setujui(a.id)}
+              disabled={Boolean(admin.proses)}
+              className={cn(
+                KELAS_TOMBOL,
+                'h-11 flex-1 bg-cta px-4 text-white shadow-cta hover:opacity-90 disabled:opacity-60',
+              )}
+            >
+              {admin.proses === `akun-${a.id}` ? (
+                <>
+                  <Icon name="sync" className="animate-spin text-[18px]" />
+                  Memproses...
+                </>
+              ) : (
+                <>
+                  <Icon name="check_circle" className="text-[18px]" />
+                  Konfirmasi Akun
+                </>
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={() => admin.bukaTolak(a.id)}
+              disabled={Boolean(admin.proses)}
+              className={cn(
+                KELAS_TOMBOL,
+                'h-11 bg-status-full-bg px-5 text-status-full transition-colors hover:bg-error-container disabled:opacity-60',
+              )}
+            >
+              <Icon name="close" className="text-[18px]" />
+              Tolak
+            </button>
+          </div>
         )}
 
         {/* Aksi berat: penonaktifan permanen */}
