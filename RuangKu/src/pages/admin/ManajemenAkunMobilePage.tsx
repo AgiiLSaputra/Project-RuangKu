@@ -15,6 +15,7 @@ import {
   ModalNonaktif,
   ModalOpsiAkun,
 } from '../../components/domain/admin/ManajemenAkunModals'
+import { ModalTolakAkun } from '../../components/domain/admin/ModalTolakAkun'
 import {
   inisialNama,
   KELAS_TOMBOL,
@@ -86,12 +87,18 @@ function KartuBandingM({
 /** Kartu satu akun varian mobile. */
 function KartuAkunM({
   a,
+  sibuk,
   onPilih,
   onOpsi,
+  onSetujui,
+  onTolak,
 }: {
   a: Akun
+  sibuk: boolean
   onPilih: () => void
   onOpsi: () => void
+  onSetujui: () => void
+  onTolak: () => void
 }) {
   return (
     <div className="flex flex-col gap-space-sm rounded-2xl border border-purple-100 bg-white p-space-md shadow-sm">
@@ -183,6 +190,38 @@ function KartuAkunM({
           <span className="font-label-md text-label-md text-on-surface">{a.terdaftar}</span>
         </span>
       </div>
+      {a.status === 'menunggu' && (
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            disabled={sibuk}
+            title={`Setujui akun ${a.nama}`}
+            aria-label={`Setujui akun ${a.nama}`}
+            onClick={onSetujui}
+            className={cn(
+              KELAS_TOMBOL,
+              'h-10 flex-1 bg-status-available-bg px-4 text-status-available hover:bg-status-available hover:text-white disabled:opacity-50',
+            )}
+          >
+            <Icon name="check" className="text-[18px]" />
+            Setujui
+          </button>
+          <button
+            type="button"
+            disabled={sibuk}
+            title={`Tolak akun ${a.nama}`}
+            aria-label={`Tolak akun ${a.nama}`}
+            onClick={onTolak}
+            className={cn(
+              KELAS_TOMBOL,
+              'h-10 flex-1 bg-status-full-bg px-4 text-status-full hover:bg-status-full hover:text-white disabled:opacity-50',
+            )}
+          >
+            <Icon name="close" className="text-[18px]" />
+            Tolak
+          </button>
+        </div>
+      )}
     </div>
   )
 }
@@ -441,8 +480,11 @@ export function ManajemenAkunMobilePage() {
             <KartuAkunM
               key={a.id}
               a={a}
+              sibuk={Boolean(admin.proses)}
               onPilih={() => admin.prosesBanding(a.id)}
               onOpsi={() => admin.setOpsiId(a.id)}
+              onSetujui={() => void admin.setujui(a.id)}
+              onTolak={() => admin.bukaTolak(a.id)}
             />
           ))
         )}
@@ -485,6 +527,7 @@ export function ManajemenAkunMobilePage() {
       <ModalOpsiAkun admin={admin} />
       <ModalNonaktif admin={admin} />
       <ModalAuditTrail admin={admin} />
+      <ModalTolakAkun admin={admin} />
     </div>
   )
 }
