@@ -9,8 +9,7 @@ import { normalizeTab, type StatusKey } from '../../components/domain/auth/statu
 import { useAuth } from '../../context/AuthContext'
 
 const TABS_DASAR: { key: StatusKey; label: string }[] = [
-  { key: 'email', label: '1. Verifikasi Email' },
-  { key: 'verification', label: '2. Review Admin' },
+  { key: 'verification', label: 'Menunggu Konfirmasi Admin' },
 ]
 
 interface Meta {
@@ -50,9 +49,9 @@ const STATE: Record<StatusKey, DeskState> = {
     heading: 'Pengajuan Anda Disetujui!',
     sub: (
       <>
-        Selamat! Berkas legalitas Anda telah lolos kurasi{' '}
-        <strong className="font-semibold text-on-surface">Admin RuangKu</strong>. Akun Anda kini aktif dan
-        etalase ruangan siap tayang di katalog.
+        Selamat! Pendaftaran akun Anda telah disetujui{' '}
+        <strong className="font-semibold text-on-surface">Admin RuangKu</strong>. Akun Anda kini aktif dan siap
+        digunakan.
       </>
     ),
     reasonTitle: 'Keputusan Kurasi Admin:',
@@ -61,7 +60,7 @@ const STATE: Record<StatusKey, DeskState> = {
     reasonColor: 'text-status-available',
     reasonIcon: 'verified',
     quote:
-      'KTP dan Legalitas Properti Anda terverifikasi lengkap dan konsisten dengan data lapangan. Akun Anda diaktifkan tanpa catatan khusus — selamat bergabung sebagai pengguna RuangKu.',
+      'Data pendaftaran Anda telah diverifikasi lengkap dan konsisten. Akun Anda diaktifkan tanpa catatan khusus — selamat bergabung sebagai pengguna RuangKu.',
     meta: [
       { icon: 'schedule', label: 'Disetujui:', value: '25 Okt 2026, 13:20 WIB' },
       { icon: 'storefront', label: 'Etalase Ruang:', value: 'Tayang di Katalog', danger: false },
@@ -70,54 +69,26 @@ const STATE: Record<StatusKey, DeskState> = {
     showAppeal: false,
     showKatalog: true,
   },
-  email: {
-    pill: 'Status Akun: Menunggu Verifikasi Email (FR-H3)',
-    pillDot: 'bg-primary',
-    icon: 'mark_email_unread',
-    blob: 'bg-purple-100',
-    iconColor: 'text-primary',
-    heading: 'Cek Kotak Masuk Anda',
-    sub: (
-      <>
-        Kami telah mengirimkan tautan aktivasi beserta kode OTP ke alamat email terdaftar. Masukkan kode tersebut
-        untuk mengaktifkan akun RuangKu Anda.
-      </>
-    ),
-    reasonTitle: 'Tautan Aktivasi Dikirim:',
-    reasonBadge: 'Kode OTP 15 Menit',
-    reasonWrap: 'bg-purple-100',
-    reasonColor: 'text-primary',
-    reasonIcon: 'report',
-    quote:
-      'Kami telah mengirimkan 6 digit kode OTP dan tautan konfirmasi ke mitra@ruangku.com. Berlaku 15 menit sejak dikirim. Periksa folder spam bila email tidak kunjung tiba.',
-    meta: [
-      { icon: 'schedule', label: 'Dikirim:', value: '24 Okt 2026, 09:45 WIB' },
-      { icon: 'alarm', label: 'Batas Verifikasi:', value: '15 Menit', danger: true },
-    ],
-    showMetrics: false,
-    showAppeal: false,
-    showKatalog: false,
-  },
   verification: {
-    pill: 'Status Akun: Dalam Review Admin',
+    pill: 'Status Akun: Menunggu Konfirmasi Admin',
     pillDot: 'bg-status-occupied',
     icon: 'admin_panel_settings',
     blob: 'bg-status-occupied-bg',
     iconColor: 'text-status-occupied',
-    heading: 'Verifikasi Admin',
+    heading: 'Menunggu Konfirmasi Admin',
     sub: (
       <>
-        Berkas legalitas gedung Anda sedang ditinjau kurator internal RuangKu. Akun otomatis aktif di katalog
-        reservasi begitu pengajuan disetujui.
+        Pengajuan akun Anda sedang ditinjau kurator internal RuangKu. Akun otomatis aktif di katalog reservasi
+        begitu pengajuan disetujui.
       </>
     ),
-    reasonTitle: 'Proses Peninjauan KYC:',
+    reasonTitle: 'Menunggu Konfirmasi Admin:',
     reasonBadge: 'Estimasi 1x24 Jam',
     reasonWrap: 'bg-status-occupied-bg',
     reasonColor: 'text-status-occupied',
     reasonIcon: 'report',
     quote:
-      'KTP dan Legalitas Properti Anda sedang diinspeksi oleh kurator internal RuangKu. Waktu estimasi 1x24 jam kerja sejak berkas diterima lengkap.',
+      'Pengajuan akun Anda sedang ditinjau kurator internal RuangKu. Waktu estimasi 1x24 jam kerja sejak pengajuan diterima.',
     meta: [
       { icon: 'schedule', label: 'Diajukan:', value: '24 Okt 2026, 10:15 WIB' },
       { icon: 'alarm', label: 'Estimasi Selesai:', value: '25 Okt 2026', danger: true },
@@ -287,7 +258,7 @@ export function StatusAkunPage() {
                     type="button"
                     onClick={() => setParams({ tab: t.key })}
                     aria-pressed={aktif}
-                    className={`flex items-center gap-1.5 whitespace-nowrap rounded-full px-4 py-2 transition-all ${
+                    className={`flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-4 py-2 transition-all ${
                       aktif
                         ? 'bg-surface-container-lowest font-title-md text-title-md text-primary shadow-sm'
                         : 'text-slate-500 hover:text-on-surface'
@@ -330,13 +301,11 @@ export function StatusAkunPage() {
                   >
                     <Icon
                       name={
-                        tab === 'email'
-                          ? 'mail'
-                          : tab === 'verification'
-                            ? 'schedule'
-                            : tab === 'disetujui'
-                              ? 'done_all'
-                              : 'lock'
+                        tab === 'verification'
+                          ? 'schedule'
+                          : tab === 'disetujui'
+                            ? 'done_all'
+                            : 'lock'
                       }
                       className="text-[14px]"
                     />
