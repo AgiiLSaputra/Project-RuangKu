@@ -9,8 +9,7 @@ import { normalizeTab, type StatusKey } from '../../components/domain/auth/statu
 import { useAuth } from '../../context/AuthContext'
 
 const TABS_DASAR: { key: StatusKey; label: string }[] = [
-  { key: 'email', label: 'Email' },
-  { key: 'verification', label: 'Admin' },
+  { key: 'verification', label: 'Menunggu Konfirmasi Admin' },
 ]
 
 interface MobState {
@@ -49,7 +48,7 @@ const STATE: Record<StatusKey, MobState> = {
     borderCls: 'border-status-available/15',
     reasonTitle: 'Keputusan Kurasi Admin:',
     reasonDesc:
-      'KTP dan Legalitas Properti Anda terverifikasi lengkap dan konsisten dengan data lapangan — akun aktif tanpa catatan khusus.',
+      'Data pendaftaran Anda telah diverifikasi lengkap dan konsisten — akun aktif tanpa catatan khusus.',
     timer: 'Etalase ruang: tayang di katalog',
     chip: 'Disetujui',
     chipCls: 'bg-status-available text-on-primary',
@@ -63,14 +62,14 @@ const STATE: Record<StatusKey, MobState> = {
     pojokCls: 'bg-secondary-container text-on-secondary',
     pojokIcon: 'priority_high',
     badgeCls: 'bg-status-occupied-bg text-status-occupied',
-    badgeText: 'Menunggu Verifikasi',
-    heading: 'Verifikasi Admin',
+    badgeText: 'Menunggu Konfirmasi Admin',
+    heading: 'Menunggu Konfirmasi Admin',
     infoCls: 'bg-status-occupied-bg',
     reasonColor: 'text-status-occupied',
     borderCls: 'border-status-occupied/15',
-    reasonTitle: 'Proses Peninjauan KYC:',
+    reasonTitle: 'Menunggu Konfirmasi Admin:',
     reasonDesc:
-      'KTP dan Legalitas Properti Anda sedang diinspeksi oleh kurator internal RuangKu. Waktu estimasi 1x24 jam.',
+      'Pengajuan akun Anda sedang ditinjau kurator internal RuangKu. Waktu estimasi 1x24 jam kerja.',
     timer: 'Estimasi review: 1x24 jam kerja',
     chip: 'Diproses',
     chipCls: 'bg-status-occupied text-on-primary',
@@ -96,27 +95,6 @@ const STATE: Record<StatusKey, MobState> = {
     chip: 'Sisa 11 hari',
     chipCls: 'bg-status-full text-on-primary',
     showAppeal: true,
-    showKatalog: false,
-  },
-  email: {
-    blob: 'bg-purple-100',
-    icon: 'mark_email_unread',
-    iconColor: 'text-primary',
-    pojokCls: 'bg-secondary-container text-on-secondary',
-    pojokIcon: 'priority_high',
-    badgeCls: 'bg-purple-100 text-primary',
-    badgeText: 'Verifikasi Email',
-    heading: 'Cek Kotak Masuk Anda',
-    infoCls: 'bg-purple-100',
-    reasonColor: 'text-primary',
-    borderCls: 'border-primary/15',
-    reasonTitle: 'Tautan Aktivasi Dikirim:',
-    reasonDesc:
-      'Kami telah mengirimkan 6 digit kode OTP dan tautan konfirmasi ke mitra@ruangku.com. Berlaku 15 menit.',
-    timer: 'Kode OTP berlaku: 15 menit',
-    chip: 'Aktif',
-    chipCls: 'bg-primary text-on-primary',
-    showAppeal: false,
     showKatalog: false,
   },
 }
